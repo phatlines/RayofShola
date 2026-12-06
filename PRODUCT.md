@@ -13,6 +13,7 @@ Vite + React + TypeScript (strict), Lenis, GSAP + ScrollTrigger + SplitText, thr
 ## Users
 
 Three equal client groups, all booking a content creator for a specific date:
+
 - **Event hosts**: weddings, birthdays, parties and celebrations. They want to post and share their day while it's still fresh.
 - **Brands & businesses**: launches, activations and social content. They want trend-ready vertical content fast.
 - **Content/social clients**: individuals who need Reels, TikTok and Stories content.
@@ -26,6 +27,7 @@ The website turns visitors into enquiries and then bookings: a WhatsApp message,
 ## Positioning
 
 Rayofshola is a **mobile content creator** for events, weddings and brands. Shot in 4K on a phone, edited for social, delivered within days.
+
 - The service complements a traditional videographer and does not replace one. "Traditional videographer = polished, cinematic keepsake. Mobile content creator = instant, social-ready memories. Best of both? You can have both."
 - The edge: discreet and agile (no big camera rig), it catches the in-between moments, the content is trend-ready, and turnaround takes days, not weeks.
 

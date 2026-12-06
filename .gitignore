@@ -3,7 +3,7 @@ node_modules/
 dist/
 dist-ssr/
 .vite/
-.vite-ssg-temp/
+.vite-react-ssg-temp/
 *.tsbuildinfo
 .eslintcache
 

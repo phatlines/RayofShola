@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import 'lenis/dist/lenis.css';
+
+@theme inline {
+  --color-ground: var(--cw-ground);
+  --color-lace: var(--cw-lace);
+  --color-accent: var(--cw-accent);
+  --color-ink: var(--cw-ink);
+  --color-paper: var(--cw-paper);
+}
+
+@theme {
+  --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: 'Mrs Saint Delafield', cursive; /* placeholder wordmark until the new logo */
+  --ease-drape: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--cw-ground);
+    color: var(--cw-paper);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color var(--dur-dye) var(--ease-dye),
+      color var(--dur-dye) var(--ease-dye);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cw-lace);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      transition: none;
+    }
+  }
+}
