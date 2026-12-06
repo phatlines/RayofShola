@@ -25,7 +25,7 @@ const placeholders: { label: string; category: Reel['category'] }[] = [
 const tones = ['accent', 'lace', 'ink'] as const
 const tilts = [-2.5, 1.5, -1, 2, -2, 1]
 
-export default function Work() {
+export default function Work({ as: Heading = 'h2' }: { as?: 'h1' | 'h2' }) {
   const [filter, setFilter] = useState<(typeof filters)[number]['id']>('all')
   const items = reels.length
     ? reels.map((r) => ({ reel: r, label: r.title, category: r.category }))
@@ -40,12 +40,12 @@ export default function Work() {
     >
       <div className="mx-auto max-w-[90rem] px-5 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <h2
+          <Heading
             id="work-title"
             className="max-w-3xl font-display text-[clamp(2.25rem,4.5vw,4.5rem)] leading-[0.95] font-black tracking-[-0.03em] uppercase"
           >
             Swatches cut from the day
-          </h2>
+          </Heading>
           <div role="group" aria-label="Filter reels" className="flex flex-wrap gap-2">
             {filters.map((f) => (
               <button

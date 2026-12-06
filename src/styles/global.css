@@ -26,6 +26,11 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Hero string and cloth canvas bleed past the edge on purpose; never let them scroll sideways. */
+  body {
+    overflow-x: clip;
+  }
+
   /* The dye only runs when a visitor switches colourway, never on first paint. */
   html[data-dye] {
     transition:

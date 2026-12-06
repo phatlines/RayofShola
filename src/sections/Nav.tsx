@@ -1,9 +1,9 @@
 import Logo from '../components/Logo'
 
 const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#packages', label: 'Packages' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/work', label: 'Work' },
+  { href: '/#packages', label: 'Packages' },
+  { href: '/#faq', label: 'FAQ' },
 ]
 
 export default function Nav() {
@@ -23,7 +23,7 @@ export default function Nav() {
           ))}
         </ul>
         <a
-          href="#book"
+          href="/#book"
           className="rounded-full bg-ink px-5 py-3 font-semibold text-paper transition-transform hover:-translate-y-0.5"
         >
           Book a shoot

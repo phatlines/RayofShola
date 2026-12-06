@@ -22,7 +22,7 @@ export default function Hero({ colourway, onColourway, selection, onSelection }:
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative mx-auto grid max-w-[90rem] gap-10 px-5 pt-8 pb-16 md:px-10 lg:min-h-[calc(100dvh-6rem)] lg:grid-cols-12 lg:gap-x-8 lg:pt-10"
+      className="relative mx-auto grid max-lg:overflow-x-clip max-w-[90rem] gap-10 px-5 pt-8 pb-16 md:px-10 lg:min-h-[calc(100dvh-6rem)] lg:grid-cols-12 lg:gap-x-8 lg:pt-10"
     >
       <div className="flex flex-col lg:col-span-7">
         <div role="group" aria-label="Colour of the day" className="flex flex-wrap gap-2">

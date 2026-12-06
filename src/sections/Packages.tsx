@@ -15,7 +15,7 @@ export default function Packages({ onChoose }: Props) {
       <div className="mx-auto max-w-[90rem] px-5 md:px-10">
         <h2
           id="packages-title"
-          className="font-display text-[clamp(2.25rem,4.5vw,4.5rem)] leading-[0.95] font-black tracking-[-0.03em] uppercase"
+          className="font-display text-[clamp(2rem,4.5vw,4.5rem)] leading-[0.95] font-black tracking-[-0.03em] uppercase"
         >
           Simple. Transparent. <span className="text-lace">Tailored for you.</span>
         </h2>

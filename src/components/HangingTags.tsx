@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { Reel } from '../content/reels'
 import type { Colourway } from '../theme/colourways'
 import SwatchTag from './SwatchTag'
@@ -44,8 +44,24 @@ export default function HangingTags({
 }) {
   const group = useRef<HTMLDivElement>(null)
   // Server and first hydration pass say false; the client then checks the device once.
-  const cloth = useSyncExternalStore(noSubscribe, canRunCloth, () => false)
+  const capable = useSyncExternalStore(noSubscribe, canRunCloth, () => false)
+  const [idle, setIdle] = useState(false)
   const [live, setLive] = useState(false)
+  const cloth = capable && idle
+
+  // The cloth is a 240 KB chunk: fetch it only once the page has loaded and gone quiet, so it never competes with first paint.
+  useEffect(() => {
+    if (!capable) return
+    let id = 0
+    const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200))
+    const start = () => (id = ric(() => setIdle(true), { timeout: 3000 }))
+    if (document.readyState === 'complete') start()
+    else window.addEventListener('load', start, { once: true })
+    return () => {
+      window.removeEventListener('load', start)
+      ;(window.cancelIdleCallback ?? window.clearTimeout)(id)
+    }
+  }, [capable])
 
   return (
     <div

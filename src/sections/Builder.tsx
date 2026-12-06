@@ -199,7 +199,7 @@ export default function Builder({ selection, onSelection }: Props) {
                     <span className="block font-semibold">
                       {p.name}
                       {p.mostPopular && (
-                        <span className="ml-2 rounded-sm bg-accent px-2 py-0.5 text-xs text-ink">
+                        <span className="ml-2 inline-block rounded-sm whitespace-nowrap bg-accent px-2 py-0.5 text-xs text-ink">
                           Most popular
                         </span>
                       )}

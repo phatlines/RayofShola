@@ -3,19 +3,20 @@ import Fold from '../components/Fold'
 import Logo from '../components/Logo'
 import { InstagramIcon, MailIcon, WhatsAppIcon } from '../components/Icons'
 
-export default function Closing() {
+/** `fold` draws the gele edge; only useful when the section above is a different colour. */
+export default function Closing({ fold = false }: { fold?: boolean }) {
   const { contact } = site
 
   return (
     <footer className="lace-ground relative bg-ground pt-20 pb-28 md:pt-32 md:pb-16">
-      <Fold className="text-ground" flip />
+      {fold && <Fold className="text-ground" flip />}
       <div className="mx-auto max-w-[90rem] px-5 md:px-10">
         <p className="max-w-5xl font-display text-[clamp(2.5rem,6vw,6rem)] leading-[0.92] font-black tracking-[-0.035em] uppercase">
           Don't just host the moment. <span className="text-lace">Create content from it.</span>
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
           <a
-            href="#book"
+            href="/#book"
             className="rounded-full bg-ink px-7 py-4 text-lg font-semibold text-paper transition-transform hover:-translate-y-0.5"
           >
             Book a shoot
@@ -69,6 +70,14 @@ export default function Closing() {
             <p className="font-semibold">{site.signOff}</p>
             <p className="mt-2 text-sm opacity-85">
               © {new Date().getFullYear()} {site.name} · {site.location.city}
+            </p>
+            <p className="mt-2 flex gap-4 text-sm md:justify-end">
+              <a href="/work" className="underline hover:decoration-lace">
+                Work
+              </a>
+              <a href="/privacy" className="underline hover:decoration-lace">
+                Privacy
+              </a>
             </p>
           </div>
         </div>
