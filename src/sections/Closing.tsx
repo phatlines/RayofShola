@@ -3,12 +3,14 @@ import Fold from '../components/Fold'
 import Logo from '../components/Logo'
 import { InstagramIcon, MailIcon, WhatsAppIcon } from '../components/Icons'
 
-/** `fold` draws the gele edge; only useful when the section above is a different colour. */
+/** `fold`: the section above is another colour, so draw the gele edge and own the lace. Otherwise it sits inside the page's lace. */
 export default function Closing({ fold = false }: { fold?: boolean }) {
   const { contact } = site
 
   return (
-    <footer className="lace-ground relative bg-ground pt-20 pb-28 md:pt-32 md:pb-16">
+    <footer
+      className={`relative pt-20 pb-28 md:pt-32 md:pb-16 ${fold ? 'lace-ground bg-ground' : ''}`}
+    >
       {fold && <Fold className="text-ground" flip />}
       <div className="mx-auto max-w-[90rem] px-5 md:px-10">
         <p className="max-w-5xl font-display text-[clamp(2.5rem,6vw,6rem)] leading-[0.92] font-black tracking-[-0.035em] uppercase">

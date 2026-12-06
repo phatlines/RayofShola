@@ -31,6 +31,12 @@
     overflow-x: clip;
   }
 
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
   /* The dye only runs when a visitor switches colourway, never on first paint. */
   html[data-dye] {
     transition:

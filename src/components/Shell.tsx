@@ -15,8 +15,9 @@ export default function Shell({ children, fold }: { children: ReactNode; fold?: 
       <div className="lace-ground">
         <Nav />
         <main id="main">{children}</main>
+        {!fold && <Closing />}
       </div>
-      <Closing fold={fold} />
+      {fold && <Closing fold />}
     </>
   )
 }

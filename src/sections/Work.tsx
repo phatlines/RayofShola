@@ -36,7 +36,7 @@ export default function Work({ as: Heading = 'h2' }: { as?: 'h1' | 'h2' }) {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="lace-ground scroll-mt-8 py-20 md:py-32"
+      className="scroll-mt-8 py-20 md:py-32"
     >
       <div className="mx-auto max-w-[90rem] px-5 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
@@ -84,7 +84,7 @@ export default function Work({ as: Heading = 'h2' }: { as?: 'h1' | 'h2' }) {
           rel="noopener"
           className="mt-16 inline-flex items-center gap-2 font-semibold underline decoration-2 hover:decoration-lace"
         >
-          <InstagramIcon /> More every week on Instagram {site.contact.instagramHandle}
+          <InstagramIcon /> More on Instagram {site.contact.instagramHandle}
         </a>
       </div>
     </section>
