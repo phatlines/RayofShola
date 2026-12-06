@@ -1,0 +1,60 @@
+{
+  "title": "Choose the visual world for Rayofshola",
+  "question": "Lead direction: Run of Show. Keep it, take my pick or the category standard, or re-roll.",
+  "options": [
+    {
+      "id": "run-of-show",
+      "kind": "assigned",
+      "label": "Run of Show",
+      "kicker": "THE ROLL",
+      "lineage": "Wedding and party running orders, order-of-service cards, seating plans",
+      "thesis": "The event's printed running order, with the in-between moments the schedule never lists filled in as vertical reels.",
+      "palette": ["#3B1F14", "#D9B26A", "#F4EADC", "#C8874A", "#FF6A3D"],
+      "materials": ["chocolate card stock", "gold foil stamping", "set numerals", "9:16 reels slotted between timed lines"],
+      "viewport": "One tall running order. The headline is set as the card's title, a huge column of times runs down the left, and reels sit in the gaps between timed moments. The coverage selector (2h / 4h / 4–5h / 8h) sits on the card, showing the live price, number of reels and delivery days, with Book a shoot beside it.",
+      "risk": "It turns into a generic timeline if the numerals and foil are set timidly, or if the reels are smaller than the schedule text.",
+      "raised": [
+        {"from": "challenger-nixie", "raise": "Numbers are the interface: times, hours, £ prices and delivery days are the largest type on the card."},
+        {"from": "challenger-coil", "raise": "Each row's height matches its duration, so 8 hours of coverage visibly runs longer than 2."},
+        {"from": "challenger-riso", "raise": "Strict ink discipline: two inks plus foil only, printed over each other where a reel crosses the schedule."},
+        {"from": "challenger-breton", "raise": "Add-ons are units that snap into the booked span and lock in place, not checkboxes."},
+        {"from": "challenger-ribbon", "raise": "One continuous thread runs from 'Doors open' to 'Delivered', and no section chrome breaks it."},
+        {"from": "challenger-transit", "raise": "The coverage span snaps to hour marks like stops on a line, and the chosen span burns brightest."}
+      ],
+      "html": ".impeccable/mocks/decision/run-of-show.html"
+    },
+    {
+      "id": "aso-ebi",
+      "kind": "pick",
+      "label": "Colour of the Day",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Aso-ebi: the coordinated party fabric guests wear in the celebrant's chosen colourway",
+      "thesis": "The whole site wears the event's colourway, like guests in matching aso-ebi, and the reels are swatches cut from the day.",
+      "palette": ["#0B6E4F", "#F25C54", "#E0B44C", "#120F0D"],
+      "materials": ["lace and damask pattern", "gele-fold shapes", "fabric swatch tags", "drenched colour fields"],
+      "viewport": "The page is drenched in emerald with a lace pattern. 'Capture. Create. Connect.' is set in a huge party-banner display face. Three reels hang like swatch tags, and a colourway switcher (Weddings / Birthdays / Brands) re-dyes the page. Book a shoot is tied to the swatch.",
+      "risk": "It assumes a cultural home the owner should confirm, and it may read as narrower to brand clients.",
+      "html": ".impeccable/mocks/decision/aso-ebi.html"
+    },
+    {"id": "challenger-ribbon", "kind": "challenger", "catalogId": "exhibition-museum-curation-provenance-ribbon", "label": "Provenance Ribbon", "verdict": "declined", "lineage": "museum provenance records", "thesis": "One reel's journey from the party to the posted edit, traced like an object's provenance.", "palette": ["#E9DFC9", "#B3122E", "#8A8A84"], "materials": ["red silk ribbon", "archival buff"], "viewport": "A single ribbon column tracing custody of a moment.", "case": "Fuses poorly: event hosts don't recognise themselves in museum custody records.", "risk": "Reads academic.", "kept": "One continuous thread that no section chrome breaks."},
+    {"id": "challenger-coil", "kind": "challenger", "catalogId": "clay-ceramics-fracture-coiled-earth-tower", "label": "Coiled Earth Tower", "verdict": "declined", "lineage": "coil-built clay", "thesis": "Coverage built up course by course.", "palette": ["#B4532A", "#5A3320", "#EFE6DA"], "materials": ["terracotta coils", "slip seams"], "viewport": "Banded courses of text rising like a coil-built pot.", "case": "Fuses poorly: the craft metaphor hides speed and social-first output.", "risk": "Slow and earthy where the offer is fast.", "kept": "Each row's measure matches its time span."},
+    {"id": "challenger-riso", "kind": "challenger", "catalogId": "risograph-web-system", "label": "Risograph Party Zine", "verdict": "declined", "lineage": "Riso-printed zines and flyers", "thesis": "Reels printed as a two-ink party zine.", "palette": ["#F4EFE6", "#FF48B0", "#0078BF", "#FFE800"], "materials": ["spot inks", "misregistration", "halftone grain"], "viewport": "Misregistered fluoro frames over warm paper.", "case": "Holds some appeal for the brand and social crowd, but loses on clarity of the offer and on recognition by wedding and birthday hosts.", "risk": "Reads like a design-studio zine, not an event service.", "kept": "Strict ink discipline, with overprints where layers cross."},
+    {"id": "challenger-nixie", "kind": "challenger", "catalogId": "signals-instruments-nixie-laboratory-counter", "label": "Nixie Counter", "verdict": "declined", "lineage": "nixie-tube counters", "thesis": "Hours, prices and delivery days glow as tube digits.", "palette": ["#121212", "#FF7A1A", "#7D7D7D"], "materials": ["glass envelopes", "steel chassis"], "viewport": "Banks of glowing digits counting coverage hours.", "case": "Fuses poorly: lab hardware is cold for celebrations.", "risk": "Gimmick.", "kept": "Quantities as the interface: numbers set as the lead type."},
+    {"id": "challenger-transit", "kind": "challenger", "catalogId": "wayfinding-cartography-signage-midnight-transit-diagram", "label": "Midnight Transit Map", "verdict": "declined", "lineage": "metro line diagrams", "thesis": "The event day as a line map, with packages as routes.", "palette": ["#0E1A3A", "#E23B2E", "#2C6BE0", "#F2B233", "#2FA35B"], "materials": ["enamel", "porcelain ticks"], "viewport": "Four coloured lines, one per package, covering the day's stops.", "case": "Fuses partly: packages map to routes, but hosts don't think in transit diagrams.", "risk": "Reads like an infographic.", "kept": "The coverage span snaps to hour stops, and the chosen route burns brightest."},
+    {"id": "challenger-breton", "kind": "challenger", "catalogId": "design-canon-breton-ornament-program", "label": "Ornament Plate Book", "verdict": "declined", "lineage": "Breton ornament programs", "thesis": "Packages assembled from ornament units.", "palette": ["#5B6168", "#E8DFCC", "#9B2D20"], "materials": ["plate stock", "keylines"], "viewport": "A plate of units snapping into a border.", "case": "Fuses poorly: regional folk ornament has no tie to the audience.", "risk": "Antiquarian.", "kept": "Add-ons as units that snap into place and lock."}
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "thesis": "A dark, full-bleed cinematic showreel: what every videographer site ships, done at full craft.",
+    "palette": ["#0B0B0C", "#F5F3EF", "#C8874A"],
+    "materials": ["full-bleed video", "thin sans", "letterbox bars"],
+    "viewport": "An autoplay showreel fills the screen with a thin wordmark top-left, 'Book now' top-right, and the headline set low.",
+    "risk": "Indistinguishable from every other videographer site by design.",
+    "html": ".impeccable/mocks/decision/canon.html"
+  },
+  "steer": true
+}

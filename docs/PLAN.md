@@ -7,13 +7,14 @@ Tick each box when done and cite evidence (a command output or screenshot path).
 - [x] CLAUDE.md, docs/ARCHITECTURE.md, docs/CONTENT.md, docs/PLAN.md, .gitignore
 - [x] `.impeccable/config.json` (buildPath: code)
 
-## Phase 2: Visual world (impeccable new-work)
-- [ ] 3 directions rendered on the real hero, one picked by the owner
-- [ ] DESIGN.md written (tokens, type, motion language, components)
+## Phase 2: Visual world (impeccable new-work) ✅
+- [x] 3 directions sketched; owner picked **Colour of the Day (aso-ebi)**. Sketch: `.impeccable/mocks/decision/aso-ebi.html`
+- [x] Direction contract: `.impeccable/surfaces/src-pages-home-tsx.md`
+- DESIGN.md is written at the END of the build (Phase 7) by the impeccable documenter, from the built site
 
 ## Phase 3: Scaffold
 - [ ] Vite + React + TS + vite-react-ssg; record versions in ARCHITECTURE.md
-- [ ] Tailwind v4 + `styles/tokens.css` from DESIGN.md
+- [ ] Tailwind v4 + `styles/tokens.css` from the direction contract (3 colourways × 4 roles)
 - [ ] Lenis + GSAP wiring with a reduced-motion branch
 - [ ] ESLint and Prettier; `typecheck`, `lint` and `build` scripts pass
 - [ ] `src/content/*.ts` from CONTENT.md
@@ -33,7 +34,8 @@ Tick each box when done and cite evidence (a command output or screenshot path).
 - [ ] Footer
 
 ## Phase 5: Signature WebGL
-- [ ] ReelRibbon scene with the light-leak shader, lazy-loaded
+- [ ] SwatchTags scene: reels as cloth planes with video textures that sway with scroll velocity, lazy-loaded
+- [ ] Colourway switch: a dye sweep that re-dyes the whole page
 - [ ] Capability gate and fallback reel
 - [ ] Pause when off-screen; dispose resources on unmount
 
@@ -47,6 +49,7 @@ Tick each box when done and cite evidence (a command output or screenshot path).
 - [ ] Keyboard pass
 - [ ] Lighthouse mobile: Performance ≥90, Accessibility ≥95, SEO ≥95; save the JSON to `reports/` (gitignored)
 - [ ] Scorecard (PROMPT.md) ≥9 average, with evidence
+- [ ] impeccable finish review → verdict → DESIGN.md + `.impeccable/design.json` (documenter)
 - [ ] Final list of `TODO(content)` and `TODO(asset)` items for the owner
 
 ## Waiting on the owner
