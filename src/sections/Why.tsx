@@ -26,7 +26,7 @@ export default function Why() {
 
         <div className="mt-20 grid items-stretch gap-4 md:mt-28 md:grid-cols-[1fr_auto_1fr]">
           <p className="rounded-md border-2 border-ink p-6 text-xl leading-snug md:p-8">
-            <strong className="block font-display text-sm tracking-wide uppercase">
+            <strong className="block text-base font-semibold">
               Traditional videographer
             </strong>
             <span className="mt-2 block">Polished, cinematic keepsake</span>
@@ -38,7 +38,7 @@ export default function Why() {
             className="self-center justify-self-center"
           />
           <p className="rounded-md bg-ink p-6 text-xl leading-snug text-paper md:p-8">
-            <strong className="block font-display text-sm tracking-wide text-lace uppercase">
+            <strong className="block text-base font-semibold text-lace">
               Mobile content creator
             </strong>
             <span className="mt-2 block">Instant, social-ready memories</span>

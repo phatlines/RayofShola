@@ -48,25 +48,54 @@ Evidence: `three/ClothScene.tsx` (lazy chunk, 236 KB gz), initial JS ≈158 KB g
 - [x] Capability gate and fallback reel
 - [x] Pause when off-screen; dispose resources on unmount
 
-## Phase 6: Other routes and SEO
+## Phase 6: Other routes and SEO ✅
 
-- [ ] /work with filters, /privacy, 404
-- [ ] Meta tags, OG image, LocalBusiness + Offer JSON-LD, sitemap.xml, robots.txt
+Evidence: prerendered `dist/{index,work,privacy,404}.html`; per-page title/description/OG via `components/Seo.tsx`; JSON-LD from `lib/seo.ts` (prices read from `pricing.ts`); OG image `public/og/og.png` (source `.impeccable/og/og.html`); `scripts/postbuild.mjs` writes sitemap + robots once `VITE_SITE_URL` is set (tested with a dummy domain).
 
-## Phase 7: QA → 9/10
+- [x] /work with filters, /privacy, 404
+- [x] Meta tags, OG image, LocalBusiness + Offer JSON-LD, sitemap.xml, robots.txt
 
-- [ ] Screenshots at 375, 768, 1280 and 1920px
-- [ ] Reduced-motion pass
-- [ ] Keyboard pass
-- [ ] Lighthouse mobile: Performance ≥90, Accessibility ≥95, SEO ≥95; save the JSON to `reports/` (gitignored)
-- [ ] Scorecard (PROMPT.md) ≥9 average, with evidence
-- [ ] impeccable finish review → verdict → DESIGN.md + `.impeccable/design.json` (documenter)
-- [ ] Final list of `TODO(content)` and `TODO(asset)` items for the owner
+## Phase 7: QA → 9/10 ✅ (two items held by owner assets)
+
+- [x] Screenshots at 375, 768, 1280 and 1920px → `.impeccable/review/{home,work,privacy,404}/`. Fixed: 20px mobile overflow, hero headline/tag collision at 1920, empty first-viewport bottom, doubled lace seam.
+- [x] Reduced-motion pass (code-verified: Lenis, WebGL, sway and dye sweep all gated; not browser-emulated)
+- [x] Keyboard pass: skip link first, logical order, visible focus, no positive tabindex, hidden sticky CTA is `inert`, 0 unnamed controls
+- [x] Lighthouse mobile: home 98/100/100/100 (LCP 2.3 s, CLS 0.003, TBT 40 ms), /work 98/100/100/100 → `reports/`
+- [x] Scorecard below
+- [x] impeccable finish review: SHIP AFTER FIXES → all 7 fixes applied → DESIGN.md + `.impeccable/design.json`
+- [x] TODO list below
+
+### Scorecard
+
+| # | Item | Score | Evidence |
+|---|---|---|---|
+| 1 | First impression / brand fit | 9 | Aso ebi world; reviewer "keep" list; `home/1920x1080-full.png` |
+| 2 | Offer clarity in 5 s | 9 | H1 + promise + "Packages from £100" + live price card in first viewport |
+| 3 | CTA reachability | 10 | Nav, hero, quick card, every package, sticky CTA, footer → WhatsApp/email |
+| 4 | Pricing clarity | 10 | 4 packages + add-ons straight from `pricing.ts`; builder total; 4/4 tests |
+| 5 | Motion craft | 8 | Cloth sway + dye sweep live in browser; no motion review capture yet |
+| 6 | Mobile at 375 | 9 | No overflow; `home/375x812-full.png` |
+| 7 | Performance | 10 | Lighthouse 98, LCP 2.3 s, CLS 0.003, initial JS 158.5 KB gz |
+| 8 | Accessibility | 10 | Lighthouse 100 + keyboard pass |
+| 9 | SEO | 10 | Lighthouse 100, JSON-LD, OG |
+| 10 | Trust signals | 6 | Real contacts + honest pricing only; reels and testimonials not supplied |
+| | **Average** | **9.1** | |
+
+Below 9: **Trust (6)**, fixed by the owner's reels and testimonials (wiring is ready: `reels.ts`, `testimonials.ts`, Proof section). **Motion (8)**, next step: a motion review capture of cloth + dye.
+
+### Owner TODO list
+
+- `TODO(asset)` reels: `src/content/reels.ts` (encode with `scripts/encode.sh`); fills hero + Work tags
+- `TODO(content)` testimonials, with permission: `src/content/testimonials.ts` (Proof section appears automatically)
+- `TODO(content)` FAQ answers: deposit, cancellation, lead time (`src/content/faq.ts`)
+- `TODO(content)` privacy: retention period, and form service name if `VITE_FORM_ENDPOINT` is used (`src/pages/Privacy.tsx`)
+- Logo file → `src/components/Logo.tsx`
+- Domain → `VITE_SITE_URL` (turns on canonical, og:url, sitemap)
 
 ## Waiting on the owner
 
 - [ ] Reels/footage → `media/source/`
 - [ ] Testimonials, with permission
 - [ ] New logo (placeholder until then)
-- [x] FAQ ⚠️ items: deposit, cancellation, lead time
+- [ ] FAQ ⚠️ answers: deposit, cancellation, lead time
 - [ ] Domain and hosting; form endpoint (optional)

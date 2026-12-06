@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T20:52:32+00:00",
+  "title": "Design System: Rayofshola",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "primary",
+        "displayName": "Aso-Ebi Emerald",
+        "canonical": "#0b6e4f",
+        "tonalRamp": [
+          "oklch(15% 0.053 165)",
+          "oklch(26% 0.068 165)",
+          "oklch(38% 0.084 165)",
+          "oklch(49% 0.096 165)",
+          "oklch(61% 0.080 165)",
+          "oklch(72% 0.064 165)",
+          "oklch(84% 0.049 165)",
+          "oklch(95% 0.033 165)"
+        ]
+      },
+      "lace": {
+        "role": "secondary",
+        "displayName": "Gold Lace",
+        "canonical": "#e0b44c",
+        "tonalRamp": [
+          "oklch(15% 0.020 86)",
+          "oklch(26% 0.034 86)",
+          "oklch(38% 0.055 86)",
+          "oklch(49% 0.076 86)",
+          "oklch(61% 0.097 86)",
+          "oklch(72% 0.118 86)",
+          "oklch(84% 0.122 86)",
+          "oklch(95% 0.101 86)"
+        ]
+      },
+      "accent": {
+        "role": "tertiary",
+        "displayName": "Coral Gele",
+        "canonical": "#f25c54",
+        "tonalRamp": [
+          "oklch(15% 0.051 26)",
+          "oklch(26% 0.081 26)",
+          "oklch(38% 0.110 26)",
+          "oklch(49% 0.140 26)",
+          "oklch(61% 0.170 26)",
+          "oklch(72% 0.173 26)",
+          "oklch(84% 0.143 26)",
+          "oklch(95% 0.113 26)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#120f0d",
+        "tonalRamp": [
+          "oklch(15% 0.006 56)",
+          "oklch(26% 0.006 56)",
+          "oklch(38% 0.005 56)",
+          "oklch(49% 0.004 56)",
+          "oklch(61% 0.003 56)",
+          "oklch(72% 0.001 56)",
+          "oklch(84% 0.001 56)",
+          "oklch(95% 0.001 56)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fff4e6",
+        "tonalRamp": [
+          "oklch(15% 0.003 74)",
+          "oklch(26% 0.003 74)",
+          "oklch(38% 0.004 74)",
+          "oklch(49% 0.007 74)",
+          "oklch(61% 0.011 74)",
+          "oklch(72% 0.014 74)",
+          "oklch(84% 0.018 74)",
+          "oklch(95% 0.021 74)"
+        ]
+      },
+      "birthdays-ground": {
+        "role": "primary",
+        "displayName": "Plum Fuchsia (Birthdays)",
+        "canonical": "#7a1e5c",
+        "tonalRamp": [
+          "oklch(15% 0.091 344)",
+          "oklch(26% 0.114 344)",
+          "oklch(38% 0.137 344)",
+          "oklch(49% 0.125 344)",
+          "oklch(61% 0.102 344)",
+          "oklch(72% 0.080 344)",
+          "oklch(84% 0.057 344)",
+          "oklch(95% 0.034 344)"
+        ]
+      },
+      "birthdays-lace": {
+        "role": "secondary",
+        "displayName": "Marigold (Birthdays)",
+        "canonical": "#f2c14e",
+        "tonalRamp": [
+          "oklch(15% 0.021 85)",
+          "oklch(26% 0.029 85)",
+          "oklch(38% 0.051 85)",
+          "oklch(49% 0.074 85)",
+          "oklch(61% 0.096 85)",
+          "oklch(72% 0.119 85)",
+          "oklch(84% 0.141 85)",
+          "oklch(95% 0.118 85)"
+        ]
+      },
+      "birthdays-accent": {
+        "role": "tertiary",
+        "displayName": "Tangerine (Birthdays)",
+        "canonical": "#ff8a3d",
+        "tonalRamp": [
+          "oklch(15% 0.027 51)",
+          "oklch(26% 0.053 51)",
+          "oklch(38% 0.080 51)",
+          "oklch(49% 0.107 51)",
+          "oklch(61% 0.133 51)",
+          "oklch(72% 0.160 51)",
+          "oklch(84% 0.147 51)",
+          "oklch(95% 0.120 51)"
+        ]
+      },
+      "birthdays-ink": {
+        "role": "neutral",
+        "displayName": "Plum Ink (Birthdays)",
+        "canonical": "#160a12",
+        "tonalRamp": [
+          "oklch(15% 0.025 340)",
+          "oklch(26% 0.022 340)",
+          "oklch(38% 0.018 340)",
+          "oklch(49% 0.014 340)",
+          "oklch(61% 0.010 340)",
+          "oklch(72% 0.006 340)",
+          "oklch(84% 0.004 340)",
+          "oklch(95% 0.004 340)"
+        ]
+      },
+      "birthdays-paper": {
+        "role": "neutral",
+        "displayName": "Blush Paper (Birthdays)",
+        "canonical": "#fff2ea",
+        "tonalRamp": [
+          "oklch(15% 0.003 54)",
+          "oklch(26% 0.003 54)",
+          "oklch(38% 0.003 54)",
+          "oklch(49% 0.006 54)",
+          "oklch(61% 0.009 54)",
+          "oklch(72% 0.012 54)",
+          "oklch(84% 0.014 54)",
+          "oklch(95% 0.017 54)"
+        ]
+      },
+      "brands-ground": {
+        "role": "primary",
+        "displayName": "Adire Indigo (Brands)",
+        "canonical": "#22307a",
+        "tonalRamp": [
+          "oklch(15% 0.092 270)",
+          "oklch(26% 0.112 270)",
+          "oklch(38% 0.121 270)",
+          "oklch(49% 0.101 270)",
+          "oklch(61% 0.080 270)",
+          "oklch(72% 0.060 270)",
+          "oklch(84% 0.040 270)",
+          "oklch(95% 0.020 270)"
+        ]
+      },
+      "brands-lace": {
+        "role": "secondary",
+        "displayName": "Silver Lace (Brands)",
+        "canonical": "#c9d3ff",
+        "tonalRamp": [
+          "oklch(15% 0.009 275)",
+          "oklch(26% 0.009 275)",
+          "oklch(38% 0.019 275)",
+          "oklch(49% 0.029 275)",
+          "oklch(61% 0.039 275)",
+          "oklch(72% 0.049 275)",
+          "oklch(84% 0.059 275)",
+          "oklch(95% 0.055 275)"
+        ]
+      },
+      "brands-accent": {
+        "role": "tertiary",
+        "displayName": "Signal Coral (Brands)",
+        "canonical": "#ff7a59",
+        "tonalRamp": [
+          "oklch(15% 0.032 35)",
+          "oklch(26% 0.059 35)",
+          "oklch(38% 0.086 35)",
+          "oklch(49% 0.114 35)",
+          "oklch(61% 0.141 35)",
+          "oklch(72% 0.168 35)",
+          "oklch(84% 0.144 35)",
+          "oklch(95% 0.117 35)"
+        ]
+      },
+      "brands-ink": {
+        "role": "neutral",
+        "displayName": "Indigo Ink (Brands)",
+        "canonical": "#0b0f26",
+        "tonalRamp": [
+          "oklch(15% 0.045 273)",
+          "oklch(26% 0.042 273)",
+          "oklch(38% 0.034 273)",
+          "oklch(49% 0.027 273)",
+          "oklch(61% 0.019 273)",
+          "oklch(72% 0.011 273)",
+          "oklch(84% 0.007 273)",
+          "oklch(95% 0.007 273)"
+        ]
+      },
+      "brands-paper": {
+        "role": "neutral",
+        "displayName": "Lilac Paper (Brands)",
+        "canonical": "#f4f2ff",
+        "tonalRamp": [
+          "oklch(15% 0.003 293)",
+          "oklch(26% 0.003 293)",
+          "oklch(38% 0.003 293)",
+          "oklch(49% 0.006 293)",
+          "oklch(61% 0.009 293)",
+          "oklch(72% 0.011 293)",
+          "oklch(84% 0.014 293)",
+          "oklch(95% 0.017 293)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error Red",
+        "canonical": "#9b1c1c",
+        "tonalRamp": [
+          "oklch(15% 0.095 27)",
+          "oklch(26% 0.121 27)",
+          "oklch(38% 0.147 27)",
+          "oklch(49% 0.152 27)",
+          "oklch(61% 0.126 27)",
+          "oklch(72% 0.100 27)",
+          "oklch(84% 0.074 27)",
+          "oklch(95% 0.048 27)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline stack only; uppercase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Every section h2; uppercase. Closing statement runs at clamp(2.5rem, 6vw, 6rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Package names, reasons, process steps, legends; uppercase, 1.25 to 1.75rem."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Prices and the live booking total; lining figures."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading copy, 28 to 60ch, text-wrap pretty."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills, chips, swatch labels, helper text; sentence case, no tracking."
+      },
+      "wordmark": {
+        "displayName": "Wordmark (placeholder)",
+        "purpose": "Logo.tsx only, until the new mark arrives."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hanging-tag",
+        "value": "0 18px 40px -12px rgb(0 0 0 / 0.45)",
+        "purpose": "Swatch tags and the hero quick-booking card."
+      },
+      {
+        "name": "lifted-card",
+        "value": "0 24px 50px -18px rgb(0 0 0 / 0.55)",
+        "purpose": "Booking receipt; 0.7 opacity for the featured package on ink."
+      },
+      {
+        "name": "floating-button",
+        "value": "0 14px 32px -10px rgb(0 0 0 / 0.55)",
+        "purpose": "Sticky Book a shoot button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-drape",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Entrances, sticky CTA reveal, settling."
+      },
+      {
+        "name": "ease-dye",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Dye wick and swatch sway."
+      },
+      {
+        "name": "dur-dye",
+        "value": "900ms",
+        "purpose": "Colourway switch: circular clip-path wick from the click point via View Transitions; colour fade fallback; instant under reduced motion."
+      },
+      {
+        "name": "sway",
+        "value": "6s / 7.5s alternate, ±1.5deg around each tag tilt",
+        "purpose": "Hanging swatch tags; off under reduced motion and when the cloth scene is live."
+      },
+      {
+        "name": "lift",
+        "value": "translateY(-0.125rem)",
+        "purpose": "Pill button hover."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis lerp 0.1 on gsap.ticker",
+        "purpose": "One instance; skipped entirely under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink pill. Book a shoot, everywhere.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Book a shoot</a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--cw-ink,#120f0d);color:var(--cw-paper,#fff4e6);padding:1rem 1.75rem;border-radius:9999px;font:600 1.125rem/1.4 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;transition:transform .2s cubic-bezier(.22,1,.36,1)}.ds-btn-primary:hover{transform:translateY(-.125rem)}.ds-btn-primary:focus-visible{outline:3px solid var(--cw-lace,#e0b44c);outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper pill beside the primary. See the work, WhatsApp number.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">See the work</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;background:var(--cw-paper,#fff4e6);color:var(--cw-ink,#120f0d);padding:1rem 1.75rem;border-radius:9999px;font:600 1.125rem/1.4 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;transition:transform .2s cubic-bezier(.22,1,.36,1)}.ds-btn-secondary:hover{transform:translateY(-.125rem)}.ds-btn-secondary:focus-visible{outline:3px solid var(--cw-lace,#e0b44c);outline-offset:3px}"
+    },
+    {
+      "name": "Outline Chip Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Paper-outline pill on the ground. The Packages from chip.",
+      "html": "<div class=\"ds-ground\"><a class=\"ds-btn-outline\" href=\"#\">Packages from £…</a></div>",
+      "css": ".ds-ground{background:var(--cw-ground,#0b6e4f);padding:1.5rem}.ds-btn-outline{display:inline-flex;color:var(--cw-paper,#fff4e6);border:2px solid color-mix(in oklab,var(--cw-paper,#fff4e6) 70%,transparent);padding:.875rem 1.5rem;border-radius:9999px;font:600 1.125rem/1.4 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none}.ds-btn-outline:hover{border-color:var(--cw-paper,#fff4e6)}.ds-btn-outline:focus-visible{outline:3px solid var(--cw-lace,#e0b44c);outline-offset:3px}"
+    },
+    {
+      "name": "Colourway Pills",
+      "kind": "chip",
+      "refersTo": "pill-toggle",
+      "description": "Colour of the day toggle; pressed pill turns coral with ink text.",
+      "html": "<div class=\"ds-ground\" role=\"group\" aria-label=\"Colour of the day\"><button class=\"ds-pill\" aria-pressed=\"true\">Weddings</button><button class=\"ds-pill\" aria-pressed=\"false\">Birthdays</button><button class=\"ds-pill\" aria-pressed=\"false\">Brands</button></div>",
+      "css": ".ds-ground{background:var(--cw-ground,#0b6e4f);padding:1.5rem;display:flex;gap:.5rem;flex-wrap:wrap}.ds-pill{background:none;color:var(--cw-paper,#fff4e6);border:2px solid color-mix(in oklab,var(--cw-paper,#fff4e6) 80%,transparent);border-radius:9999px;padding:.5rem 1rem;font:600 .875rem/1.4 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s}.ds-pill:hover{border-color:var(--cw-paper,#fff4e6)}.ds-pill[aria-pressed=true]{background:var(--cw-accent,#f25c54);border-color:var(--cw-accent,#f25c54);color:var(--cw-ink,#120f0d)}.ds-pill:focus-visible{outline:3px solid var(--cw-lace,#e0b44c);outline-offset:3px}"
+    },
+    {
+      "name": "Swatch Tag",
+      "kind": "custom",
+      "refersTo": "swatch-tag",
+      "description": "A reel hung like a fabric swatch: string, eyelet, 9:16 panel, paper label.",
+      "html": "<div class=\"ds-ground\"><figure class=\"ds-swatch\"><span class=\"ds-swatch-string\"></span><div class=\"ds-swatch-panel\"><span class=\"ds-swatch-eyelet\"></span></div><figcaption class=\"ds-swatch-label\">The entrance · reel coming soon</figcaption></figure></div>",
+      "css": ".ds-ground{background:var(--cw-ground,#0b6e4f);padding:3.5rem 2rem 2rem}.ds-swatch{position:relative;width:9rem;margin:0;transform-origin:top;transform:rotate(-3deg);transition:transform .6s cubic-bezier(.22,1,.36,1)}.ds-swatch:hover{transform:rotate(1.5deg)}.ds-swatch-string{position:absolute;top:-2.5rem;left:50%;width:1px;height:2.5rem;background:color-mix(in oklab,var(--cw-paper,#fff4e6) 70%,transparent)}.ds-swatch-panel{position:relative;aspect-ratio:9/16;border-radius:.375rem;background:var(--cw-accent,#f25c54);box-shadow:0 18px 40px -12px rgb(0 0 0/.45)}.ds-swatch-eyelet{position:absolute;top:.75rem;left:50%;width:.875rem;height:.875rem;transform:translateX(-50%);border-radius:50%;border:2px solid var(--cw-paper,#fff4e6);background:var(--cw-ground,#0b6e4f)}.ds-swatch-label{position:absolute;left:.625rem;right:.625rem;bottom:.625rem;background:var(--cw-paper,#fff4e6);color:var(--cw-ink,#120f0d);border-radius:.25rem;padding:.5rem .625rem;font:600 .8125rem/1.375 'Hanken Grotesk',system-ui,sans-serif}"
+    },
+    {
+      "name": "Featured Package Card",
+      "kind": "card",
+      "refersTo": "package-card-featured",
+      "description": "Lace card on the ink band with a tilted coral Most popular badge.",
+      "html": "<div class=\"ds-ink\"><div class=\"ds-pkg\"><p class=\"ds-badge\">Most popular</p><h3 class=\"ds-pkg-name\">The Standard</h3><p class=\"ds-pkg-price\">£…</p><a class=\"ds-pkg-cta\" href=\"#\">Choose Standard</a></div></div>",
+      "css": ".ds-ink{background:var(--cw-ink,#120f0d);padding:2.5rem 2rem}.ds-pkg{position:relative;max-width:16rem;background:var(--cw-lace,#e0b44c);color:var(--cw-ink,#120f0d);border-radius:.375rem;padding:1.75rem;box-shadow:0 24px 50px -18px rgb(0 0 0/.7)}.ds-badge{position:absolute;top:-.875rem;right:1.25rem;margin:0;transform:rotate(-2deg);background:var(--cw-accent,#f25c54);color:var(--cw-ink,#120f0d);border-radius:.25rem;padding:.25rem .75rem;font:600 .875rem/1.4 'Hanken Grotesk',system-ui,sans-serif;white-space:nowrap}.ds-pkg-name{margin:0;font:900 1.25rem/1.2 Unbounded,'Arial Black',sans-serif;text-transform:uppercase}.ds-pkg-price{margin:1rem 0 0;font:900 3.75rem/1 Unbounded,'Arial Black',sans-serif;letter-spacing:-.025em;font-variant-numeric:lining-nums}.ds-pkg-cta{display:block;margin-top:1.75rem;text-align:center;background:var(--cw-ink,#120f0d);color:var(--cw-paper,#fff4e6);border-radius:9999px;padding:.875rem 1.25rem;font:600 1rem/1.4 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;transition:transform .2s}.ds-pkg-cta:hover{transform:translateY(-.125rem)}.ds-pkg-cta:focus-visible{outline:3px solid var(--cw-lace,#e0b44c);outline-offset:3px}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field on the paper receipt; ink border on focus, error red when invalid.",
+      "html": "<div class=\"ds-paper\"><label class=\"ds-label\" for=\"ds-name\">Your name</label><input id=\"ds-name\" class=\"ds-input\" placeholder=\"Ada\"></div>",
+      "css": ".ds-paper{background:var(--cw-paper,#fff4e6);color:var(--cw-ink,#120f0d);padding:1.5rem;border-radius:.375rem}.ds-label{font:600 1rem/1.4 'Hanken Grotesk',system-ui,sans-serif}.ds-input{display:block;margin-top:.375rem;width:100%;background:#fff;color:var(--cw-ink,#120f0d);border:2px solid color-mix(in oklab,var(--cw-ink,#120f0d) 25%,transparent);border-radius:.25rem;padding:.75rem .875rem;font:400 1rem/1.4 'Hanken Grotesk',system-ui,sans-serif;outline:none}.ds-input:focus,.ds-input:focus-visible{border-color:var(--cw-ink,#120f0d)}.ds-input[aria-invalid=true]{border-color:#9b1c1c}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Placeholder script wordmark (spark included, part of the placeholder logo) left; semibold links and an ink Book a shoot pill right.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-wordmark\" href=\"#\">Rayofshola<svg width=\".32em\" height=\".32em\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z\"/></svg></a><nav><a class=\"ds-nav-link\" href=\"#\">Work</a><a class=\"ds-nav-link\" href=\"#\">Packages</a><a class=\"ds-nav-link\" href=\"#\">FAQ</a><a class=\"ds-nav-cta\" href=\"#\">Book a shoot</a></nav></header>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--cw-ground,#0b6e4f);color:var(--cw-paper,#fff4e6);padding:1.25rem 2.5rem}.ds-nav nav{display:flex;align-items:center;gap:1.5rem}.ds-wordmark{display:inline-flex;align-items:flex-start;gap:.25rem;color:inherit;text-decoration:none;font:400 3rem/1 'Mrs Saint Delafield',cursive}.ds-wordmark svg{margin-top:.12em;color:var(--cw-lace,#e0b44c)}.ds-nav-link{color:inherit;text-decoration:none;font:600 1rem/1.4 'Hanken Grotesk',system-ui,sans-serif;text-underline-offset:.2em}.ds-nav-link:hover{text-decoration:underline}.ds-nav-cta{background:var(--cw-ink,#120f0d);color:var(--cw-paper,#fff4e6);border-radius:9999px;padding:.75rem 1.25rem;font:600 1rem/1.4 'Hanken Grotesk',system-ui,sans-serif;text-decoration:none;transition:transform .2s}.ds-nav-cta:hover{transform:translateY(-.125rem)}.ds-nav-link:focus-visible,.ds-nav-cta:focus-visible,.ds-wordmark:focus-visible{outline:3px solid var(--cw-lace,#e0b44c);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Dressed for the Day",
+    "overview": "The site wears the event's colourway the way guests wear matching aso-ebi. Every page is one drenched colour field (the ground), patterned with a faint gold lace, and whole sections take over a single colour role at a time: emerald, then coral, then ink, then gold. Sections meet at a pleated gele-fold edge, like a tied head-wrap, rather than a straight line. Reels hang from strings as fabric swatch tags with paper labels. The visitor can re-dye the whole page by picking Weddings, Birthdays or Brands; the new colour wicks out from where they clicked.\n\nDensity is bold and loud at the top (black-weight, wide, uppercase display type stacked edge to edge) and plain underneath (a quiet grotesk for every sentence). Colour does the decorating; there are no gradients, no glass and no glows. Depth is cloth over cloth: a darker under-fold and soft drop shadows under things that hang.\n\nIt refuses both the dark full-bleed showreel and the cream stationery card.",
+    "keyCharacteristics": [
+      "Three colourways, five roles each (ground, lace, accent, ink, paper); the page is driven by `data-colourway` on `<html>`.",
+      "One colour role owns each whole section; sections join with a pleated gele fold.",
+      "Gold lace motif at 14% opacity, on ground-coloured regions only.",
+      "Reels hang as 9:16 swatch tags with a string, an eyelet and a paper label, each slightly tilted.",
+      "Ink and paper pill buttons; Unbounded Black uppercase for display, Hanken Grotesk for reading.",
+      "Motion grammar: drape, sway, dye. All of it switches off under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Colourway Rule",
+        "body": "A page wears one colourway at a time. Roles switch together through the CSS variables (`--cw-*`); never hard-code a colourway's hex in a component.",
+        "section": "colors"
+      },
+      {
+        "name": "The Coral Is A Fill Rule",
+        "body": "Coral never carries text on emerald (about 1.9:1). It is a fill with ink on top, as in the \"Connect.\" strip and the badges.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lace Is Large Rule",
+        "body": "Gold lace as text on the emerald ground is about 3.2:1, so it is used for display and headline sizes only. Body text on the ground is always paper.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shout And Talk Rule",
+        "body": "Unbounded is for headings, names and numbers only; any full sentence is Hanken Grotesk. Weight 600 is the only emphasis in body copy.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lining Figures Rule",
+        "body": "Numbers use lining figures site-wide (`font-variant-numeric: lining-nums`) so prices line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cloth Not Glass Rule",
+        "body": "Depth is always fabric over fabric: an under-fold or a soft drop shadow. No blur, no glow, no hard offset shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** drive every colour through the five `--cw-*` roles so a colourway switch re-dyes the whole page.",
+      "**Do** give each section one colour role for its whole band and open it with a gele fold, flipping direction from the fold before.",
+      "**Do** put coral and lace text only where the contrast holds: coral as a fill under ink, lace text at headline size or larger on the ground, paper for body on the ground.",
+      "**Do** show reels as hanging swatch tags with paper labels, tilted a few degrees.",
+      "**Do** keep the lace to its 64px tile at 14% opacity on ground-coloured regions.",
+      "**Do** keep motion to drape (`cubic-bezier(0.22, 1, 0.36, 1)`), sway (6s, ±1.5deg) and the dye wick (900ms, `cubic-bezier(0.65, 0, 0.35, 1)`), and only the dye runs when the visitor switches colourway, never on first paint.",
+      "**Do** honour reduced motion fully: no Lenis smooth scroll, no WebGL, no sway, no dye sweep; colourway switches are instant.",
+      "**Do** keep one WebGL scene, lazy-loaded after page load and idle, only on capable devices, with the DOM tags as the fallback.",
+      "**Do** keep the logo in `src/components/Logo.tsx` as a placeholder until the new mark arrives."
+    ],
+    "donts": [
+      "**Don't** put coral text on emerald.",
+      "**Don't** use gradients, glass, glows or hard offset shadows; depth is the under-fold and soft drop shadows.",
+      "**Don't** mix roles from two colourways on one page.",
+      "**Don't** use stock or AI-generated footage in a swatch; an empty tag shows lace and says the reel is coming.",
+      "**Don't** invent proof. The testimonials section renders nothing until real client words exist.",
+      "**Don't** fall back to a dark full-bleed showreel or a cream stationery card."
+    ]
+  }
+}

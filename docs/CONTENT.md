@@ -105,3 +105,14 @@ Name: {name}
 ## Testimonials (real only)
 
 `src/content/testimonials.ts`, one entry per quote: `{ quote, name, eventType, permission: true }`. TODO(content): owner to supply.
+
+## Privacy (/privacy)
+
+Mirrors `src/pages/Privacy.tsx`. Facts only, about what the site does today.
+
+- **What you share:** name, event date, event type, an optional message (plus a reply email/phone when `VITE_FORM_ENDPOINT` is set), and the package and extras picked.
+- **Where it goes:** with no endpoint, the form stores nothing and opens WhatsApp or the email app pre-filled; nothing is sent until the visitor presses send. With an endpoint, it goes to the owner through a form service. ⚠️ TODO(content): name the service.
+- **What it's used for:** replying, checking availability, quoting and planning the shoot.
+- **Cookies and tracking:** none. No analytics, ads or tracking cookies; fonts are self-hosted.
+- **Your details:** ask any time to see, correct or delete them, at rayofshola@gmail.com.
+- ⚠️ TODO(content): retention period (owner to confirm).

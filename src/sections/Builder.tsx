@@ -151,12 +151,12 @@ export default function Builder({ selection, onSelection }: Props) {
 
   const err = (k: keyof Errors) =>
     errors[k] && (
-      <p id={`${k}-error`} className="mt-1.5 text-sm font-semibold text-[#9b1c1c]">
+      <p id={`${k}-error`} className="mt-1.5 text-sm font-semibold text-error">
         {errors[k]}
       </p>
     )
   const input =
-    'mt-1.5 w-full rounded-sm border-2 border-ink/25 bg-white px-3.5 py-3 text-ink outline-none focus:border-ink aria-invalid:border-[#9b1c1c]'
+    'mt-1.5 w-full rounded-sm border-2 border-ink/25 bg-white px-3.5 py-3 text-ink outline-none focus:border-ink aria-invalid:border-error'
 
   return (
     <section
