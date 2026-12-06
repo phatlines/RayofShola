@@ -13,7 +13,9 @@ export function useColourway(initial: Colourway = 'weddings') {
   const [colourway, setColourway] = useState<Colourway>(initial)
 
   useEffect(() => {
-    document.documentElement.dataset.colourway = colourway
+    const html = document.documentElement
+    if (html.dataset.colourway && html.dataset.colourway !== colourway) html.dataset.dye = ''
+    html.dataset.colourway = colourway
   }, [colourway])
 
   return { colourway, setColourway }

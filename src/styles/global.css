@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './fonts.css';
 @import 'lenis/dist/lenis.css';
 
 @theme inline {
@@ -23,6 +24,10 @@
     color: var(--cw-paper);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* The dye only runs when a visitor switches colourway, never on first paint. */
+  html[data-dye] {
     transition:
       background-color var(--dur-dye) var(--ease-dye),
       color var(--dur-dye) var(--ease-dye);
@@ -34,8 +39,64 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
+    html[data-dye] {
       transition: none;
     }
+  }
+}
+
+/* Browser surfaces carry the colourway too. */
+::selection {
+  background: var(--cw-lace);
+  color: var(--cw-ink);
+}
+html {
+  caret-color: var(--cw-lace);
+  scrollbar-color: var(--cw-lace) var(--cw-ground);
+  font-variant-numeric: lining-nums;
+}
+a {
+  text-underline-offset: 0.2em;
+}
+
+/* Lace: the colourway's lace colour shown through the lace motif. */
+.lace-fill {
+  background: currentColor;
+  mask: url('/lace.svg') 0 0 / 64px 64px repeat;
+}
+.lace-ground {
+  position: relative;
+  isolation: isolate;
+}
+.lace-ground::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cw-lace);
+  mask: url('/lace.svg') 0 0 / 64px 64px repeat;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+/* Swatch tags hang from their string and sway; still for reduced motion. */
+.swatch {
+  transform: rotate(var(--tilt, 0deg));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .swatch {
+    animation: sway 6s var(--ease-dye) infinite alternate;
+  }
+  .swatch:nth-child(2n) {
+    animation-duration: 7.5s;
+    animation-delay: -2s;
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(calc(var(--tilt, 0deg) - 1.5deg));
+  }
+  to {
+    transform: rotate(calc(var(--tilt, 0deg) + 1.5deg));
   }
 }

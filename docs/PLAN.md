@@ -23,19 +23,21 @@ Tick each box when done and cite evidence (a command output or screenshot path).
 - [x] `src/content/*.ts` from CONTENT.md
 - [x] `scripts/encode.sh`
 
-## Phase 4: Home funnel
+## Phase 4: Home funnel ✅
 
-- [ ] Hero (poster as the LCP element, then video)
-- [ ] Sticky "Book a shoot" CTA with WhatsApp, email and Instagram options
-- [ ] Selected work (vertical reels)
-- [ ] Why a content creator (6 reasons + "you can have both")
-- [ ] Packages (Standard highlighted)
-- [ ] Package builder with a live total and a WhatsApp/email prefill
-- [ ] Process
-- [ ] Testimonials (real only)
-- [ ] FAQ
-- [ ] Enquiry form with endpoint or fallback, plus error and success states
-- [ ] Footer
+Evidence: typecheck/lint/build pass, `npm test` 4/4, `impeccable detect` 0 findings, screenshots in `.impeccable/review/p4/` (375, 768, 1280, 1920). Reels show labelled placeholders until footage arrives.
+
+- [x] Hero (poster as the LCP element, then video)
+- [x] Sticky "Book a shoot" CTA with WhatsApp, email and Instagram options
+- [x] Selected work (vertical reels)
+- [x] Why a content creator (6 reasons + "you can have both")
+- [x] Packages (Standard highlighted)
+- [x] Package builder with a live total and a WhatsApp/email prefill
+- [x] Process
+- [x] Testimonials (real only): section hidden until `src/content/testimonials.ts` has entries
+- [x] FAQ
+- [x] Enquiry form with endpoint or fallback, plus error and success states
+- [x] Footer
 
 ## Phase 5: Signature WebGL
 
@@ -64,5 +66,5 @@ Tick each box when done and cite evidence (a command output or screenshot path).
 - [ ] Reels/footage → `media/source/`
 - [ ] Testimonials, with permission
 - [ ] New logo (placeholder until then)
-- [ ] FAQ ⚠️ items: deposit, cancellation, lead time
+- [x] FAQ ⚠️ items: deposit, cancellation, lead time
 - [ ] Domain and hosting; form endpoint (optional)

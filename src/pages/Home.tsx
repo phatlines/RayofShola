@@ -1,38 +1,50 @@
-// Phase 3 placeholder: proves tokens, colourway switching and prerendered content.
-// The real funnel sections land in Phase 4 (see .impeccable/surfaces/src-pages-home-tsx.md).
-import { colourways, useColourway } from '../theme/colourways'
-import { site } from '../content/site'
-import { packages } from '../content/pricing'
+import { useState } from 'react'
+import { useColourway } from '../theme/colourways'
+import { defaultSelection, type Selection } from '../lib/booking'
+import Nav from '../sections/Nav'
+import Hero from '../sections/Hero'
+import Work from '../sections/Work'
+import Why from '../sections/Why'
+import Packages from '../sections/Packages'
+import Builder from '../sections/Builder'
+import Process from '../sections/Process'
+import Proof from '../sections/Proof'
+import Faq from '../sections/Faq'
+import Closing from '../sections/Closing'
+import StickyCTA from '../components/StickyCTA'
 
 export default function Home() {
   const { colourway, setColourway } = useColourway()
+  const [selection, setSelection] = useState<Selection>(defaultSelection)
 
   return (
-    <main className="min-h-dvh p-6 md:p-14">
-      <p className="font-script text-5xl">{site.name} ✦</p>
-
-      <div className="mt-6 flex gap-2" role="group" aria-label="Colour of the day">
-        {colourways.map((c) => (
-          <button
-            key={c.id}
-            type="button"
-            aria-pressed={colourway === c.id}
-            onClick={() => setColourway(c.id)}
-            className="rounded-full border-2 border-paper px-4 py-2 font-semibold aria-pressed:border-accent aria-pressed:bg-accent"
-          >
-            {c.label}
-          </button>
-        ))}
+    <>
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-full bg-paper px-5 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+      >
+        Skip to content
+      </a>
+      <div className="lace-ground">
+        <Nav />
+        <main id="main">
+          <Hero
+            colourway={colourway}
+            onColourway={setColourway}
+            selection={selection}
+            onSelection={setSelection}
+          />
+          <Work />
+          <Why />
+          <Packages onChoose={(id) => setSelection((s) => ({ ...s, packageId: id }))} />
+          <Builder selection={selection} onSelection={setSelection} />
+          <Process />
+          <Proof />
+          <Faq />
+        </main>
       </div>
-
-      <h1 className="mt-10 font-display text-6xl font-black uppercase leading-[0.86] md:text-9xl">
-        Capture.
-        <span className="block text-lace">Create.</span>
-        <span className="block text-accent">Connect.</span>
-      </h1>
-
-      <p className="mt-8 max-w-xl text-lg">{site.hero.sub}</p>
-      <p className="mt-4">From £{packages[0]!.price}</p>
-    </main>
+      <Closing />
+      <StickyCTA />
+    </>
   )
 }
