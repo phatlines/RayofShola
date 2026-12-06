@@ -1,0 +1,47 @@
+# deps & builds
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.vite-ssg-temp/
+*.tsbuildinfo
+.eslintcache
+
+# env (keep the example)
+.env
+.env.*
+!.env.example
+
+# raw / heavy media (only encoded files in public/media are committed)
+media/source/
+raw-footage/
+*.mov
+*.MOV
+*.mxf
+*.braw
+*.prproj
+*.drp
+
+# reports & test output
+reports/
+coverage/
+.lighthouseci/
+playwright-report/
+test-results/
+
+# impeccable runtime (config, surfaces and design.json ARE committed)
+.impeccable/config.local.json
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp

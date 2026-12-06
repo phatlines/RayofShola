@@ -1,0 +1,57 @@
+# Plan
+
+Tick each box when done and cite evidence (a command output or screenshot path). Commit locally at the end of each phase.
+
+## Phase 1: Docs ✅
+- [x] PRODUCT.md (impeccable init)
+- [x] CLAUDE.md, docs/ARCHITECTURE.md, docs/CONTENT.md, docs/PLAN.md, .gitignore
+- [x] `.impeccable/config.json` (buildPath: code)
+
+## Phase 2: Visual world (impeccable new-work)
+- [ ] 3 directions rendered on the real hero, one picked by the owner
+- [ ] DESIGN.md written (tokens, type, motion language, components)
+
+## Phase 3: Scaffold
+- [ ] Vite + React + TS + vite-react-ssg; record versions in ARCHITECTURE.md
+- [ ] Tailwind v4 + `styles/tokens.css` from DESIGN.md
+- [ ] Lenis + GSAP wiring with a reduced-motion branch
+- [ ] ESLint and Prettier; `typecheck`, `lint` and `build` scripts pass
+- [ ] `src/content/*.ts` from CONTENT.md
+- [ ] `scripts/encode.sh`
+
+## Phase 4: Home funnel
+- [ ] Hero (poster as the LCP element, then video)
+- [ ] Sticky "Book a shoot" CTA with WhatsApp, email and Instagram options
+- [ ] Selected work (vertical reels)
+- [ ] Why a content creator (6 reasons + "you can have both")
+- [ ] Packages (Standard highlighted)
+- [ ] Package builder with a live total and a WhatsApp/email prefill
+- [ ] Process
+- [ ] Testimonials (real only)
+- [ ] FAQ
+- [ ] Enquiry form with endpoint or fallback, plus error and success states
+- [ ] Footer
+
+## Phase 5: Signature WebGL
+- [ ] ReelRibbon scene with the light-leak shader, lazy-loaded
+- [ ] Capability gate and fallback reel
+- [ ] Pause when off-screen; dispose resources on unmount
+
+## Phase 6: Other routes and SEO
+- [ ] /work with filters, /privacy, 404
+- [ ] Meta tags, OG image, LocalBusiness + Offer JSON-LD, sitemap.xml, robots.txt
+
+## Phase 7: QA → 9/10
+- [ ] Screenshots at 375, 768, 1280 and 1920px
+- [ ] Reduced-motion pass
+- [ ] Keyboard pass
+- [ ] Lighthouse mobile: Performance ≥90, Accessibility ≥95, SEO ≥95; save the JSON to `reports/` (gitignored)
+- [ ] Scorecard (PROMPT.md) ≥9 average, with evidence
+- [ ] Final list of `TODO(content)` and `TODO(asset)` items for the owner
+
+## Waiting on the owner
+- [ ] Reels/footage → `media/source/`
+- [ ] Testimonials, with permission
+- [ ] New logo (placeholder until then)
+- [ ] FAQ ⚠️ items: deposit, cancellation, lead time
+- [ ] Domain and hosting; form endpoint (optional)
