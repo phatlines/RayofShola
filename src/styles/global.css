@@ -100,3 +100,27 @@ a {
     transform: rotate(calc(var(--tilt, 0deg) + 1.5deg));
   }
 }
+
+/* Dye sweep: the new colourway wicks outward from the clicked swatch. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: dye-wick var(--dur-dye) var(--ease-dye);
+}
+@keyframes dye-wick {
+  from {
+    clip-path: circle(0 at var(--dye-x, 50%) var(--dye-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--dye-x, 50%) var(--dye-y, 50%));
+  }
+}
+
+/* When the cloth scene is live it replaces the DOM tags visually; they stay for screen readers. */
+[data-webgl='on'] .swatch {
+  animation: none;
+  opacity: 0;
+}

@@ -35,7 +35,7 @@ src/
   pages/                  # Home, Work, Privacy, NotFound
   sections/               # one file per home section
   components/             # Logo, Button, ReelCard, VideoPlayer, StickyCTA, PackageCard, Builder, EnquiryForm
-  three/                  # SwatchTags scene (lazy chunk) + shaders/
+  three/                  # ClothScene (lazy chunk) + shaders/
   theme/                  # colourways.ts + useColourway (sets data-colourway on <html>, dye-sweep transition)
   motion/                 # lenis.ts, gsap.ts (register plugins once), hooks (useReveal, useSplit)
   content/                # site.ts, pricing.ts, reels.ts, testimonials.ts, faq.ts  ← all copy/data
@@ -61,7 +61,7 @@ scripts/encode.sh
 
 ## WebGL (one signature moment)
 
-- `three/SwatchTags.tsx`: reels hang as fabric swatch tags. Each one is a subdivided plane with a video texture and a vertex shader that sways and drapes with scroll velocity (pinned at the top hole).
+- `three/ClothScene.tsx` (+ `clothShader.ts`, mounted by `components/HangingTags.tsx`): reels hang as fabric swatch tags. Each one is a subdivided plane with a video texture and a vertex shader that sways and drapes with scroll velocity (pinned at the top hole).
 - Load it with `React.lazy` only after the hero has painted and the section is near the viewport.
 - Gate it: use WebGL only if WebGL2 is present, reduced motion is off, and `navigator.hardwareConcurrency >= 4` (or the device is not low-memory).
 - Fallback: the same tags as DOM `<video>` cards with a CSS/GSAP sway (and no sway when reduced motion is on).

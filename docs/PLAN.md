@@ -39,12 +39,14 @@ Evidence: typecheck/lint/build pass, `npm test` 4/4, `impeccable detect` 0 findi
 - [x] Enquiry form with endpoint or fallback, plus error and success states
 - [x] Footer
 
-## Phase 5: Signature WebGL
+## Phase 5: Signature WebGL ✅
 
-- [ ] SwatchTags scene: reels as cloth planes with video textures that sway with scroll velocity, lazy-loaded
-- [ ] Colourway switch: a dye sweep that re-dyes the whole page
-- [ ] Capability gate and fallback reel
-- [ ] Pause when off-screen; dispose resources on unmount
+Evidence: `three/ClothScene.tsx` (lazy chunk, 236 KB gz), initial JS ≈158 KB gz; verified WebGL on + colourway re-dye in browser at 1280. Reduced-motion path is code-only (not emulated in browser yet; Phase 7).
+
+- [x] SwatchTags scene: reels as cloth planes with video textures that sway with scroll velocity, lazy-loaded
+- [x] Colourway switch: a dye sweep that re-dyes the whole page
+- [x] Capability gate and fallback reel
+- [x] Pause when off-screen; dispose resources on unmount
 
 ## Phase 6: Other routes and SEO
 

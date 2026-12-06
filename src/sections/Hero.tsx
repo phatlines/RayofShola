@@ -1,14 +1,14 @@
-import { colourways, type Colourway } from '../theme/colourways'
+import { colourways, type Colourway, type DyeOrigin } from '../theme/colourways'
 import { packages } from '../content/pricing'
 import { site } from '../content/site'
 import { bookingMessage, quote, whatsappUrl, type Selection } from '../lib/booking'
-import SwatchTag from '../components/SwatchTag'
+import HangingTags from '../components/HangingTags'
 import { ArrowIcon, WhatsAppIcon } from '../components/Icons'
 import { reels } from '../content/reels'
 
 type Props = {
   colourway: Colourway
-  onColourway: (c: Colourway) => void
+  onColourway: (c: Colourway, origin?: DyeOrigin) => void
   selection: Selection
   onSelection: (s: Selection) => void
 }
@@ -31,7 +31,7 @@ export default function Hero({ colourway, onColourway, selection, onSelection }:
               key={c.id}
               type="button"
               aria-pressed={colourway === c.id}
-              onClick={() => onColourway(c.id)}
+              onClick={(e) => onColourway(c.id, { x: e.clientX, y: e.clientY })}
               className="rounded-full border-2 border-paper/80 px-4 py-2 text-sm font-semibold transition-colors hover:border-paper aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-ink"
             >
               {c.label}
@@ -71,29 +71,26 @@ export default function Hero({ colourway, onColourway, selection, onSelection }:
       </div>
 
       <div className="relative flex flex-col gap-10 lg:col-span-5">
-        <div className="relative pt-10" aria-label="Recent reels" role="group">
-          <span
-            aria-hidden
-            className="absolute top-0 -right-10 -left-4 h-px bg-paper/60 lg:-right-10"
-          />
-          <div className="grid grid-cols-3 gap-3 md:gap-5">
-            <SwatchTag reel={heroReels[0]} label="The entrance" tone="accent" tilt={-3} />
-            <SwatchTag
-              reel={heroReels[1]}
-              label="On the dance floor"
-              tone="lace"
-              tilt={2}
-              className="mt-10"
-            />
-            <SwatchTag
-              reel={heroReels[2]}
-              label="The little details"
-              tone="ink"
-              tilt={-1.5}
-              className="mt-4"
-            />
-          </div>
-        </div>
+        <HangingTags
+          colourway={colourway}
+          tags={[
+            { reel: heroReels[0], label: 'The entrance', tone: 'accent', tilt: -3 },
+            {
+              reel: heroReels[1],
+              label: 'On the dance floor',
+              tone: 'lace',
+              tilt: 2,
+              offset: 'mt-10',
+            },
+            {
+              reel: heroReels[2],
+              label: 'The little details',
+              tone: 'ink',
+              tilt: -1.5,
+              offset: 'mt-4',
+            },
+          ]}
+        />
 
         <form
           aria-label="Quick booking"
