@@ -1,13 +1,11 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../motion/gsap'
 import { ButtonLink, CallLink } from '../components/Button'
-import Frame from '../components/Frame'
 import Roll from '../components/Roll'
 import { InstagramIcon, MailIcon, WhatsAppIcon } from '../components/Icons'
-import { reels } from '../content/reels'
 import { site } from '../content/site'
 
-/** "Let's create" with the footage showing through the letters, then every way to get in touch. */
+/** "Let's create", uncovered line by line, then every way to get in touch. */
 export default function Closing() {
   const root = useRef<HTMLElement>(null)
   const { contact } = site
@@ -16,11 +14,10 @@ export default function Closing() {
     () => {
       gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
         // A block wipes across each line, the line appears under it, the block slides off.
-        // Hidden lines are drawn in the ground colour: under the darken blend they vanish without fading the mask.
         const q = gsap.utils.selector(root)
-        const lines = q('.big .ln')
-        gsap.set(lines, { color: 'var(--ground)' })
-        const tl = gsap.timeline({ scrollTrigger: { trigger: '.knock', start: 'top 75%' } })
+        const lines = q('.lets .ln')
+        gsap.set(lines, { opacity: 0 })
+        const tl = gsap.timeline({ scrollTrigger: { trigger: '.lets', start: 'top 75%' } })
         q('.rl-bar').forEach((bar, i) => {
           const blocks = bar.querySelectorAll('i')
           const at = i * 0.14
@@ -30,7 +27,7 @@ export default function Closing() {
             { scaleX: 1, duration: 0.55, ease: 'expo.inOut', stagger: 0.07 },
             at,
           )
-            .set(lines[i] ?? [], { clearProps: 'color' }, at + 0.62)
+            .set(lines[i] ?? [], { opacity: 1 }, at + 0.62)
             .set(blocks, { transformOrigin: '100% 50%' }, at + 0.62)
             .to(blocks, { scaleX: 0, duration: 0.65, ease: 'expo.inOut', stagger: 0.07 }, at + 0.62)
         })
@@ -50,9 +47,8 @@ export default function Closing() {
       ref={root}
       className="grid min-h-svh grid-cols-[minmax(0,1fr)] content-center gap-10 px-6 pt-36 pb-8"
     >
-      <div className="knock">
-        <Frame reel={reels[1]} tone="t1" />
-        <p className="big">
+      <div className="lets">
+        <p className="lets-txt">
           <span aria-hidden>
             <span className="ln block">Let's</span>
             <span className="ln block">create</span>

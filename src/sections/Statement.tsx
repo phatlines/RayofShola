@@ -37,7 +37,7 @@ export default function Statement() {
   )
 
   return (
-    <section ref={root} className="statement">
+    <section ref={root} className="statement keep-dark">
       <Frame reel={reels[0]} tone="t5">
         <div className="shade" />
       </Frame>

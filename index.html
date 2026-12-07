@@ -4,11 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0908" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
     <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
+      // Saved light/dark choice, applied before the first paint. Dark (After Dark) is the default.
+      try {
+        if (localStorage.getItem('ros-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#f3efe8'
+        }
+      } catch (e) {}
       // The intro plays once per visit, on the home page, when motion is allowed. Styles in cinema.css.
       try {
         if (location.pathname === '/' && !sessionStorage.getItem('ros-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches)

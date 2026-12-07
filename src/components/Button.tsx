@@ -112,3 +112,32 @@ export function CallLink({
     </a>
   )
 }
+
+/**
+ * Package CTA: pill and a stand-alone circle beside it. On hover the right circle folds away and a
+ * twin comes in from the left, so nothing travels the full width (lighter on small screens).
+ */
+export function SplitLink({
+  label,
+  variant = 'ghost',
+  className = '',
+  ...a
+}: {
+  label: string
+  variant?: 'ghost' | 'ink'
+  className?: string
+} & AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return (
+    <a {...a} className={`split split-${variant} ${className}`}>
+      <span className="split-dot split-l" aria-hidden>
+        <Arrow dir="right" />
+      </span>
+      <span className="split-pill">
+        <Roll text={label} />
+      </span>
+      <span className="split-dot split-r" aria-hidden>
+        <Arrow dir="right" />
+      </span>
+    </a>
+  )
+}

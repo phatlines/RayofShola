@@ -14,11 +14,11 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-line: var(--line);
+  --color-on-accent: var(--on-accent);
+  --color-error: var(--error);
 }
 
 @theme {
-  --color-error: #9b1c1c; /* form errors on paper (7.5:1) */
-  --color-error-dark: #ff9f8f; /* form errors on the ground */
   --font-display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
   --font-body: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Fragment Mono', ui-monospace, monospace;
@@ -64,7 +64,7 @@
 
   ::selection {
     background: var(--accent);
-    color: var(--ground);
+    color: var(--on-accent);
   }
 
   a {
@@ -281,45 +281,110 @@
   --to-x: 0;
   --to-y: 300%;
 }
-/* Package CTAs: the chip travels from the right end to the left, the label steps aside for it. */
-.btn-slide {
-  min-height: 54px;
-  justify-content: flex-start;
+/* Package CTA: pill + stand-alone circle (8px apart). Hover: the right circle folds, its twin enters left. */
+.split {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
 }
-.btn-slide .chip {
-  position: absolute;
-  top: 6px;
-  left: calc(100% - 46px);
+.split-pill {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 52px;
+  padding: 0 22px;
+  border: 1px solid var(--split-line);
+  border-radius: 999px;
+  background: var(--split-bg);
+  color: var(--split-fg);
   transition:
-    left 0.8s var(--ease-io),
-    background 0.4s,
-    color 0.4s;
+    background 0.45s var(--ease-io),
+    color 0.45s var(--ease-io),
+    border-color 0.45s var(--ease-io);
 }
-.btn-slide > .roll {
-  transition: transform 0.8s var(--ease-io);
+.split-dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--split-dot);
+  color: var(--split-dotfg);
+  overflow: hidden;
+  transition:
+    width 0.6s var(--ease-io),
+    margin 0.6s var(--ease-io),
+    transform 0.6s var(--ease-io);
 }
-.btn-slide:is(:hover, :focus-visible) .chip {
-  left: 6px;
+.split-l {
+  width: 0;
+  margin-right: 0;
+  transform: scale(0) translateX(-40%);
 }
-.btn-slide:is(:hover, :focus-visible) > .roll {
-  transform: translateX(38px);
+.split-r {
+  margin-left: 8px;
+}
+.split:is(:hover, :focus-visible) .split-l {
+  width: 52px;
+  margin-right: 8px;
+  transform: none;
+}
+.split:is(:hover, :focus-visible) .split-r {
+  width: 0;
+  margin-left: 0;
+  transform: scale(0) translateX(40%);
+}
+.split:is(:hover, :focus-visible) .split-pill {
+  background: var(--split-dot);
+  border-color: var(--split-dot);
+  color: var(--split-dotfg);
+}
+.split:focus-visible {
+  outline: none;
+}
+.split:focus-visible .split-pill {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.split-ghost {
+  --split-bg: transparent;
+  --split-fg: var(--paper);
+  --split-line: color-mix(in srgb, var(--paper) 40%, transparent);
+  --split-dot: var(--paper);
+  --split-dotfg: var(--ground);
+}
+/* On a paper surface */
+.split-ink {
+  --split-bg: var(--ground);
+  --split-fg: var(--paper);
+  --split-line: var(--ground);
+  --split-dot: var(--accent);
+  --split-dotfg: var(--on-accent);
 }
 .btn-pri {
   background: var(--accent);
-  color: var(--ground);
+  color: var(--on-accent);
+  transition: color 0.35s 0.05s;
   --fill: var(--paper);
   --chip: var(--ground);
   --chipfg: var(--paper);
+}
+.btn-pri:is(:hover, :focus-visible) {
+  color: var(--ground);
 }
 .btn-pri:is(:hover, :focus-visible) .chip {
   background: var(--accent);
   color: var(--ground);
 }
 .btn-ghost {
-  border-color: rgb(238 233 225 / 0.4);
+  border-color: color-mix(in srgb, var(--paper) 40%, transparent);
   color: var(--paper);
   --fill: var(--paper);
-  --chip: rgb(238 233 225 / 0.12);
+  --chip: color-mix(in srgb, var(--paper) 12%, transparent);
   --chipfg: var(--paper);
   transition: color 0.35s 0.05s;
 }
@@ -340,17 +405,17 @@
   transition: color 0.35s 0.05s;
 }
 .btn-ink:is(:hover, :focus-visible) {
-  color: var(--ground);
+  color: var(--on-accent);
 }
 .btn-ink:is(:hover, :focus-visible) .chip {
   background: var(--ground);
   color: var(--paper);
 }
 .btn-outline {
-  border-color: rgb(10 9 8 / 0.3);
+  border-color: color-mix(in srgb, var(--ground) 30%, transparent);
   color: var(--ground);
   --fill: var(--ground);
-  --chip: rgb(10 9 8 / 0.08);
+  --chip: color-mix(in srgb, var(--ground) 8%, transparent);
   --chipfg: var(--ground);
   transition: color 0.35s 0.05s;
 }
@@ -483,14 +548,16 @@
   border-radius: 4px;
   background: var(--paper);
   color: var(--ground);
-  box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.6);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ground) 14%, transparent),
+    0 12px 30px -14px rgb(0 0 0 / 0.6);
   transition:
     width 0.7s var(--ease-io),
     padding 0.7s var(--ease-io),
     border-radius 0.7s var(--ease-io);
 }
 .navc.is-min {
-  width: min(16.5rem, 100%);
+  width: min(19rem, 100%);
   padding: 7px 7px 7px 14px;
   border-radius: 12px;
 }
@@ -525,7 +592,7 @@
   width: 0;
   height: 40px;
   border-radius: 8px;
-  background: rgb(10 9 8 / 0.07);
+  background: color-mix(in srgb, var(--ground) 7%, transparent);
   overflow: hidden;
   opacity: 0;
   cursor: pointer;
@@ -539,7 +606,7 @@
   opacity: 1;
 }
 .navc-burger:hover {
-  background: rgb(10 9 8 / 0.14);
+  background: color-mix(in srgb, var(--ground) 14%, transparent);
 }
 .navc-burger i {
   position: absolute;
@@ -627,7 +694,7 @@
   position: fixed;
   inset: 0;
   z-index: 49;
-  background: rgb(10 9 8 / 0.6);
+  background: color-mix(in srgb, var(--ground) 60%, transparent);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.5s;
@@ -635,6 +702,62 @@
 .nav-dim.is-on {
   opacity: 1;
   pointer-events: auto;
+}
+
+/* Theme switch: sun ↔ moon in the nav card; full-screen pixel blocks cover the change. */
+.theme-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ground) 7%, transparent);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.theme-btn:hover {
+  background: color-mix(in srgb, var(--ground) 14%, transparent);
+}
+.theme-btn svg {
+  overflow: visible;
+  transition: transform 0.7s var(--ease-io);
+}
+.theme-cut {
+  transition: transform 0.7s var(--ease-io);
+}
+.theme-disc {
+  transition: r 0.7s var(--ease-io);
+}
+.theme-rays {
+  transform-origin: 12px 12px;
+  transform: scale(0.4) rotate(-45deg);
+  opacity: 0;
+  transition:
+    transform 0.7s var(--ease-io),
+    opacity 0.4s;
+}
+[data-theme='light'] .theme-btn svg {
+  transform: rotate(90deg);
+}
+[data-theme='light'] .theme-cut {
+  transform: translate(9px, -9px);
+}
+[data-theme='light'] .theme-disc {
+  r: 4.5px;
+}
+[data-theme='light'] .theme-rays {
+  transform: none;
+  opacity: 1;
+}
+.theme-px {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  pointer-events: none;
+}
+.theme-px i {
+  opacity: 0;
 }
 
 /* Intro: SSR renders it; an inline script in index.html turns it on once per visit. CSS fades it out
@@ -663,11 +786,12 @@ html.intro-on .intro {
   .roll .ch,
   .btn::before,
   .btn .chip svg,
-  .btn-slide .chip,
-  .btn-slide > .roll,
+  .split-pill,
+  .split-dot,
   .call-fill,
   .navc,
   .navc *,
+  .theme-btn *,
   .nav-dim {
     transition: none !important;
   }

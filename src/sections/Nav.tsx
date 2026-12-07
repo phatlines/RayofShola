@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Logo from '../components/Logo'
 import Roll from '../components/Roll'
 import Frame from '../components/Frame'
+import ThemeToggle from '../components/ThemeToggle'
 import { TriIcon } from '../components/Icons'
 import { packages } from '../content/pricing'
 import { site } from '../content/site'
@@ -88,26 +89,29 @@ export default function Nav() {
       />
       <header
         data-nav
-        className="pointer-events-none fixed inset-x-4 top-4 z-50 flex items-start justify-between md:inset-x-5 md:top-5"
+        className="pointer-events-none fixed inset-x-4 top-4 z-50 flex items-start justify-center md:inset-x-5 md:top-5"
       >
         <div className={`navc ${min ? 'is-min' : ''} ${open ? 'is-open' : ''}`}>
           <div className="navc-top">
             <a href="/" aria-label={`${site.name} home`} className="navc-logo">
               <Logo sub="Event content creator" />
             </a>
-            <button
-              ref={burger}
-              type="button"
-              className="navc-burger"
-              aria-expanded={open}
-              aria-controls="nav-menu"
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              tabIndex={min ? 0 : -1}
-              onClick={() => setOpen((o) => !o)}
-            >
-              <i />
-              <i />
-            </button>
+            <span className="flex items-center gap-1.5">
+              <ThemeToggle />
+              <button
+                ref={burger}
+                type="button"
+                className="navc-burger"
+                aria-expanded={open}
+                aria-controls="nav-menu"
+                aria-label={open ? 'Close menu' : 'Open menu'}
+                tabIndex={min ? 0 : -1}
+                onClick={() => setOpen((o) => !o)}
+              >
+                <i />
+                <i />
+              </button>
+            </span>
           </div>
 
           {/* The full card's row: shown at the top of the page, folded away past it. */}
@@ -177,9 +181,13 @@ export default function Nav() {
             </div>
           </div>
         </div>
-        <div className="label pointer-events-auto hidden gap-1.5 text-right md:grid">
-          <Clock />
+        <div className={`label pointer-events-auto absolute top-1 left-0 hidden gap-1.5 transition-opacity duration-300 lg:grid ${open ? 'opacity-0' : ''}`}>
+          <span>{site.descriptor.split(' · ')[0]}</span>
           <span className="text-mute">Weddings · Birthdays · Brands</span>
+        </div>
+        <div className={`label pointer-events-auto absolute top-1 right-0 hidden gap-1.5 text-right transition-opacity duration-300 lg:grid ${open ? 'opacity-0' : ''}`}>
+          <Clock />
+          <span className="text-mute">Local time</span>
         </div>
       </header>
     </>

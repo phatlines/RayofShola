@@ -1,6 +1,6 @@
 import { addOns, packages, type Package } from '../content/pricing'
 import { site } from '../content/site'
-import { ButtonLink } from '../components/Button'
+import { SplitLink } from '../components/Button'
 
 type Props = { onChoose: (id: Package['id']) => void }
 
@@ -28,12 +28,14 @@ export default function Packages({ onChoose }: Props) {
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-display text-2xl leading-tight font-bold">{p.name}</h3>
                   {pop && (
-                    <p className="label shrink-0 rounded-[2px] bg-accent px-2 py-1 text-ink">
+                    <p className="label shrink-0 rounded-[2px] bg-accent px-2 py-1 text-on-accent">
                       Most popular
                     </p>
                   )}
                 </div>
-                <p className={`mt-1.5 min-h-[3rem] leading-snug ${pop ? 'opacity-75' : 'text-mute'}`}>
+                <p
+                  className={`mt-1.5 min-h-[3rem] leading-snug ${pop ? 'opacity-75' : 'text-mute'}`}
+                >
                   {p.for}
                 </p>
                 <p className="mt-6 font-display text-7xl leading-none font-extrabold tracking-[-0.03em]">
@@ -55,12 +57,12 @@ export default function Packages({ onChoose }: Props) {
                   ))}
                 </dl>
                 <div className="mt-auto pt-7">
-                  <ButtonLink
+                  <SplitLink
                     href="#book"
                     onClick={() => onChoose(p.id)}
                     label={`Choose ${p.name.replace(/^The /, '')}`}
                     variant={pop ? 'ink' : 'ghost'}
-                    className="btn-slide w-full"
+                    className="w-full"
                   />
                 </div>
               </li>

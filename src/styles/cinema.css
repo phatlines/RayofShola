@@ -57,7 +57,7 @@ html.intro-on {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(var(--ground), transparent 18%, transparent 70%, rgb(10 9 8 / 0.65));
+  background: linear-gradient(var(--ground), transparent 18%, transparent 70%, color-mix(in srgb, var(--ground) 65%, transparent));
 }
 .hero .strip {
   display: grid;
@@ -173,6 +173,7 @@ html.intro-on {
 /* ── statement: the arch's frame, now full bleed ── */
 .statement {
   position: relative;
+  background: var(--ground);
   height: 100vh;
   height: 100svh;
   display: grid;
@@ -338,37 +339,26 @@ html.intro-on {
   padding-bottom: 12px;
 }
 
-/* ── "Let's create": the footage shows through the letters ── */
-.knock {
+/* ── "Let's create": the site's display type, in a grey that reads on both grounds ── */
+.lets {
   position: relative;
-  isolation: isolate;
-  background: var(--ground);
-  overflow: hidden;
   width: fit-content;
 }
-.knock > .frame {
-  position: absolute;
-  inset: 2px;
-}
-.knock .big {
-  position: relative;
+.lets-txt {
   font-family: var(--font-display);
   font-variation-settings:
-    'wdth' 75,
+    'wdth' 80,
     'opsz' 96;
   font-weight: 800;
-  font-size: clamp(4.5rem, 23vw, 22rem);
-  line-height: 0.8;
-  letter-spacing: -0.035em;
+  font-size: clamp(4.5rem, 21vw, 20rem);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #fff;
-  background: var(--ground);
-  /* white letters keep the footage, the ground stays the ground: works the same over a <video> */
-  mix-blend-mode: darken;
+  color: var(--lets);
 }
 
-/* Block reveal (after the muyiwa portfolio): paper with a coral tail, outside the blend so it stays visible. */
-.knock .rl-bar {
+/* Block reveal (after the muyiwa portfolio): a paper block with a coral tail uncovers each line. */
+.lets .rl-bar {
   position: absolute;
   left: -0.5%;
   right: -0.5%;

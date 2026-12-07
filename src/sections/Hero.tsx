@@ -50,19 +50,38 @@ export default function Hero() {
           const count = { v: 0 }
           const counter = document.querySelector('.intro .count')
           gsap.set('.arch', { clipPath: 'inset(50% 0 50% 0)' })
-          tl.to('.intro .bar', { scaleX: 1, duration: 0.5, stagger: { each: 0.09, from: 'end' }, ease: 'power2.out' })
-            .to(count, {
-              v: 100,
-              duration: 1.1,
-              ease: 'power1.inOut',
-              onUpdate: () => {
-                if (counter) counter.textContent = String(Math.round(count.v)).padStart(3, '0')
+          tl.to('.intro .bar', {
+            scaleX: 1,
+            duration: 0.5,
+            stagger: { each: 0.09, from: 'end' },
+            ease: 'power2.out',
+          })
+            .to(
+              count,
+              {
+                v: 100,
+                duration: 1.1,
+                ease: 'power1.inOut',
+                onUpdate: () => {
+                  if (counter) counter.textContent = String(Math.round(count.v)).padStart(3, '0')
+                },
               },
-            }, 0)
+              0,
+            )
             .to('.intro .bar', { height: 14, duration: 0.45, ease: 'power3.inOut' })
-            .to('.intro .bars', { scaleX: 6, scaleY: 3.2, autoAlpha: 0, duration: 0.6, ease: 'power3.in' })
+            .to('.intro .bars', {
+              scaleX: 6,
+              scaleY: 3.2,
+              autoAlpha: 0,
+              duration: 0.6,
+              ease: 'power3.in',
+            })
             .to('.intro', { autoAlpha: 0, duration: 0.3 }, '<.35')
-            .to('.arch', { clipPath: 'inset(0% 0 0% 0)', duration: 1.3, ease: 'expo.inOut' }, '<-.1')
+            .to(
+              '.arch',
+              { clipPath: 'inset(0% 0 0% 0)', duration: 1.3, ease: 'expo.inOut' },
+              '<-.1',
+            )
         }
         tl.to(lines, { yPercent: 0, duration: 1.2, stagger: 0.08 }, tl.duration() ? '-=.6' : 0.1)
           .to(chrome, { autoAlpha: 1, duration: 0.8, stagger: 0.04 }, '<.2')
@@ -87,21 +106,38 @@ export default function Hero() {
           const first = strip.children[0] as HTMLElement | undefined
           if (!first) return
           const fh = first.offsetHeight + 10
-          const idx = Math.floor((-Number(gsap.getProperty(strip, 'y')) + innerHeight / 2) / fh) % slots.length
+          const idx =
+            Math.floor((-Number(gsap.getProperty(strip, 'y')) + innerHeight / 2) / fh) %
+            slots.length
           if (idx === last) return
           last = idx
-          lists.forEach((list) => list.forEach((li, i) => li.classList.toggle('on', i === idx % list.length)))
+          lists.forEach((list) =>
+            list.forEach((li, i) => li.classList.toggle('on', i === idx % list.length)),
+          )
         }
         gsap.ticker.add(track)
 
         // 4 · scroll: the arch opens to full bleed, the copy clears, the strip slows
         gsap
-          .timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: '+=120%', scrub: 1, pin: true } })
-          .to('.arch', { width: '100vw', top: 0, height: '100vh', borderRadius: 0, ease: 'power2.inOut' }, 0)
+          .timeline({
+            scrollTrigger: {
+              trigger: root.current,
+              start: 'top top',
+              end: '+=120%',
+              scrub: 1,
+              pin: true,
+            },
+          })
+          .to(
+            '.arch',
+            { width: '100vw', top: 0, height: '100vh', borderRadius: 0, ease: 'power2.inOut' },
+            0,
+          )
           .to('.side.l', { xPercent: -140, autoAlpha: 0 }, 0)
           .to('.side.r', { xPercent: 140, autoAlpha: 0 }, 0)
-          .to('h1', { yPercent: -18, autoAlpha: 0, ease: 'power1.in' }, 0)
-          .to('.side-copy', { y: 60, autoAlpha: 0 }, 0)
+          // Text leaves before the footage reaches it, so it never sits on the frame (light mode included).
+          .to('h1', { yPercent: -18, autoAlpha: 0, duration: 0.1, ease: 'none' }, 0)
+          .to('.side-copy', { y: 60, autoAlpha: 0, duration: 0.1, ease: 'none' }, 0)
           .to(run, { timeScale: 0.15 }, 0)
 
         return () => {
@@ -163,7 +199,8 @@ export default function Hero() {
         </h1>
         <div className="side-copy">
           <p>
-            <strong className="font-semibold text-paper">{site.hero.headline}</strong> {site.hero.short}
+            <strong className="font-semibold text-paper">{site.hero.headline}</strong>{' '}
+            {site.hero.short}
           </p>
           <div className="flex flex-wrap gap-2 md:flex-nowrap">
             <ButtonLink href="#book" label={site.hero.primaryCta} />

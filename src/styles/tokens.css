@@ -1,8 +1,13 @@
 /*
  * After Dark: the page is near-black so the footage carries the colour.
  * One hot accent (coral) on a few words and the main button only.
+ *
+ * Light mode swaps the roles: "ground" is always the page, "paper" always the text and the
+ * few contrasting surfaces (nav card, popular package, receipt), which turn dark.
+ * `.keep-dark` pins a subtree (text over footage) to the dark values in either mode.
  */
-:root {
+:root,
+[data-theme='light'] .keep-dark {
   --ground: #0a0908; /* the page */
   --raise: #151311; /* cards and panels on the ground */
   --paper: #eee9e1; /* text, light surfaces */
@@ -11,7 +16,48 @@
   --accent: #ff5a3c; /* coral: main CTA, one word per heading at most */
   --accent-ink: #b3361f; /* coral as small text or marks on paper (5.4:1) */
   --line: rgb(238 233 225 / 0.14);
+  --error: #9b1c1c; /* form errors on paper (7.5:1) */
+  color-scheme: dark;
+}
 
+[data-theme='light'] {
+  --ground: #f3efe8;
+  --raise: #e7e1d7;
+  --paper: #13110f;
+  --mute: #655e57; /* 5.6:1 on ground, 4.9:1 on raise */
+  --soft: #45403a;
+  --accent: #e2492a; /* darker coral: 3.5:1 as display text on ground, 4.9:1 under ink */
+  --accent-ink: #ff7a5c; /* coral as small text on the (now dark) paper surfaces */
+  --line: rgb(19 17 15 / 0.15);
+  --error: #ff9f8f;
+  color-scheme: light;
+}
+
+:root {
+  --on-accent: #0a0908; /* text on coral, both modes */
+  --field-ink: #0a0908; /* text in the white form fields, both modes */
+  --lets: #77706a; /* mid grey that holds 4:1 on both grounds */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.keep-dark {
+  color: var(--paper);
+}
+
+/* Phones: the hero copy sits on the footage, so the hero keeps the dark values there too. */
+@media (max-width: 820px) {
+  [data-theme='light'] .hero {
+    --ground: #0a0908;
+    --raise: #151311;
+    --paper: #eee9e1;
+    --mute: #8f8880;
+    --soft: #c9c2b8;
+    --accent: #ff5a3c;
+    --accent-ink: #b3361f;
+    --line: rgb(238 233 225 / 0.14);
+    color: var(--paper);
+    background: var(--ground);
+    color-scheme: dark;
+  }
 }

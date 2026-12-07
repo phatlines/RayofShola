@@ -156,7 +156,7 @@ export default function Builder({ selection, onSelection }: Props) {
       </p>
     )
   const input =
-    'mt-1.5 w-full rounded-[3px] border border-ink/25 bg-white px-3.5 py-3 text-ink outline-none focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-ink aria-invalid:border-error'
+    'mt-1.5 w-full rounded-[3px] border border-(--field-ink)/25 bg-white px-3.5 py-3 text-(--field-ink) outline-none focus:border-(--field-ink) focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-ink aria-invalid:border-error'
 
   return (
     <section
@@ -198,7 +198,7 @@ export default function Builder({ selection, onSelection }: Props) {
                     <span className="block font-semibold">
                       {p.name}
                       {p.mostPopular && (
-                        <span className="label ml-2 inline-block rounded-[2px] whitespace-nowrap bg-accent px-1.5 py-0.5 text-ink">
+                        <span className="label ml-2 inline-block rounded-[2px] whitespace-nowrap bg-accent px-1.5 py-0.5 text-on-accent">
                           Most popular
                         </span>
                       )}
