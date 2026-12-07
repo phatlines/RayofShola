@@ -75,6 +75,8 @@ export const site = {
     traditional: 'Traditional videographer = polished, cinematic keepsake',
     creator: 'Mobile content creator = instant, social-ready memories',
     punchline: 'Best of both? You can have both.',
+    // Same words as the FAQ answer to "I already have a videographer".
+    note: 'They create the polished keepsake; I create social-ready content you can post while the excitement is still fresh.',
   },
 
   perfectFor: [

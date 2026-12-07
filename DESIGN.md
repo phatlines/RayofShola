@@ -151,6 +151,10 @@ Frames and cards: 2–4px corners. Buttons: full pill with a round arrow chip. T
 
 Paper nav card, centred: the logo (`Logo.tsx`: coral-ink S symbol + ink wordmark whose two o's are glint eyes that watch the pointer), a pause/play motion button and the sun/moon theme switch, roll links with a coral marker and superscript counts, `[ Book a shoot █ ]` bracket CTA. Past 120px of scroll the card folds into a pill (logo + menu button, after sunday.ai); the button opens it into a menu card (big display links, a window onto /work, the descriptor) over a dimmed page. Escape, a link or scrolling away closes it.
 
+### Best of both (Why)
+
+The videographer's film and the creator's feed as two placeholder frames, 16:9 and 9:16, at one shared height (columns 256fr : 81fr), so the shapes make the point. The 9:16 frame takes her first real reel once there is one. Heading and the FAQ line sit in the FAQ's 4-column slot, bottom-aligned with the captions; on phones the film runs full width and the feed sits beside its caption.
+
 ### Reel card
 
 9:16 frame, pixel-block hover, decoding title, `01 · Wedding` metadata. Placeholder frames say "Reel soon".

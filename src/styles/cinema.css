@@ -301,6 +301,42 @@ html.intro-on {
   transition-delay: 0.25s;
 }
 
+/* ── why · best of both: film (16:9) and feed (9:16) share one height ── */
+.both-title {
+  font-family: var(--font-display);
+  font-variation-settings:
+    'wdth' 82,
+    'opsz' 96;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.both {
+  display: grid;
+  gap: 40px;
+}
+/* Phones: the film full width; the feed beside its caption at the film's height (81 of 256), bottoms aligned. */
+.both-feed {
+  display: grid;
+  grid-template-columns: minmax(0, 81fr) minmax(0, 175fr);
+  align-items: end;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  /* 256fr : 81fr gives a 16:9 and a 9:16 frame the same height. */
+  .both {
+    grid-template-columns: minmax(0, 256fr) minmax(0, 81fr);
+    gap: 16px;
+  }
+  .both-feed {
+    display: block;
+  }
+  .both-feed figcaption {
+    margin-top: 16px;
+  }
+}
+
 /* ── process: pinned word stack ── */
 .stack-sec {
   position: relative;
