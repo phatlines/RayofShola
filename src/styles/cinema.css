@@ -165,10 +165,11 @@ html.intro-on {
   display: grid;
   gap: 18px;
   justify-items: end;
-  max-width: 372px;
   padding-bottom: 10px;
 }
 .hero .side-copy p {
+  /* The paragraph sets the measure; the box grows to the button row, which is wider (was clipped 9px). */
+  max-width: 372px;
   font-size: 15px;
   line-height: 1.5;
   color: var(--soft);
@@ -176,7 +177,7 @@ html.intro-on {
 }
 /* Small laptops and landscape tablets: the copy stays right of the arch (which ends at 67vw),
    so it never sits on the footage; the buttons stack when they run out of room. */
-@media (min-width: 821px) and (max-width: 1199.98px) {
+@media (min-width: 821px) and (max-width: 1379.98px) {
   .hero .side-copy {
     max-width: calc(33vw - 48px);
   }
