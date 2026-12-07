@@ -80,6 +80,17 @@ The owner rejected the aso-ebi look as "tacky". New direction from a frame-by-fr
 - [x] Nav folds to a pill on scroll and opens as a menu; package CTA chip slides right → left; footer: "Book a call" slide button, block reveal on "Let's create", named social links, no phone
 - [ ] A WebGL moment for the new world (the stack asks for three.js; the cloth scene no longer fits). Best once real reels exist, e.g. a curved reel band
 
+## Phase 9: Ship polish (accessibility → layout → typography → UI) ✅
+
+- [x] Light mode with the pixel-reveal switch; logo o's watch the cursor; glint full stops only in the process lines; footer lens + big stop, static
+- [x] Pricing: one row of four from 1024px; "Choose Short & Sweet" where it fits, "Choose Short" where it doesn't (container query); buttons step down to 44px at 1024–1279
+- [x] Accessibility: pause/play motion button (WCAG 2.2.2) beside the theme switch, saved; coral-ink focus ring on paper surfaces (3:1); bracket cursor stops blinking after 5 s; accessible names match visible labels
+- [x] Layout: corner labels fade once the nav folds; `scroll-padding-block-start` clears the nav; no overlap or sideways scroll at 375/768/1024/1280/1920 (320 reflow checked)
+- [x] Typography: dot lists wrap between items only (`Dots`), ranges never split; curly apostrophes; tabular figures on the booking total
+- [x] UI: hover styles only on hover-capable pointers (`.can-hover`), press scale 0.96, pause/play icons cross-fade
+- [ ] Not verified: a real screen reader, a real phone, 200% zoom; light-mode contrast scan not re-run after Phase 9
+- [ ] "Polished keepsake vs social-ready" comparison block in Why: redesign or remove (owner to decide)
+
 ### Scorecard (Phase 7, before the rework)
 
 | # | Item | Score | Evidence |

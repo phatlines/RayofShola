@@ -34,6 +34,8 @@
     caret-color: var(--accent);
     scrollbar-color: var(--mute) var(--ground);
     font-variant-numeric: lining-nums;
+    /* The fixed nav pill: focused and anchored targets land below it. */
+    scroll-padding-block-start: 6rem;
   }
 
   body {
@@ -58,7 +60,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ring, var(--accent));
     outline-offset: 3px;
   }
 
@@ -209,7 +211,7 @@
   left: 0;
   top: 100%;
 }
-:is(a, button, label):is(:hover, :focus-visible) .roll .ch {
+:is(a, button, label):is(.can-hover :hover, :focus-visible) .roll .ch {
   transform: translateY(-100%);
 }
 
@@ -224,7 +226,7 @@
 .bg-paper .lnk .tri {
   color: var(--accent-ink);
 }
-.lnk:is(:hover, :focus-visible) .tri,
+.lnk:is(.can-hover :hover, :focus-visible) .tri,
 .lnk[aria-current] .tri {
   width: 11px;
 }
@@ -232,6 +234,7 @@
 /* Buttons (all of them, after the package CTAs): pill + stand-alone circle 8px apart.
    Hover: the right circle folds, its twin enters from the left, the pill takes the circle's colour. */
 .split {
+  --split-h: 52px;
   display: inline-flex;
   cursor: pointer;
   align-items: center;
@@ -244,8 +247,8 @@
   display: flex;
   align-items: center;
   min-width: 0;
-  height: 52px;
-  padding: 0 22px;
+  height: var(--split-h);
+  padding: 0 var(--split-px, 22px);
   border: 1px solid var(--split-line);
   border-radius: 999px;
   background: var(--split-bg);
@@ -259,8 +262,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
+  width: var(--split-h);
+  height: var(--split-h);
   border-radius: 50%;
   background: var(--split-dot);
   color: var(--split-dotfg);
@@ -278,17 +281,17 @@
 .split-r {
   margin-left: 8px;
 }
-.split:is(:hover, :focus-visible) .split-l {
-  width: 52px;
+.split:is(.can-hover :hover, :focus-visible) .split-l {
+  width: var(--split-h);
   margin-right: 8px;
   transform: none;
 }
-.split:is(:hover, :focus-visible) .split-r {
+.split:is(.can-hover :hover, :focus-visible) .split-r {
   width: 0;
   margin-left: 0;
   transform: scale(0) translateX(40%);
 }
-.split:is(:hover, :focus-visible) .split-pill {
+.split:is(.can-hover :hover, :focus-visible) .split-pill {
   background: var(--split-dot);
   border-color: var(--split-dot);
   color: var(--split-dotfg);
@@ -297,7 +300,7 @@
   outline: none;
 }
 .split:focus-visible .split-pill {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ring, var(--accent));
   outline-offset: 3px;
 }
 .split-ghost {
@@ -330,6 +333,40 @@
   --split-line: color-mix(in srgb, var(--ground) 35%, transparent);
   --split-dot: var(--ground);
   --split-dotfg: var(--paper);
+}
+/* Package CTAs: the full name when the pill has room ("Choose Short & Sweet"), the short one when not. */
+.pkg-cta .split-pill {
+  container-type: inline-size;
+}
+.lbl-short {
+  display: none;
+}
+@container (width < 164px) {
+  .lbl-full {
+    display: none;
+  }
+  .lbl-short {
+    display: inline;
+  }
+}
+/* Package CTAs on small laptops: four cards share one row, so the buttons step down (still 44px). */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .split.pkg-cta {
+    --split-h: 44px;
+    --split-px: 14px;
+    font-size: 13px;
+  }
+}
+/* Press: buttons give a little under the finger. */
+@media (prefers-reduced-motion: no-preference) {
+  .split,
+  .call {
+    transition: scale 0.15s ease-out;
+  }
+  .split:not(:disabled):active,
+  .call:active {
+    scale: 0.96;
+  }
 }
 .split:disabled {
   opacity: 0.6;
@@ -377,10 +414,10 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.call:is(:hover, :focus-visible) .call-fill {
+.call:is(.can-hover :hover, :focus-visible) .call-fill {
   width: calc(100% - 12px);
 }
-.call:is(:hover, :focus-visible) .call-fill path {
+.call:is(.can-hover :hover, :focus-visible) .call-fill path {
   animation: chev 1s linear infinite;
   animation-delay: calc(var(--i) * 0.1s);
 }
@@ -424,24 +461,30 @@
   width: 7px;
   height: 11px;
   background: currentColor;
-  animation: blink 1s steps(1) infinite;
+  animation: blink 1s steps(1) 5; /* stops after 5s (WCAG 2.2.2) */
 }
-.bracket:is(:hover, :focus-visible) .txt {
+.bracket:is(.can-hover :hover, :focus-visible) .txt {
   color: var(--paper);
 }
-.bracket:is(:hover, :focus-visible) .txt::before {
+.bracket:is(.can-hover :hover, :focus-visible) .txt::before {
   transform: scaleX(1);
 }
-.bracket:is(:hover, :focus-visible) .b:first-child {
+.bracket:is(.can-hover :hover, :focus-visible) .b:first-child {
   transform: translateX(-4px);
 }
-.bracket:is(:hover, :focus-visible) .b:last-of-type {
+.bracket:is(.can-hover :hover, :focus-visible) .b:last-of-type {
   transform: translateX(4px);
 }
 @keyframes blink {
   50% {
     opacity: 0;
   }
+}
+
+/* Focus ring on paper surfaces: coral fails 3:1 on light paper, coral-ink holds it in both modes. */
+.navc,
+.bg-paper {
+  --ring: var(--accent-ink);
 }
 
 /* Nav card: full at the top, a pill past it (after sunday.ai), a menu when the pill opens. */
@@ -510,7 +553,7 @@
   width: 40px;
   opacity: 1;
 }
-.navc-burger:hover {
+.can-hover .navc-burger:hover {
   background: color-mix(in srgb, var(--ground) 14%, transparent);
 }
 .navc-burger i {
@@ -620,7 +663,7 @@
   cursor: pointer;
   transition: background 0.3s;
 }
-.theme-btn:hover {
+.can-hover .theme-btn:hover {
   background: color-mix(in srgb, var(--ground) 14%, transparent);
 }
 .theme-btn svg {
@@ -641,7 +684,7 @@
     transform 0.7s var(--ease-io),
     opacity 0.4s;
 }
-[data-theme='light'] .theme-btn svg {
+[data-theme='light'] .theme-btn:not(.motion-btn) svg {
   transform: rotate(90deg);
 }
 [data-theme='light'] .theme-cut {
@@ -653,6 +696,36 @@
 [data-theme='light'] .theme-rays {
   transform: none;
   opacity: 1;
+}
+/* Pause motion: loops hold their frame. */
+[data-motion='paused'] .grain,
+[data-motion='paused'] .frame::before,
+[data-motion='paused'] .frame::after {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-btn {
+    display: none;
+  }
+}
+/* Pause ↔ play: both icons stay in the DOM and cross-fade. */
+.motion-btn svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s cubic-bezier(0.2, 0, 0, 1),
+    scale 0.3s cubic-bezier(0.2, 0, 0, 1),
+    filter 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+.motion-btn .is-play,
+.motion-btn[aria-pressed='true'] .is-pause {
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+}
+.motion-btn[aria-pressed='true'] .is-play {
+  opacity: 1;
+  scale: 1;
+  filter: none;
 }
 .theme-px {
   position: fixed;

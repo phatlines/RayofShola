@@ -53,13 +53,13 @@ export default function Closing() {
       <div className="lets">
         <p className="lets-txt">
           <span aria-hidden>
-            <span className="ln block">Let's</span>
+            <span className="ln block">Let’s</span>
             <span className="ln block">
               create
               <Glint className="stop" />
             </span>
           </span>
-          <span className="sr-only">Let's create</span>
+          <span className="sr-only">Let’s create</span>
         </p>
         {[0, 1].map((i) => (
           <span key={i} aria-hidden className="rl-bar" style={{ top: `${i * 50}%` }}>

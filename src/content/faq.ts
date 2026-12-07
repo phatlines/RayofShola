@@ -13,6 +13,6 @@ export const faq: Faq[] = [
   { q: 'Do you travel outside Edinburgh?', a: 'Yes. Travel is priced on request.' },
   { q: 'Can I get the raw footage?', a: 'Yes, as a £30 add-on.' },
   { q: 'Do you need a deposit to secure my date?', a: 'TODO(content)', todo: true },
-  { q: "What's your cancellation policy?", a: 'TODO(content)', todo: true },
+  { q: 'What’s your cancellation policy?', a: 'TODO(content)', todo: true },
   { q: 'How far ahead should I book?', a: 'TODO(content)', todo: true },
 ]

@@ -56,7 +56,7 @@ export default function Privacy() {
             <section>
               <h2>Your details, your call</h2>
               <p className="mt-3">
-                Ask any time to see, correct or delete what you've sent me:{' '}
+                Ask any time to see, correct or delete what you’ve sent me:{' '}
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>.
               </p>
             </section>

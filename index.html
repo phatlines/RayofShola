@@ -17,7 +17,11 @@
           document.documentElement.dataset.theme = 'light'
           document.querySelector('meta[name="theme-color"]').content = '#f3efe8'
         }
+        // Saved "pause motion" choice (the button beside the theme switch).
+        if (localStorage.getItem('ros-motion') === 'paused') document.documentElement.dataset.motion = 'paused'
       } catch (e) {}
+      // Hover styles apply only on hover-capable pointers (.can-hover), so a tap never leaves one stuck on touch.
+      if (matchMedia('(hover: hover)').matches) document.documentElement.classList.add('can-hover')
       // The intro plays once per visit, on the home page, when motion is allowed. Styles in cinema.css.
       try {
         if (location.pathname === '/' && !sessionStorage.getItem('ros-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches)

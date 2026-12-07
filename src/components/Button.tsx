@@ -3,6 +3,8 @@ import Roll from './Roll'
 
 type Common = {
   label: string
+  /** Shown instead of `label` when the pill is too narrow for it (needs the pill to be a size container: `.pkg-cta`). */
+  short?: string
   variant?: 'pri' | 'ghost' | 'ink' | 'outline'
   dir?: 'right' | 'down'
   icon?: ReactNode
@@ -27,7 +29,7 @@ const Arrow = ({ dir }: { dir: 'right' | 'down' }) => (
  * The site's button (after the package CTAs): a pill and a stand-alone circle 8px beside it.
  * On hover the right circle folds away and a twin comes in from the left; the label rolls.
  */
-function Inner({ label, dir = 'right', icon }: Common) {
+function Inner({ label, short, dir = 'right', icon }: Common) {
   const mark = icon ?? <Arrow dir={dir} />
   return (
     <>
@@ -35,7 +37,18 @@ function Inner({ label, dir = 'right', icon }: Common) {
         {mark}
       </span>
       <span className="split-pill">
-        <Roll text={label} />
+        {short ? (
+          <>
+            <span className="lbl-full">
+              <Roll text={label} />
+            </span>
+            <span className="lbl-short">
+              <Roll text={short} />
+            </span>
+          </>
+        ) : (
+          <Roll text={label} />
+        )}
       </span>
       <span className="split-dot split-r" aria-hidden>
         {mark}
@@ -46,6 +59,7 @@ function Inner({ label, dir = 'right', icon }: Common) {
 
 export function ButtonLink({
   label,
+  short,
   variant = 'pri',
   dir = 'right',
   icon,
@@ -54,7 +68,7 @@ export function ButtonLink({
 }: Common & AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
     <a {...a} className={`split split-${variant} ${className}`}>
-      <Inner label={label} dir={dir} icon={icon} />
+      <Inner label={label} short={short} dir={dir} icon={icon} />
     </a>
   )
 }

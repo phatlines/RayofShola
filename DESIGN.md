@@ -94,7 +94,8 @@ Sources and the device list: `docs/REFERENCES.md`. The approved prototype: `.imp
 - **Raise** `#151311`: package cards and the coverage options; the only surface lift on the ground.
 - **Paper** `#eee9e1`: text, and the few light surfaces (nav card, popular package, booking receipt, "Mobile content creator").
 - **Soft** `#c9c2b8` / **Mute** `#8f8880`: body under a heading / labels (5.9:1 on ground).
-- **Accent** `#ff5a3c`: the primary button, the last word of a headline, the marker triangles, the focus ring. **Accent-ink** `#b3361f` is the same coral as small text on paper.
+- **Accent** `#ff5a3c`: the primary button, the last word of a headline, the marker triangles, the focus ring. **Accent-ink** `#b3361f` is the same coral as small text on paper, and the focus ring on paper surfaces (`--ring`).
+- **Light mode** (`[data-theme='light']` in `tokens.css`): ground and paper swap roles; `.keep-dark` pins text over footage to the dark values.
 - **Footage**: placeholder frames (`.frame.t1`–`.t6`) are moving event light, labelled "Reel soon", until real reels replace them. They are the only gradients on the site.
 
 ### Named Rules
@@ -128,6 +129,8 @@ Full-bleed sections with 24px gutters; content blocks cap at 90rem. The nav is a
 - **Work band**: reels rise from below, then the band runs left with the scroll.
 - **Process**: each line rises into place; the last in coral.
 - **Hovers**: letter roll on links and buttons; button fill spreads from the pointer's entry point and the arrow swaps; pixel-block break and scramble-decode title on reels; bracket CTA fill with a blinking cursor block.
+- **Pause motion** (WCAG 2.2.2): the nav's pause button holds the film strip, placeholder light, grain and reel videos; saved as `ros-motion`.
+- **Glint**: the logo's o is the brand mark. Coral glint full stops appear only in the process lines; the footer carries a static lens and a big static stop after "create".
 - **Reduced motion**: no intro, no Lenis, no pins or scrubs; the work band becomes a horizontal scroller; hovers swap instantly.
 
 ## Elevation & Depth
@@ -142,11 +145,11 @@ Frames and cards: 2–4px corners. Buttons: full pill with a round arrow chip. T
 
 ### Buttons
 
-`ButtonLink` / `Button` (`src/components/Button.tsx`): `pri` (coral), `ghost` (outline on ground), `ink` (on paper), `outline` (outline on paper). Label rolls; fill spreads from the pointer; arrow chip swaps. Package CTAs add `btn-slide`: the chip travels from the right end to the left. `CallLink` ("Book a call", WhatsApp): paper pill whose ground circle widens across it with running chevrons.
+`ButtonLink` / `Button` (`src/components/Button.tsx`): one split button everywhere, a pill plus a stand-alone 52px circle 8px apart. Variants `pri` (coral), `ghost` (outline on ground), `ink` (on paper), `outline` (outline on paper). Hover: the right circle folds, its twin enters from the left, the pill takes the circle's colour, the label rolls. Press scales to 0.96. `short` gives a fallback label for narrow pills (package CTAs, container query). `CallLink` ("Book a call", WhatsApp): paper pill whose ground circle widens across it with running chevrons. Hover styles apply only on hover-capable pointers (`.can-hover`, set before first paint).
 
 ### Navigation
 
-Paper nav card: the logo (`Logo.tsx`: coral-ink S symbol + ink wordmark, generated from `brand/logo/final/build.py`), roll links with a coral marker and superscript counts, `[ Book a shoot █ ]` bracket CTA. Past 120px of scroll the card folds into a pill (logo + menu button, after sunday.ai); the button opens it into a menu card (big display links, a window onto /work, the descriptor) over a dimmed page. Escape, a link or scrolling away closes it.
+Paper nav card, centred: the logo (`Logo.tsx`: coral-ink S symbol + ink wordmark whose two o's are glint eyes that watch the pointer), a pause/play motion button and the sun/moon theme switch, roll links with a coral marker and superscript counts, `[ Book a shoot █ ]` bracket CTA. Past 120px of scroll the card folds into a pill (logo + menu button, after sunday.ai); the button opens it into a menu card (big display links, a window onto /work, the descriptor) over a dimmed page. Escape, a link or scrolling away closes it.
 
 ### Reel card
 

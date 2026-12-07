@@ -3,6 +3,7 @@ import Logo from '../components/Logo'
 import Roll from '../components/Roll'
 import Frame from '../components/Frame'
 import ThemeToggle from '../components/ThemeToggle'
+import MotionToggle from '../components/MotionToggle'
 import { TriIcon } from '../components/Icons'
 import { packages } from '../content/pricing'
 import { site } from '../content/site'
@@ -33,7 +34,7 @@ function Clock() {
     <span className="inline-flex items-center justify-end gap-1.5">
       <i aria-hidden className="size-[7px] rounded-full bg-accent" />
       {site.location.city}
-      {time && <time aria-label={`Local time ${time}`}> {time}</time>}
+      {time && <time> {time}</time>}
     </span>
   )
 }
@@ -93,10 +94,11 @@ export default function Nav() {
       >
         <div className={`navc ${min ? 'is-min' : ''} ${open ? 'is-open' : ''}`}>
           <div className="navc-top">
-            <a href="/" aria-label={`${site.name} home`} className="navc-logo">
+            <a href="/" className="navc-logo">
               <Logo sub="Event content creator" />
             </a>
             <span className="flex items-center gap-1.5">
+              <MotionToggle />
               <ThemeToggle />
               <button
                 ref={burger}
@@ -165,7 +167,7 @@ export default function Nav() {
                     ))}
                   </ul>
                 </nav>
-                <a href="/work" className="navc-win" aria-label="See the work">
+                <a href="/work" className="navc-win" aria-label="The work, see all">
                   <Frame tone="t5" className="h-full">
                     <span className="cap label">
                       <span>The work</span>
@@ -182,13 +184,13 @@ export default function Nav() {
           </div>
         </div>
         <div
-          className={`label pointer-events-auto absolute top-1 left-0 hidden gap-1.5 transition-opacity duration-300 lg:grid ${open ? 'opacity-0' : ''}`}
+          className={`label pointer-events-auto absolute top-1 left-0 hidden gap-1.5 transition-opacity duration-300 lg:grid ${open || min ? 'opacity-0' : ''}`}
         >
           <span>{site.descriptor.split(' · ')[0]}</span>
           <span className="text-mute">Weddings · Birthdays · Brands</span>
         </div>
         <div
-          className={`label pointer-events-auto absolute top-1 right-0 hidden gap-1.5 text-right transition-opacity duration-300 lg:grid ${open ? 'opacity-0' : ''}`}
+          className={`label pointer-events-auto absolute top-1 right-0 hidden gap-1.5 text-right transition-opacity duration-300 lg:grid ${open || min ? 'opacity-0' : ''}`}
         >
           <Clock />
           <span className="text-mute">Local time</span>

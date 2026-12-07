@@ -17,7 +17,7 @@ export const site = {
   location: { city: 'Edinburgh', travelNote: 'Travel outside Edinburgh: POA' },
 
   hero: {
-    headline: "Don't just host the moment. Create content from it.",
+    headline: 'Don’t just host the moment. Create content from it.',
     sub: 'Because your event deserves content you can actually enjoy, post and share while the memories are still fresh.',
     short:
       'Reels, TikToks and Stories from your wedding, birthday or brand event, delivered in days.',

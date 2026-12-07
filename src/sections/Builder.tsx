@@ -12,6 +12,7 @@ import {
 } from '../lib/booking'
 import { MailIcon, MinusIcon, PlusIcon, WhatsAppIcon } from '../components/Icons'
 import { Button } from '../components/Button'
+import Dots from '../components/Dots'
 
 type Props = { selection: Selection; onSelection: (s: Selection) => void }
 type Errors = Partial<Record<'name' | 'date' | 'eventType' | 'contact', string>>
@@ -200,7 +201,7 @@ export default function Builder({ selection, onSelection }: Props) {
                       )}
                     </span>
                     <span className="block text-sm opacity-70">
-                      {p.coverage} · {p.videos} · {p.delivery}
+                      <Dots items={[p.coverage, p.videos, p.delivery]} />
                     </span>
                   </span>
                   <span className="font-display text-3xl font-extrabold tracking-[-0.02em]">
@@ -258,11 +259,15 @@ export default function Builder({ selection, onSelection }: Props) {
             <div>
               <p className="font-semibold">{pkg.name}</p>
               <p className="text-sm">
-                {pkg.coverage} · {pkg.videos} · delivered in {pkg.delivery}
+                <Dots items={[pkg.coverage, pkg.videos, `delivered in ${pkg.delivery}`]} />
               </p>
-              {extras.length > 0 && <p className="mt-1 text-sm">{extras.join(' · ')}</p>}
+              {extras.length > 0 && (
+                <p className="mt-1 text-sm">
+                  <Dots items={extras} />
+                </p>
+              )}
             </div>
-            <p className="text-right font-display text-6xl leading-none font-extrabold tracking-[-0.03em] md:text-7xl">
+            <p className="text-right font-display text-6xl tabular-nums leading-none font-extrabold tracking-[-0.03em] md:text-7xl">
               £{total}
               {travelPoa && (
                 <span className="block font-body text-sm font-semibold tracking-normal">
@@ -345,9 +350,9 @@ export default function Builder({ selection, onSelection }: Props) {
             />
           </div>
           <p role="status" className="mt-4 text-sm font-semibold">
-            {status === 'sent' && "Sent. Thank you, I'll be in touch soon."}
+            {status === 'sent' && 'Sent. Thank you, I’ll be in touch soon.'}
             {status === 'failed' &&
-              `That didn't send. Try WhatsApp or email ${site.contact.email} instead.`}
+              `That didn’t send. Try WhatsApp or email ${site.contact.email} instead.`}
           </p>
         </form>
       </div>

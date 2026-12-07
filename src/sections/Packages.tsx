@@ -1,6 +1,7 @@
 import { addOns, packages, type Package } from '../content/pricing'
 import { site } from '../content/site'
 import { ButtonLink } from '../components/Button'
+import Dots from '../components/Dots'
 
 type Props = { onChoose: (id: Package['id']) => void }
 
@@ -15,13 +16,13 @@ export default function Packages({ onChoose }: Props) {
           Simple. Transparent. <span className="text-accent">Tailored for you.</span>
         </h2>
 
-        <ul className="mt-16 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {packages.map((p) => {
             const pop = p.mostPopular
             return (
               <li
                 key={p.id}
-                className={`relative flex flex-col rounded-[4px] p-6 md:p-7 ${
+                className={`relative flex flex-col rounded-[4px] p-6 md:p-7 lg:max-xl:p-5 ${
                   pop ? 'bg-paper text-ink' : 'bg-raise'
                 }`}
               >
@@ -60,10 +61,10 @@ export default function Packages({ onChoose }: Props) {
                   <ButtonLink
                     href="#book"
                     onClick={() => onChoose(p.id)}
-                    label={`Choose ${p.name.replace(/^The /, '').split(' ')[0]}`}
-                    aria-label={`Choose ${p.name}`}
+                    label={`Choose ${p.name.replace(/^The /, '')}`}
+                    short={`Choose ${p.name.replace(/^The /, '').split(' ')[0]}`}
                     variant={pop ? 'ink' : 'ghost'}
-                    className="w-full"
+                    className="pkg-cta w-full"
                   />
                 </div>
               </li>
@@ -97,7 +98,9 @@ export default function Packages({ onChoose }: Props) {
           </div>
           <div>
             <h3 className="label text-mute">Perfect for</h3>
-            <p className="mt-4 text-lg leading-relaxed">{site.perfectFor.join(' · ')}</p>
+            <p className="mt-4 text-lg leading-relaxed">
+              <Dots items={site.perfectFor} />
+            </p>
           </div>
         </div>
       </div>

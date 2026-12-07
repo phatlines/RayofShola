@@ -18,7 +18,7 @@ export default function NotFound() {
             Missed this <span className="text-accent">moment</span>
           </h1>
           <p className="max-w-xl text-lg text-soft">
-            That page isn't here. The packages and the booking form are.
+            That page isn’t here. The packages and the booking form are.
           </p>
           <div className="flex flex-wrap gap-2">
             <ButtonLink href="/" label="Back to the party" />

@@ -1,19 +1,29 @@
 import { useEffect, useRef } from 'react'
 import type { Reel } from '../content/reels'
+import { isPaused, subscribePause } from '../motion/pause'
 
-/** Muted looping preview that only plays while on screen. */
+/** Muted looping preview that only plays while on screen and motion isn't paused. */
 export default function VideoPlayer({ reel }: { reel: Reel }) {
   const ref = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
     const v = ref.current
     if (!v) return
+    let inView = false
+    const sync = () => (inView && !isPaused() ? v.play().catch(() => {}) : v.pause())
     const io = new IntersectionObserver(
-      ([e]) => (e?.isIntersecting ? v.play().catch(() => {}) : v.pause()),
+      ([e]) => {
+        inView = Boolean(e?.isIntersecting)
+        sync()
+      },
       { threshold: 0.35 },
     )
     io.observe(v)
-    return () => io.disconnect()
+    const unPause = subscribePause(sync)
+    return () => {
+      io.disconnect()
+      unPause()
+    }
   }, [])
 
   return (

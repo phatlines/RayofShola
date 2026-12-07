@@ -296,7 +296,7 @@ html.intro-on {
   padding: 6px 9px;
   border-radius: 2px;
 }
-.reel:is(:hover, :focus-visible) .open {
+.reel:is(.can-hover :hover, :focus-visible) .open {
   opacity: 1;
   transition-delay: 0.25s;
 }

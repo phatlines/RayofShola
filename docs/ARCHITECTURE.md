@@ -34,9 +34,9 @@ src/
   routes.tsx
   pages/                  # Home, Work, Privacy, NotFound
   sections/               # one file per home section
-  components/             # Logo, Button, ReelCard, VideoPlayer, StickyCTA, PackageCard, Builder, EnquiryForm
+  components/             # Logo, Glint, Button, Roll, ReelCard, VideoPlayer, StickyCTA, ThemeToggle, MotionToggle, Dots
   three/                  # (empty since Phase 8; the next WebGL moment lives here)
-  motion/                 # lenis.ts, gsap.ts (register plugins once), hooks (useReveal, useSplit)
+  motion/                 # lenis.ts, gsap.ts (register plugins once), eyes.ts (logo eyes), pause.ts (pause motion)
   content/                # site.ts, pricing.ts, reels.ts, testimonials.ts, faq.ts  ← all copy/data
   lib/                    # booking.ts (WhatsApp/mailto builders), seo.ts (JSON-LD), env.ts
   styles/                 # tokens.css, fonts.css, global.css, cinema.css (home scenes)

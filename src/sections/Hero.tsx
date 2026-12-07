@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { gsap, useGSAP } from '../motion/gsap'
 import { getLenis } from '../motion/lenis'
+import { isPaused, subscribePause } from '../motion/pause'
 import { ButtonLink } from '../components/Button'
 import Frame, { tones } from '../components/Frame'
 import { TriIcon } from '../components/Icons'
@@ -100,6 +101,9 @@ export default function Hero() {
           repeat: -1,
           modifiers: { y: (y: string) => `${parseFloat(y) % loopH()}px` },
         })
+        const syncPause = () => run.paused(isPaused())
+        syncPause()
+        const unPause = subscribePause(syncPause)
         const lists = [q('.side.l li'), q('.side.r li')]
         let last = -1
         const track = () => {
@@ -142,6 +146,7 @@ export default function Hero() {
 
         return () => {
           gsap.ticker.remove(track)
+          unPause()
           html.classList.remove('intro-on')
           getLenis()?.start()
         }
