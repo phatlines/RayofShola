@@ -64,7 +64,7 @@ export default function Packages({ onChoose }: Props) {
                     label={`Choose ${p.name.replace(/^The /, '')}`}
                     short={`Choose ${p.name.replace(/^The /, '').split(' ')[0]}`}
                     variant={pop ? 'ink' : 'ghost'}
-                    className="pkg-cta w-full"
+                    className="split-in pkg-cta w-full"
                   />
                 </div>
               </li>

@@ -357,6 +357,64 @@
     font-size: 13px;
   }
 }
+/* Circle inside the pill (package CTAs, "Book a shoot"): one rounded surface, the circle inset 6px.
+   Hover runs the same fold: the right circle folds, its twin grows in on the left, the pill takes its colour. */
+.split-in {
+  height: var(--split-h);
+  padding: 5px;
+  border: 1px solid var(--split-line);
+  border-radius: 999px;
+  background: var(--split-bg);
+  transition:
+    background 0.45s var(--ease-io),
+    border-color 0.45s var(--ease-io),
+    scale 0.15s ease-out;
+}
+.split-in .split-pill {
+  height: 100%;
+  padding: 0 calc(var(--split-px, 22px) - 5px);
+  border: 0;
+  background: none;
+}
+.split-in .split-dot {
+  width: calc(var(--split-h) - 12px);
+  height: calc(var(--split-h) - 12px);
+  transition:
+    width 0.6s var(--ease-io),
+    margin 0.6s var(--ease-io),
+    transform 0.6s var(--ease-io),
+    background 0.45s var(--ease-io),
+    color 0.45s var(--ease-io);
+}
+.split-in .split-l {
+  width: 0;
+}
+.split-in .split-r {
+  margin-left: 0;
+}
+.split-in:is(.can-hover :hover, :focus-visible) {
+  background: var(--split-dot);
+  border-color: var(--split-dot);
+}
+.split-in:is(.can-hover :hover, :focus-visible) .split-pill {
+  background: none;
+}
+.split-in:is(.can-hover :hover, :focus-visible) .split-l {
+  width: calc(var(--split-h) - 12px);
+  margin-right: 0;
+}
+/* On the circle's colour, the circle swaps to the inverse so it stays visible. */
+.split-in:is(.can-hover :hover, :focus-visible) .split-dot {
+  background: var(--split-dotfg);
+  color: var(--split-dot);
+}
+.split-in:focus-visible {
+  outline: 2px solid var(--ring, var(--accent));
+  outline-offset: 3px;
+}
+.split-in:focus-visible .split-pill {
+  outline: none;
+}
 /* Press: buttons give a little under the finger. */
 @media (prefers-reduced-motion: no-preference) {
   .split {

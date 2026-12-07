@@ -96,7 +96,7 @@ export default function StickyCTA() {
         onClick={() => setOpen((o) => !o)}
         label="Book a shoot"
         dir="down"
-        className="w-full shadow-[0_14px_32px_-10px_rgb(0_0_0/0.7)]"
+        className="split-in w-full shadow-[0_14px_32px_-10px_rgb(0_0_0/0.7)]"
       />
     </div>
   )

@@ -70,7 +70,7 @@ export default function Closing() {
       </div>
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="flex flex-wrap gap-2">
-          <ButtonLink href="/#book" label="Book a shoot" />
+          <ButtonLink href="/#book" label="Book a shoot" className="split-in" />
           <CallLink
             href={contact.whatsapp}
             target="_blank"

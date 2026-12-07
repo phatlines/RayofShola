@@ -94,6 +94,7 @@ The owner rejected the aso-ebi look as "tacky". New direction from a frame-by-fr
 - [x] Back, forward and reload return to where the visitor was, not the hero (`motion/scrollMemory.ts`, position kept per history entry)
 - [x] Footer "Book a call" is now swipe to book (iPhone slide to answer); tap nudges, Enter still works
 - [x] Builder add-ons: stepper numbers roll with + / −, checkboxes draw their tick
+- [x] Package CTAs and both "Book a shoot" buttons: circle inside the pill (`split-in`); sticky bar shadow now follows the pill, no rectangle
 
 ### Scorecard (Phase 7, before the rework)
 
