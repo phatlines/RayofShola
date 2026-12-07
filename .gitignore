@@ -45,3 +45,9 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 *.swp
+
+# logo working files (kept local, never committed)
+brand/
+
+# other agents’ local state
+.gemini/
