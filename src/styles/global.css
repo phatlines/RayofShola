@@ -357,34 +357,42 @@
     font-size: 13px;
   }
 }
-/* Circle inside the pill (package CTAs, "Book a shoot"): one rounded surface, the circle inset 6px.
-   Hover runs the same fold: the right circle folds, its twin grows in on the left, the pill takes its colour. */
-.split-in {
+/* Circle inside the pill (hero, package CTAs, "Book a shoot"): at rest one rounded surface with the
+   circle inset 6px on the right. Hover separates it into the split button: the right circle folds,
+   a full-size twin comes in on the left, 8px apart, arrow turned up-right. Same width in both states. */
+.split.split-in {
+  /* .split.split-in: outranks the press rule's transition further down */
   height: var(--split-h);
   padding: 5px;
   border: 1px solid var(--split-line);
   border-radius: 999px;
   background: var(--split-bg);
   transition:
+    padding 0.6s var(--ease-io),
+    border-width 0.6s var(--ease-io),
     background 0.45s var(--ease-io),
     border-color 0.45s var(--ease-io),
     scale 0.15s ease-out;
 }
 .split-in .split-pill {
   height: 100%;
-  padding: 0 calc(var(--split-px, 22px) - 5px);
-  border: 0;
-  background: none;
+  padding: 0 var(--split-px, 22px);
+  border-color: transparent;
+  background: transparent;
+  /* The pill hands its colour back only once the outer surface has faded in (no grey midpoint). */
+  transition:
+    padding 0.6s var(--ease-io),
+    background 0s linear 0.45s,
+    border-color 0s linear 0.45s;
 }
 .split-in .split-dot {
   width: calc(var(--split-h) - 12px);
   height: calc(var(--split-h) - 12px);
   transition:
     width 0.6s var(--ease-io),
+    height 0.6s var(--ease-io),
     margin 0.6s var(--ease-io),
-    transform 0.6s var(--ease-io),
-    background 0.45s var(--ease-io),
-    color 0.45s var(--ease-io);
+    transform 0.6s var(--ease-io);
 }
 .split-in .split-l {
   width: 0;
@@ -393,20 +401,26 @@
   margin-left: 0;
 }
 .split-in:is(.can-hover :hover, :focus-visible) {
-  background: var(--split-dot);
-  border-color: var(--split-dot);
+  padding: 0;
+  border-width: 0;
+  background: transparent;
 }
+/* The pill keeps its own colours once it stands alone (the plain split swaps them). */
 .split-in:is(.can-hover :hover, :focus-visible) .split-pill {
-  background: none;
+  padding: 0 calc(var(--split-px, 22px) - 4px);
+  border-color: var(--split-line);
+  background: var(--split-bg);
+  color: var(--split-fg);
+  transition: padding 0.6s var(--ease-io); /* colour switches at once, under the fading outer surface */
 }
 .split-in:is(.can-hover :hover, :focus-visible) .split-l {
-  width: calc(var(--split-h) - 12px);
-  margin-right: 0;
+  height: var(--split-h);
 }
-/* On the circle's colour, the circle swaps to the inverse so it stays visible. */
-.split-in:is(.can-hover :hover, :focus-visible) .split-dot {
-  background: var(--split-dotfg);
-  color: var(--split-dot);
+.split-in .split-l .arr-right {
+  transition: rotate 0.6s var(--ease-io);
+}
+.split-in:is(.can-hover :hover, :focus-visible) .split-l .arr-right {
+  rotate: -45deg;
 }
 .split-in:focus-visible {
   outline: 2px solid var(--ring, var(--accent));
@@ -847,6 +861,8 @@ html.intro-on .intro {
     animation: none;
   }
   .roll .ch,
+  .split-in,
+  .split-in .split-l .arr-right,
   .split-pill,
   .split-dot,
   .call-fill,

@@ -208,8 +208,14 @@ export default function Hero() {
             {site.hero.short}
           </p>
           <div className="flex flex-wrap gap-2 md:flex-nowrap">
-            <ButtonLink href="#book" label={site.hero.primaryCta} />
-            <ButtonLink href="#work" label={site.hero.secondaryCta} variant="ghost" dir="down" />
+            <ButtonLink href="#book" label={site.hero.primaryCta} className="split-in" />
+            <ButtonLink
+              href="#work"
+              label={site.hero.secondaryCta}
+              variant="ghost"
+              dir="down"
+              className="split-in"
+            />
           </div>
           <span className="label text-mute">
             Packages from £{fromPrice} · {site.location.city}

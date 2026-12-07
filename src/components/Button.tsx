@@ -20,6 +20,7 @@ const Arrow = ({ dir }: { dir: 'right' | 'down' }) => (
     fill="none"
     stroke="currentColor"
     strokeWidth={1.7}
+    className={`arr-${dir}`}
     aria-hidden
   >
     <path d={dir === 'down' ? 'M8 3v10M4 9l4 4 4-4' : 'M3 8h10M9 4l4 4-4 4'} />
