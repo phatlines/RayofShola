@@ -1,35 +1,49 @@
+import { useRef } from 'react'
+import { gsap, useGSAP } from '../motion/gsap'
 import { site } from '../content/site'
-import Fold from '../components/Fold'
 
+/** Pinned word stack: each step lands in turn, the last one in coral. */
 export default function Process() {
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.set('.word span', { yPercent: 105 })
+        gsap.set('.desc', { autoAlpha: 0, y: 20 })
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: root.current, start: 'top top', end: '+=160%', scrub: 1, pin: true },
+        })
+        gsap.utils.toArray<HTMLElement>('.row', root.current).forEach((row, i) => {
+          tl.to(row.querySelector('.word span'), { yPercent: 0, ease: 'power3.out' }, i).to(
+            row.querySelector('.desc'),
+            { autoAlpha: 1, y: 0 },
+            i + 0.3,
+          )
+        })
+      })
+    },
+    { scope: root },
+  )
+
   return (
-    <section aria-labelledby="process-title" className="relative bg-lace py-20 text-ink md:py-28">
-      <Fold className="text-lace" flip />
-      <div className="mx-auto max-w-[90rem] px-5 md:px-10">
-        <h2
-          id="process-title"
-          className="font-display text-[clamp(2.25rem,4.5vw,4.5rem)] leading-[0.95] font-black tracking-[-0.03em] uppercase"
-        >
-          From your day to your feed
-        </h2>
-        <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-          <span
-            aria-hidden
-            className="absolute top-3 right-0 left-0 hidden h-0.5 bg-ink md:block"
-          />
-          <span aria-hidden className="absolute top-0 bottom-0 left-3 w-0.5 bg-ink md:hidden" />
-          {site.process.map((s) => (
-            <li key={s.step} className="relative pl-12 md:pt-12 md:pl-0">
-              <span
-                aria-hidden
-                className="absolute top-0 left-0 size-6.5 rounded-full border-[3px] border-ink bg-lace"
-              />
-              <h3 className="font-display text-3xl font-black uppercase">{s.step}</h3>
-              <p className="mt-2 max-w-[28ch] text-lg leading-relaxed">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <section ref={root} id="process" aria-labelledby="process-title" className="stack-sec">
+      <h2 id="process-title" className="label absolute top-36 left-6 text-mute">
+        From your day to your feed
+      </h2>
+      <ol>
+        {site.process.map((s) => (
+          <li key={s.step} className="row">
+            <p className="word">
+              <span>{s.line}</span>
+            </p>
+            <p className="desc">
+              <span className="label mb-1.5 block text-mute">{s.when}</span>
+              {s.body}
+            </p>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }

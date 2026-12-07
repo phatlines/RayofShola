@@ -1,33 +1,41 @@
 @import 'tailwindcss';
 @import './tokens.css';
 @import './fonts.css';
+@import './cinema.css';
 @import 'lenis/dist/lenis.css';
 
 @theme inline {
-  --color-ground: var(--cw-ground);
-  --color-lace: var(--cw-lace);
-  --color-accent: var(--cw-accent);
-  --color-ink: var(--cw-ink);
-  --color-paper: var(--cw-paper);
+  --color-ground: var(--ground);
+  --color-raise: var(--raise);
+  --color-paper: var(--paper);
+  --color-ink: var(--ground);
+  --color-mute: var(--mute);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-line: var(--line);
 }
 
 @theme {
   --color-error: #9b1c1c; /* form errors on paper (7.5:1) */
-  --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
-  --font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-script: 'Mrs Saint Delafield', cursive; /* placeholder wordmark until the new logo */
-  --ease-drape: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-error-dark: #ff9f8f; /* form errors on the ground */
+  --font-display: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Fragment Mono', ui-monospace, monospace;
+  --ease-drape: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    background: var(--cw-ground);
-    color: var(--cw-paper);
+    background: var(--ground);
+    color: var(--paper);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
+    caret-color: var(--accent);
+    scrollbar-color: var(--mute) var(--ground);
+    font-variant-numeric: lining-nums;
   }
 
-  /* Hero string and cloth canvas bleed past the edge on purpose; never let them scroll sideways. */
   body {
     overflow-x: clip;
   }
@@ -37,102 +45,380 @@
   dd {
     text-wrap: pretty;
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 
-  /* The dye only runs when a visitor switches colourway, never on first paint. */
-  html[data-dye] {
-    transition:
-      background-color var(--dur-dye) var(--ease-dye),
-      color var(--dur-dye) var(--ease-dye);
+  .font-display {
+    font-variation-settings:
+      'wdth' 82,
+      'opsz' 96;
   }
 
   :focus-visible {
-    outline: 3px solid var(--cw-lace);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    html[data-dye] {
-      transition: none;
-    }
+  ::selection {
+    background: var(--accent);
+    color: var(--ground);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
   }
 }
 
-/* Browser surfaces carry the colourway too. */
-::selection {
-  background: var(--cw-lace);
-  color: var(--cw-ink);
-}
-html {
-  caret-color: var(--cw-lace);
-  scrollbar-color: var(--cw-lace) var(--cw-ground);
-  font-variant-numeric: lining-nums;
-}
-a {
-  text-underline-offset: 0.2em;
+/* Small labels: timecodes, counts, lists. Measurement and metadata, never body copy. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-/* Lace: the colourway's lace colour shown through the lace motif. */
-.lace-fill {
-  background: currentColor;
-  mask: url('/lace.svg') 0 0 / 64px 64px repeat;
+/* Film grain over everything: footage, not flat paint. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite;
 }
-.lace-ground {
+@keyframes grain {
+  20% {
+    background-position: -37px 23px;
+  }
+  40% {
+    background-position: 29px -51px;
+  }
+  60% {
+    background-position: -17px 41px;
+  }
+  80% {
+    background-position: 53px 11px;
+  }
+}
+
+/* Placeholder frame: moving event light, labelled, until the owner's reel replaces it. TODO(asset) */
+.frame {
   position: relative;
+  overflow: hidden;
+  background: var(--c1);
   isolation: isolate;
 }
-.lace-ground::before {
+.frame::before,
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  filter: blur(40px);
+}
+.frame::before {
+  background:
+    radial-gradient(closest-side at 30% 35%, var(--c2), transparent 70%),
+    radial-gradient(closest-side at 75% 70%, var(--c3), transparent 65%);
+  animation: drift 9s ease-in-out infinite alternate;
+}
+.frame::after {
+  background: radial-gradient(closest-side at 60% 20%, var(--c3), transparent 60%);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  animation: drift 13s ease-in-out infinite alternate-reverse;
+}
+.frame:has(video)::before,
+.frame:has(video)::after {
+  display: none;
+}
+@keyframes drift {
+  to {
+    transform: translate(8%, -6%) scale(1.15) rotate(8deg);
+  }
+}
+.t1 {
+  --c1: #1a0f08;
+  --c2: #ff9a3c;
+  --c3: #ffd38a;
+}
+.t2 {
+  --c1: #1a0710;
+  --c2: #ff3c6e;
+  --c3: #a12bd6;
+}
+.t3 {
+  --c1: #06120e;
+  --c2: #0b8a5f;
+  --c3: #e0b44c;
+}
+.t4 {
+  --c1: #0b0c16;
+  --c2: #3c5bff;
+  --c3: #ff5a3c;
+}
+.t5 {
+  --c1: #140c08;
+  --c2: #ff5a3c;
+  --c3: #ffb46b;
+}
+.t6 {
+  --c1: #0c0c0c;
+  --c2: #d8d2c8;
+  --c3: #7a6a58;
+}
+
+/* Letter roll: each character slides up and its twin follows. */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.2;
+  vertical-align: bottom;
+}
+.roll .ch {
+  display: inline-block;
+  position: relative;
+  white-space: pre;
+  transition: transform 0.55s var(--ease-io);
+  transition-delay: calc(var(--i) * 16ms);
+}
+.roll .ch::after {
+  content: attr(data-c);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+:is(a, button, label):is(:hover, :focus-visible) .roll .ch {
+  transform: translateY(-100%);
+}
+
+/* Link marker: a small coral triangle slides in on hover. */
+.lnk .tri {
+  display: inline-flex;
+  width: 0;
+  overflow: hidden;
+  color: var(--accent);
+  transition: width 0.35s var(--ease-out);
+}
+.bg-paper .lnk .tri {
+  color: var(--accent-ink);
+}
+.lnk:is(:hover, :focus-visible) .tri,
+.lnk[aria-current] .tri {
+  width: 11px;
+}
+
+/* Buttons: label rolls, fill spreads from where the pointer came in, arrow swaps. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 999px;
+  padding: 6px 6px 6px 22px;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  background: var(--fill);
+  transform: scale(0);
+  transition: transform 0.7s var(--ease-out);
+}
+.btn:is(:hover, :focus-visible)::before {
+  transform: scale(45);
+}
+.btn .chip {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--chip);
+  color: var(--chipfg);
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+.btn .chip svg {
+  grid-area: 1/1;
+  transition: transform 0.55s var(--ease-io);
+}
+.btn .chip svg + svg {
+  transform: translate(var(--from-x, -300%), var(--from-y, 0));
+}
+.btn:is(:hover, :focus-visible) .chip svg:first-child {
+  transform: translate(var(--to-x, 300%), var(--to-y, 0));
+}
+.btn:is(:hover, :focus-visible) .chip svg + svg {
+  transform: none;
+}
+.btn[data-dir='down'] {
+  --from-x: 0;
+  --from-y: -300%;
+  --to-x: 0;
+  --to-y: 300%;
+}
+.btn-pri {
+  background: var(--accent);
+  color: var(--ground);
+  --fill: var(--paper);
+  --chip: var(--ground);
+  --chipfg: var(--paper);
+}
+.btn-pri:is(:hover, :focus-visible) .chip {
+  background: var(--accent);
+  color: var(--ground);
+}
+.btn-ghost {
+  border-color: rgb(238 233 225 / 0.4);
+  color: var(--paper);
+  --fill: var(--paper);
+  --chip: rgb(238 233 225 / 0.12);
+  --chipfg: var(--paper);
+  transition: color 0.35s 0.05s;
+}
+.btn-ghost:is(:hover, :focus-visible) {
+  color: var(--ground);
+}
+.btn-ghost:is(:hover, :focus-visible) .chip {
+  background: var(--ground);
+  color: var(--paper);
+}
+/* On a paper surface */
+.btn-ink {
+  background: var(--ground);
+  color: var(--paper);
+  --fill: var(--accent);
+  --chip: var(--paper);
+  --chipfg: var(--ground);
+  transition: color 0.35s 0.05s;
+}
+.btn-ink:is(:hover, :focus-visible) {
+  color: var(--ground);
+}
+.btn-ink:is(:hover, :focus-visible) .chip {
+  background: var(--ground);
+  color: var(--paper);
+}
+.btn-outline {
+  border-color: rgb(10 9 8 / 0.3);
+  color: var(--ground);
+  --fill: var(--ground);
+  --chip: rgb(10 9 8 / 0.08);
+  --chipfg: var(--ground);
+  transition: color 0.35s 0.05s;
+}
+.btn-outline:is(:hover, :focus-visible) {
+  color: var(--paper);
+}
+.btn-outline:is(:hover, :focus-visible) .chip {
+  background: var(--paper);
+  color: var(--ground);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* [ Book a shoot █ ] bracket CTA with a cursor block */
+.bracket {
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+}
+.bracket .b {
+  transition: transform 0.4s var(--ease-out);
+}
+.bracket .txt {
+  position: relative;
+  padding: 2px 3px;
+  transition: color 0.3s 0.1s;
+}
+.bracket .txt::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--cw-lace);
-  mask: url('/lace.svg') 0 0 / 64px 64px repeat;
-  opacity: 0.14;
-  pointer-events: none;
+  background: var(--ground);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-io);
+}
+.bracket .cur {
+  width: 7px;
+  height: 11px;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+.bracket:is(:hover, :focus-visible) .txt {
+  color: var(--paper);
+}
+.bracket:is(:hover, :focus-visible) .txt::before {
+  transform: scaleX(1);
+}
+.bracket:is(:hover, :focus-visible) .b:first-child {
+  transform: translateX(-4px);
+}
+.bracket:is(:hover, :focus-visible) .b:last-of-type {
+  transform: translateX(4px);
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
-/* Swatch tags hang from their string and sway; still for reduced motion. */
-.swatch {
-  transform: rotate(var(--tilt, 0deg));
+/* Intro: SSR renders it; an inline script in index.html turns it on once per visit. CSS fades it out
+   on its own if the app never takes over, so a failed bundle can never leave the page covered. */
+.intro {
+  display: none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .swatch {
-    animation: sway 6s var(--ease-dye) infinite alternate;
-  }
-  .swatch:nth-child(2n) {
-    animation-duration: 7.5s;
-    animation-delay: -2s;
-  }
+html.intro-on .intro {
+  display: grid;
+  animation: intro-safety 0.4s 4s forwards;
 }
-@keyframes sway {
-  from {
-    transform: rotate(calc(var(--tilt, 0deg) - 1.5deg));
-  }
+@keyframes intro-safety {
   to {
-    transform: rotate(calc(var(--tilt, 0deg) + 1.5deg));
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
-/* Dye sweep: the new colourway wicks outward from the clicked swatch. */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-::view-transition-new(root) {
-  animation: dye-wick var(--dur-dye) var(--ease-dye);
-}
-@keyframes dye-wick {
-  from {
-    clip-path: circle(0 at var(--dye-x, 50%) var(--dye-y, 50%));
+@media (prefers-reduced-motion: reduce) {
+  .grain,
+  .frame::before,
+  .frame::after,
+  .bracket .cur {
+    animation: none;
   }
-  to {
-    clip-path: circle(150vmax at var(--dye-x, 50%) var(--dye-y, 50%));
+  .roll .ch,
+  .btn::before,
+  .btn .chip svg {
+    transition: none;
   }
-}
-
-/* When the cloth scene is live it replaces the DOM tags visually; they stay for screen readers. */
-[data-webgl='on'] .swatch {
-  animation: none;
-  opacity: 0;
 }

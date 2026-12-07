@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { site } from '../content/site'
 import { InstagramIcon, MailIcon, WhatsAppIcon } from './Icons'
+import { Button } from './Button'
 
-/** Appears once the hero is out of view: the booking options are always one tap away. */
+/** Phones only (the nav card carries the CTA on larger screens): once the hero is gone, booking stays one thumb away. */
 export default function StickyCTA() {
   const [visible, setVisible] = useState(false)
   const [open, setOpen] = useState(false)
@@ -11,19 +12,23 @@ export default function StickyCTA() {
   useEffect(() => {
     const hero = document.getElementById('hero-title')
     const book = document.getElementById('book')
+    const footer = document.querySelector('footer')
     if (!hero) return
     let heroOut = false
     let bookIn = false
-    const update = () => setVisible(heroOut && !bookIn)
+    let footerIn = false
+    const update = () => setVisible(heroOut && !bookIn && !footerIn)
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.target === hero) heroOut = !e.isIntersecting && e.boundingClientRect.top < 0
         if (e.target === book) bookIn = e.isIntersecting
+        if (e.target === footer) footerIn = e.isIntersecting
       }
       update()
     })
     io.observe(hero)
     if (book) io.observe(book)
+    if (footer) io.observe(footer)
     return () => io.disconnect()
   }, [])
 
@@ -52,7 +57,7 @@ export default function StickyCTA() {
   return (
     <div
       ref={wrap}
-      className={`fixed right-4 bottom-4 left-4 z-40 transition-[opacity,translate] duration-500 ease-drape md:left-auto ${
+      className={`fixed right-4 bottom-4 left-4 z-40 transition-[opacity,translate] duration-500 ease-drape md:hidden ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0'
       }`}
       inert={!visible}
@@ -60,7 +65,7 @@ export default function StickyCTA() {
       {open && (
         <ul
           id="sticky-options"
-          className="mb-2 overflow-hidden rounded-md bg-paper text-ink shadow-[0_18px_40px_-12px_rgb(0_0_0/0.5)]"
+          className="mb-2 overflow-hidden rounded-[4px] bg-paper text-ink shadow-[0_18px_40px_-12px_rgb(0_0_0/0.6)]"
         >
           {items.map(({ href, label, Icon }) => (
             <li key={label}>
@@ -85,15 +90,14 @@ export default function StickyCTA() {
           </li>
         </ul>
       )}
-      <button
-        type="button"
+      <Button
         aria-expanded={open}
         aria-controls="sticky-options"
         onClick={() => setOpen((o) => !o)}
-        className="w-full rounded-full bg-ink px-7 py-4 text-lg font-semibold text-paper shadow-[0_14px_32px_-10px_rgb(0_0_0/0.55)] md:w-auto"
-      >
-        Book a shoot
-      </button>
+        label="Book a shoot"
+        dir="down"
+        className="w-full shadow-[0_14px_32px_-10px_rgb(0_0_0/0.7)]"
+      />
     </div>
   )
 }

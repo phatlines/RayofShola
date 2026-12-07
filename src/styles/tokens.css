@@ -1,34 +1,17 @@
 /*
- * Colour of the Day: three colourways × five roles.
- * <html data-colourway="weddings|birthdays|brands"> switches the whole page.
- * Exact values get refined in the build; contrast is checked in Phase 7.
+ * After Dark: the page is near-black so the footage carries the colour.
+ * One hot accent (coral) on a few words and the main button only.
  */
-:root,
-[data-colourway='weddings'] {
-  --cw-ground: #0b6e4f; /* emerald: the drenched field */
-  --cw-lace: #e0b44c; /* gold lace: pattern + highlights */
-  --cw-accent: #f25c54; /* coral: the second colour of the day */
-  --cw-ink: #120f0d; /* primary buttons, deep text */
-  --cw-paper: #fff4e6; /* text on ground, labels */
-}
-
-[data-colourway='birthdays'] {
-  --cw-ground: #7a1e5c; /* plum fuchsia */
-  --cw-lace: #f2c14e; /* marigold */
-  --cw-accent: #ff8a3d; /* tangerine */
-  --cw-ink: #160a12;
-  --cw-paper: #fff2ea;
-}
-
-[data-colourway='brands'] {
-  --cw-ground: #22307a; /* adire indigo */
-  --cw-lace: #c9d3ff; /* silver lace */
-  --cw-accent: #ff7a59; /* signal coral */
-  --cw-ink: #0b0f26;
-  --cw-paper: #f4f2ff;
-}
-
 :root {
-  --ease-dye: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-dye: 900ms;
+  --ground: #0a0908; /* the page */
+  --raise: #151311; /* cards and panels on the ground */
+  --paper: #eee9e1; /* text, light surfaces */
+  --mute: #8f8880; /* labels, secondary text (5.9:1 on ground) */
+  --soft: #c9c2b8; /* body copy that sits under a heading */
+  --accent: #ff5a3c; /* coral: main CTA, one word per heading at most */
+  --accent-ink: #b3361f; /* coral as small text or marks on paper (5.4:1) */
+  --line: rgb(238 233 225 / 0.14);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
 }

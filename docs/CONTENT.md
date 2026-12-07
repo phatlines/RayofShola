@@ -21,7 +21,12 @@ Sources: the Canva rate card (DAHVfEY4Iz0) and the promo flyer (DAHWwXMbBPY). Th
 
 - Headline: "Don't just host the moment. Create content from it."
 - Sub: "Because your event deserves content you can actually enjoy, post and share while the memories are still fresh."
+- Short sub (hero, beside the CTAs): "Reels, TikToks and Stories from your wedding, birthday or brand event, delivered in days."
 - Primary CTA: **Book a shoot**. Secondary CTA: See the work.
+- Side lists either side of the arch (drawn from "Perfect for" and "What's included"):
+  - Occasions: Weddings · Birthdays · Events · Brands & businesses · Personal occasions · Social media
+  - Deliverables: Reels · TikToks · Stories · Behind the scenes · 4K mobile footage · Delivered in 2–7 days
+- Statement (full-bleed frame, trimmed from the sub): "Content you can actually enjoy, post and share while the memories are still fresh."
 
 ## Why a content creator: 6 reasons (in this order)
 
@@ -77,6 +82,8 @@ The builder adds up numeric add-ons. Travel shows "POA, we'll confirm" and is ne
 2. **Shoot**: discreet, on-the-move filming on the day.
 3. **Edit**: trend-ready vertical edits.
 4. **Deliver**: within 2–7 days, depending on the package.
+
+On the home page the four steps read as one line each: You book. / I shoot. / I edit. / You post.
 
 ## Booking message template (WhatsApp / email)
 

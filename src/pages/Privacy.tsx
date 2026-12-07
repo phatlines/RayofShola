@@ -16,11 +16,11 @@ export default function Privacy() {
         path="/privacy"
       />
       <Shell>
-        <article className="mx-auto max-w-3xl px-5 py-20 md:px-10 md:py-28">
-          <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.92] font-black tracking-[-0.035em] uppercase">
+        <article className="mx-auto max-w-3xl px-6 pt-44 pb-24 md:pt-52">
+          <h1 className="font-display text-[clamp(3rem,8vw,6rem)] leading-[0.88] font-extrabold tracking-[-0.03em] uppercase">
             Privacy
           </h1>
-          <div className="mt-10 grid gap-8 text-lg leading-relaxed [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-black [&_h2]:uppercase [&_a]:underline [&_a]:decoration-2">
+          <div className="mt-10 grid gap-8 text-lg leading-relaxed text-soft [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-paper [&_a]:text-paper [&_a]:underline [&_a]:decoration-accent [&_a]:decoration-2">
             <p>
               This site is run by {site.name}, a content creator based in {site.location.city}. It
               only asks for details when you choose to enquire about a shoot.

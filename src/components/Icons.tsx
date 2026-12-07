@@ -55,8 +55,9 @@ export const MinusIcon = (p: P) => (
   </svg>
 )
 
-export const SparkIcon = (p: P) => (
-  <svg {...base({ fill: 'currentColor', stroke: 'none', ...p })}>
-    <path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" />
+/** Small play-head marker for link hovers and active list items. */
+export const TriIcon = ({ flip, ...p }: P & { flip?: boolean }) => (
+  <svg width={6} height={8} viewBox="0 0 6 8" fill="currentColor" aria-hidden {...p}>
+    <path d={flip ? 'M6 0L0 4l6 4z' : 'M0 0l6 4-6 4z'} />
   </svg>
 )

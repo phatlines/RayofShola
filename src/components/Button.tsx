@@ -1,0 +1,82 @@
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, PointerEvent, ReactNode } from 'react'
+import Roll from './Roll'
+
+type Common = {
+  label: string
+  variant?: 'pri' | 'ghost' | 'ink' | 'outline'
+  dir?: 'right' | 'down'
+  icon?: ReactNode
+  className?: string
+}
+
+const Arrow = ({ dir }: { dir: 'right' | 'down' }) => (
+  <svg width={14} height={14} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.7} aria-hidden>
+    <path d={dir === 'down' ? 'M8 3v10M4 9l4 4 4-4' : 'M3 8h10M9 4l4 4-4 4'} />
+  </svg>
+)
+
+// The fill spreads from wherever the pointer came in.
+const track = (e: PointerEvent<HTMLElement>) => {
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
+  e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
+}
+
+function Inner({ label, dir = 'right', icon }: Common) {
+  return (
+    <>
+      <Roll text={label} />
+      <span className="chip">
+        {/* drawn twice: one slides out as its twin slides in */}
+        {icon ? (
+          <>
+            {icon}
+            {icon}
+          </>
+        ) : (
+          <>
+            <Arrow dir={dir} />
+            <Arrow dir={dir} />
+          </>
+        )}
+      </span>
+    </>
+  )
+}
+
+export function ButtonLink({
+  label,
+  variant = 'pri',
+  dir = 'right',
+  icon,
+  className = '',
+  ...a
+}: Common & AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return (
+    <a {...a} data-dir={dir} onPointerEnter={track} className={`btn btn-${variant} ${className}`}>
+      <Inner label={label} dir={dir} icon={icon} />
+    </a>
+  )
+}
+
+export function Button({
+  label,
+  variant = 'pri',
+  dir = 'right',
+  icon,
+  className = '',
+  type = 'button',
+  ...b
+}: Common & ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button
+      {...b}
+      type={type}
+      data-dir={dir}
+      onPointerEnter={track}
+      className={`btn btn-${variant} ${className}`}
+    >
+      <Inner label={label} dir={dir} icon={icon} />
+    </button>
+  )
+}

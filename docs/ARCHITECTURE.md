@@ -35,12 +35,11 @@ src/
   pages/                  # Home, Work, Privacy, NotFound
   sections/               # one file per home section
   components/             # Logo, Button, ReelCard, VideoPlayer, StickyCTA, PackageCard, Builder, EnquiryForm
-  three/                  # ClothScene (lazy chunk) + shaders/
-  theme/                  # colourways.ts + useColourway (sets data-colourway on <html>, dye-sweep transition)
+  three/                  # (empty since Phase 8; the next WebGL moment lives here)
   motion/                 # lenis.ts, gsap.ts (register plugins once), hooks (useReveal, useSplit)
   content/                # site.ts, pricing.ts, reels.ts, testimonials.ts, faq.ts  ← all copy/data
   lib/                    # booking.ts (WhatsApp/mailto builders), seo.ts (JSON-LD), env.ts
-  styles/                 # tokens.css, global.css
+  styles/                 # tokens.css, fonts.css, global.css, cinema.css (home scenes)
 public/
   media/reels/            # encoded output only: <slug>.mp4, <slug>.webm, <slug>.jpg
   fonts/  og/  robots.txt
@@ -61,11 +60,7 @@ scripts/encode.sh
 
 ## WebGL (one signature moment)
 
-- `three/ClothScene.tsx` (+ `clothShader.ts`, mounted by `components/HangingTags.tsx`): reels hang as fabric swatch tags. Each one is a subdivided plane with a video texture and a vertex shader that sways and drapes with scroll velocity (pinned at the top hole).
-- Load it with `React.lazy` only after the hero has painted and the section is near the viewport.
-- Gate it: use WebGL only if WebGL2 is present, reduced motion is off, and `navigator.hardwareConcurrency >= 4` (or the device is not low-memory).
-- Fallback: the same tags as DOM `<video>` cards with a CSS/GSAP sway (and no sway when reduced motion is on).
-- Pause the render loop when off-screen (`frameloop="demand"` or an IntersectionObserver). Dispose textures and video elements on unmount. Cap DPR at 1.5.
+Phase 8 removed the cloth swatch scene with the aso-ebi look. three.js stays installed for the next moment, built to the same rules: one lazy chunk loaded after first paint, gated on WebGL2 + motion allowed + a capable device, a DOM fallback, paused off-screen, DPR capped at 1.5. Candidate: the work band as a curved reel strip with video textures, once real reels exist.
 
 ## Video pipeline
 
@@ -92,4 +87,4 @@ scripts/encode.sh
 - Lighthouse mobile: Performance ≥90, Accessibility ≥95, SEO ≥95.
 - LCP <2.5s (the LCP element is the hero poster, preloaded), CLS <0.1, INP <200ms.
 - Initial JS <200 KB gzip, excluding the lazy three.js chunk.
-- Fonts: self-hosted woff2, 2 families at most, preload the display font.
+- Fonts: self-hosted woff2. Display + body preloaded; Fragment Mono (≈15 KB) is the one extra family, for 11px labels only.

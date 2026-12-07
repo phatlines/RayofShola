@@ -5,11 +5,11 @@ export default function Proof() {
   if (!testimonials.length) return null
 
   return (
-    <section aria-labelledby="proof-title" className="lace-ground py-20 md:py-28">
-      <div className="mx-auto max-w-[90rem] px-5 md:px-10">
+    <section aria-labelledby="proof-title" className="px-6 py-24 md:py-32">
+      <div className="mx-auto max-w-[90rem]">
         <h2
           id="proof-title"
-          className="font-display text-[clamp(2.25rem,4.5vw,4.5rem)] leading-[0.95] font-black tracking-[-0.03em] uppercase"
+          className="font-display text-[clamp(2.4rem,4.4vw,4.4rem)] leading-[0.92] font-extrabold tracking-[-0.03em] uppercase"
         >
           In their words
         </h2>
@@ -17,9 +17,11 @@ export default function Proof() {
           {testimonials.map((t) => (
             <li key={t.name}>
               <figure>
-                <blockquote className="text-2xl leading-snug md:text-3xl">“{t.quote}”</blockquote>
-                <figcaption className="mt-4 font-semibold">
-                  {t.name} · <span className="font-normal">{t.eventType}</span>
+                <blockquote className="font-display text-2xl leading-snug font-semibold md:text-3xl">
+                  “{t.quote}”
+                </blockquote>
+                <figcaption className="label mt-4 text-mute">
+                  {t.name} · {t.eventType}
                 </figcaption>
               </figure>
             </li>

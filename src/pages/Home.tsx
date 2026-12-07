@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { useColourway } from '../theme/colourways'
 import { defaultSelection, type Selection } from '../lib/booking'
 import Hero from '../sections/Hero'
+import Statement from '../sections/Statement'
 import Work from '../sections/Work'
 import Why from '../sections/Why'
 import Packages from '../sections/Packages'
@@ -16,7 +16,6 @@ import { site } from '../content/site'
 import { businessJsonLd } from '../lib/seo'
 
 export default function Home() {
-  const { colourway, setColourway } = useColourway()
   const [selection, setSelection] = useState<Selection>(defaultSelection)
 
   return (
@@ -27,13 +26,9 @@ export default function Home() {
         path="/"
         jsonLd={businessJsonLd()}
       />
-      <Shell fold>
-        <Hero
-          colourway={colourway}
-          onColourway={setColourway}
-          selection={selection}
-          onSelection={setSelection}
-        />
+      <Shell>
+        <Hero />
+        <Statement />
         <Work />
         <Why />
         <Packages onChoose={(id) => setSelection((s) => ({ ...s, packageId: id }))} />

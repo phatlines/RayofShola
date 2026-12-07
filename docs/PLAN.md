@@ -65,7 +65,21 @@ Evidence: prerendered `dist/{index,work,privacy,404}.html`; per-page title/descr
 - [x] impeccable finish review: SHIP AFTER FIXES → all 7 fixes applied → DESIGN.md + `.impeccable/design.json`
 - [x] TODO list below
 
-### Scorecard
+## Phase 8: Cinematic rework (After Dark) ✅
+
+The owner rejected the aso-ebi look as "tacky". New direction from a frame-by-frame study of the references (`docs/REFERENCES.md`), prototyped in `.impeccable/mocks/proto/home.html`, approved, then ported.
+
+- [x] Tokens: near-black ground, paper, one coral accent (`styles/tokens.css`); Bricolage Grotesque + Schibsted Grotesk + Fragment Mono, self-hosted
+- [x] Nav card (roll links, counts, `[ Book a shoot █ ]`, live Edinburgh clock); buttons with roll label, pointer fill, arrow swap
+- [x] Home as one take: intro → arch film strip with tracking lists → full-bleed statement → rising reel band → why → packages → builder → pinned process stack → FAQ → "Let's create" with footage through the letters
+- [x] /work grid with pixel-break + decode hovers; Privacy and 404 restyled
+- [x] Removed: colourways and dye sweep, lace, swatch tags, gele folds, cloth WebGL scene, Unbounded/Hanken/script fonts
+- [x] Build, typecheck, lint pass; checked at 375, 768, 1280, 1920; no sideways scroll
+- [ ] Reduced-motion path: code-gated (no intro, Lenis, pins or scrubs; band becomes a scroller), not yet browser-emulated
+- [ ] Lighthouse re-run after the rework
+- [ ] A WebGL moment for the new world (the stack asks for three.js; the cloth scene no longer fits). Best once real reels exist, e.g. a curved reel band
+
+### Scorecard (Phase 7, before the rework)
 
 | # | Item | Score | Evidence |
 |---|---|---|---|
