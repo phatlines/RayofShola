@@ -36,7 +36,7 @@ src/
   sections/               # one file per home section
   components/             # Logo, Glint, Button, Roll, ReelCard, VideoPlayer, StickyCTA, ThemeToggle, MotionToggle, Dots
   three/                  # (empty since Phase 8; the next WebGL moment lives here)
-  motion/                 # lenis.ts, gsap.ts (register plugins once), eyes.ts (logo eyes), pause.ts (pause motion)
+  motion/                 # lenis.ts, gsap.ts (register plugins once), eyes.ts (logo eyes), pause.ts (pause motion), scrollMemory.ts (back/forward/reload return to the same scroll position)
   content/                # site.ts, pricing.ts, reels.ts, testimonials.ts, faq.ts  ← all copy/data
   lib/                    # booking.ts (WhatsApp/mailto builders), seo.ts (JSON-LD), env.ts
   styles/                 # tokens.css, fonts.css, global.css, cinema.css (home scenes)

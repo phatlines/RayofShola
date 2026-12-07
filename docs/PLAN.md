@@ -90,7 +90,10 @@ The owner rejected the aso-ebi look as "tacky". New direction from a frame-by-fr
 - [x] UI: hover styles only on hover-capable pointers (`.can-hover`), press scale 0.96, pause/play icons cross-fade
 - [ ] Not verified: a real screen reader, a real phone, 200% zoom; light-mode contrast scan not re-run after Phase 9
 - [x] Why · "Best of both": the film (16:9) and the feed (9:16) side by side at one height, captions under each, heading + FAQ line beside them (mock `.impeccable/mocks/why-both.html`, idea B)
-- [x] Hero side copy stays right of the arch at 821–1199px (it sat on the footage on small laptops); buttons stack when short of room
+- [x] Hero side copy stays right of the arch at 821–1379px (it sat on the footage on small laptops; at 1200+ the button row was clipped 9px); buttons stack when short of room
+- [x] Back, forward and reload return to where the visitor was, not the hero (`motion/scrollMemory.ts`, position kept per history entry)
+- [x] Footer "Book a call" is now swipe to book (iPhone slide to answer); tap nudges, Enter still works
+- [x] Builder add-ons: stepper numbers roll with + / −, checkboxes draw their tick
 
 ### Scorecard (Phase 7, before the rework)
 

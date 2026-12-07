@@ -359,12 +359,10 @@
 }
 /* Press: buttons give a little under the finger. */
 @media (prefers-reduced-motion: no-preference) {
-  .split,
-  .call {
+  .split {
     transition: scale 0.15s ease-out;
   }
-  .split:not(:disabled):active,
-  .call:active {
+  .split:not(:disabled):active {
     scale: 0.96;
   }
 }
@@ -373,7 +371,7 @@
   cursor: progress;
 }
 
-/* Slide-to-book pill: the circle widens to fill it and the chevrons run. */
+/* Swipe to book: drag the dark circle across the pill (iPhone slide to answer); the fill trails it. */
 .call {
   position: relative;
   isolation: isolate;
@@ -389,6 +387,15 @@
   font-size: 15px;
   line-height: 1;
   white-space: nowrap;
+  cursor: grab;
+  touch-action: pan-y; /* vertical scroll still works from the pill; sideways is the swipe */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.call.is-drag {
+  cursor: grabbing;
 }
 .call-fill {
   position: absolute;
@@ -397,12 +404,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
+  width: calc(42px + var(--x, 0px));
   overflow: hidden;
   border-radius: 999px;
   background: var(--ground);
   color: var(--paper);
-  transition: width 0.7s var(--ease-out);
+  transition: width 0.5s var(--ease-out);
+}
+.call-lbl {
+  opacity: calc(1 - var(--p, 0) * 1.4);
+  transition: opacity 0.3s;
+}
+.call.is-drag :is(.call-fill, .call-lbl) {
+  transition: none;
 }
 .call-fill svg {
   flex: none;
@@ -414,12 +428,25 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.call:is(.can-hover :hover, :focus-visible) .call-fill {
-  width: calc(100% - 12px);
+/* Hover and focus lean the circle forward: an invitation, not the action. */
+.call:not(.is-drag, .is-done):is(.can-hover :hover, :focus-visible) .call-fill {
+  width: 54px;
 }
-.call:is(.can-hover :hover, :focus-visible) .call-fill path {
+.call:is(.can-hover :hover, :focus-visible, .is-drag, .is-done) .call-fill path {
   animation: chev 1s linear infinite;
   animation-delay: calc(var(--i) * 0.1s);
+}
+/* A tap nudges the circle: swipe, don't tap. */
+.call.is-hint .call-fill {
+  animation: call-hint 0.6s var(--ease-out);
+}
+@keyframes call-hint {
+  40% {
+    width: 84px;
+  }
+}
+[data-motion='paused'] .call-fill path {
+  animation: none !important;
 }
 @keyframes chev {
   0%,
@@ -771,7 +798,117 @@ html.intro-on .intro {
   .nav-dim {
     transition: none !important;
   }
-  .call-fill path {
+  .call-fill path,
+  .call.is-hint .call-fill {
     animation: none !important;
+  }
+}
+
+/* Builder add-ons: the stepper's number rolls with the click; the checkbox draws its tick. */
+.count {
+  height: 1.5em;
+  line-height: 1.5em;
+  vertical-align: middle;
+}
+.count-out {
+  opacity: 0;
+}
+.count.is-up .count-in {
+  animation: count-in-up 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+}
+.count.is-down .count-in {
+  animation: count-in-down 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+}
+.count.is-up .count-out {
+  animation: count-out-up 0.15s ease-out;
+}
+.count.is-down .count-out {
+  animation: count-out-down 0.15s ease-out;
+}
+@keyframes count-in-up {
+  from {
+    opacity: 0;
+    translate: 0 70%;
+    filter: blur(2px);
+  }
+}
+@keyframes count-in-down {
+  from {
+    opacity: 0;
+    translate: 0 -70%;
+    filter: blur(2px);
+  }
+}
+@keyframes count-out-up {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -70%;
+    filter: blur(2px);
+  }
+}
+@keyframes count-out-down {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 70%;
+    filter: blur(2px);
+  }
+}
+.chk input {
+  transition:
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    scale 0.15s ease-out;
+}
+.chk input:active {
+  scale: 0.9;
+}
+.chk svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.15s ease-out;
+}
+.chk input:checked + svg {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.3s cubic-bezier(0.2, 0, 0, 1) 0.08s;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No travel: the number cross-fades, the tick appears with the fill. */
+  @keyframes count-in-up {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes count-in-down {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes count-out-up {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes count-out-down {
+    to {
+      opacity: 0;
+    }
+  }
+  .chk input:active {
+    scale: none;
+  }
+  .chk svg,
+  .chk input:checked + svg {
+    transition: none;
   }
 }

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
 import Roll from './Roll'
 
@@ -89,14 +90,93 @@ export function Button({
   )
 }
 
-/** "Book a call" (after the avin build): a dark circle at the start widens across the pill, chevrons running inside. */
+/**
+ * Swipe to book (after the iPhone's slide to answer): drag the dark circle across the pill to open the link.
+ * A tap only nudges it as a hint; Enter (keyboard, screen readers) still follows the link, and the WhatsApp
+ * link beside it is the single-tap path (WCAG 2.5.7).
+ */
 export function CallLink({
   label,
   className = '',
   ...a
 }: { label: string; className?: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+  const ref = useRef<HTMLAnchorElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let from = -1 // pointer x at the start of a drag; -1 when idle
+    let x = 0
+    let max = 0
+    let pressedAt = 0
+    let allow = false // lets through the one click the completed swipe makes
+    let reset = 0
+    const set = (v: number) => {
+      x = v
+      el.style.setProperty('--x', `${v}px`)
+      el.style.setProperty('--p', String(max ? v / max : 0))
+    }
+    const down = (e: PointerEvent) => {
+      if (e.button !== 0 || el.classList.contains('is-done')) return
+      pressedAt = performance.now()
+      max = el.clientWidth - 54 // pill minus the 42px circle and its 6px insets
+      from = e.clientX
+      el.setPointerCapture(e.pointerId)
+      el.classList.add('is-drag')
+    }
+    const move = (e: PointerEvent) => {
+      if (from >= 0) set(Math.min(max, Math.max(0, e.clientX - from)))
+    }
+    const up = () => {
+      if (from < 0) return
+      from = -1
+      el.classList.remove('is-drag')
+      if (x >= max * 0.85) {
+        set(max)
+        el.classList.add('is-done')
+        allow = true
+        el.click()
+        reset = window.setTimeout(() => {
+          el.classList.remove('is-done')
+          set(0)
+        }, 1400)
+      } else {
+        if (x < 4) {
+          el.classList.remove('is-hint')
+          void el.offsetWidth // restart the nudge
+          el.classList.add('is-hint')
+        }
+        set(0)
+      }
+    }
+    const click = (e: MouseEvent) => {
+      if (allow) {
+        allow = false
+        return
+      }
+      // A tap or a short drag is not a swipe. Clicks with no press before them (Enter, screen readers) pass.
+      if (performance.now() - pressedAt < 1500) e.preventDefault()
+    }
+    const hinted = () => el.classList.remove('is-hint')
+    el.addEventListener('pointerdown', down)
+    el.addEventListener('pointermove', move)
+    el.addEventListener('pointerup', up)
+    el.addEventListener('pointercancel', up)
+    el.addEventListener('click', click)
+    el.addEventListener('animationend', hinted)
+    return () => {
+      clearTimeout(reset)
+      el.removeEventListener('pointerdown', down)
+      el.removeEventListener('pointermove', move)
+      el.removeEventListener('pointerup', up)
+      el.removeEventListener('pointercancel', up)
+      el.removeEventListener('click', click)
+      el.removeEventListener('animationend', hinted)
+    }
+  }, [])
+
   return (
-    <a {...a} className={`call ${className}`}>
+    <a {...a} ref={ref} draggable={false} className={`call ${className}`}>
       <span className="call-fill" aria-hidden>
         <svg viewBox="0 0 84 12">
           {[0, 1, 2, 3, 4, 5, 6].map((i) => (
@@ -108,7 +188,7 @@ export function CallLink({
           ))}
         </svg>
       </span>
-      <span>{label}</span>
+      <span className="call-lbl">{label}</span>
     </a>
   )
 }

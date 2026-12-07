@@ -75,7 +75,7 @@ export default function Closing() {
             href={contact.whatsapp}
             target="_blank"
             rel="noopener"
-            label="Book a call"
+            label="Swipe to book a call"
             aria-label="Book a call on WhatsApp"
           />
         </div>

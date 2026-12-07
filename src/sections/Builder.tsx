@@ -22,6 +22,30 @@ const endpoint = import.meta.env.VITE_FORM_ENDPOINT as string | undefined
 const eventTypes = ['Wedding', 'Birthday', 'Party / celebration', 'Brand or business', 'Other']
 const today = () => new Date().toISOString().slice(0, 10)
 
+/** The stepper's number rolls: up from below on +, down from above on −. The old one leaves the other way. */
+function Count({ value }: { value: number }) {
+  const [prev, setPrev] = useState(value)
+  const [last, setLast] = useState<{ v: number; dir: 'up' | 'down' } | null>(null)
+  if (prev !== value) {
+    setPrev(value)
+    setLast({ v: prev, dir: value > prev ? 'up' : 'down' })
+  }
+  return (
+    <span
+      className={`count relative inline-grid overflow-hidden tabular-nums ${last ? `is-${last.dir}` : ''}`}
+    >
+      <span key={value} className="count-in">
+        {value}
+      </span>
+      {last && (
+        <span key={`${last.v}-${value}`} aria-hidden className="count-out absolute inset-0">
+          {last.v}
+        </span>
+      )}
+    </span>
+  )
+}
+
 function Stepper({
   label,
   value,
@@ -50,7 +74,7 @@ function Stepper({
           <MinusIcon />
         </button>
         <output aria-live="polite" className="w-8 text-center font-mono text-lg">
-          {value}
+          <Count value={value} />
         </output>
         <button
           type="button"
@@ -83,12 +107,21 @@ function Toggle({
         <span className="block font-semibold">{label}</span>
         <span className="label mt-1 block text-mute">{price}</span>
       </span>
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        className="size-6 shrink-0 cursor-pointer appearance-none rounded-[3px] border border-paper/60 bg-center bg-no-repeat checked:border-accent checked:bg-accent checked:bg-[url(/check.svg)]"
-      />
+      <span className="chk relative grid size-6 shrink-0">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+          className="size-6 cursor-pointer appearance-none rounded-[3px] border border-paper/60 checked:border-accent checked:bg-accent"
+        />
+        <svg
+          aria-hidden
+          viewBox="0 0 24 24"
+          className="pointer-events-none absolute inset-0 text-on-accent"
+        >
+          <path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} />
+        </svg>
+      </span>
     </label>
   )
 }
