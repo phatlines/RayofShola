@@ -84,7 +84,7 @@ components:
 
 ## Overview
 
-A night-time event, filmed on a phone and cut as one take. The page is near-black so the reels carry the colour; one coral accent marks the main action. Every section turns into the next instead of appearing: bars become the arch, the arch's frame becomes the full-bleed statement, a reel band rises from below, the process lands word by word, and the last frame shows through the letters of "Let's create".
+A night-time event, filmed on a phone and cut as one take. The page is near-black so the reels carry the colour; one coral accent marks the main action. Every section turns into the next instead of appearing: bars become the arch, the arch's frame becomes the full-bleed statement, a reel band rises from below, the process lands word by word, and the last frame shows through the letters of "Let's create", each line uncovered by a paper block with a coral tail.
 
 Sources and the device list: `docs/REFERENCES.md`. The approved prototype: `.impeccable/mocks/proto/home.html`.
 
@@ -142,11 +142,11 @@ Frames and cards: 2–4px corners. Buttons: full pill with a round arrow chip. T
 
 ### Buttons
 
-`ButtonLink` / `Button` (`src/components/Button.tsx`): `pri` (coral), `ghost` (outline on ground), `ink` (on paper), `outline` (outline on paper). Label rolls; fill spreads from the pointer; arrow chip swaps.
+`ButtonLink` / `Button` (`src/components/Button.tsx`): `pri` (coral), `ghost` (outline on ground), `ink` (on paper), `outline` (outline on paper). Label rolls; fill spreads from the pointer; arrow chip swaps. Package CTAs add `btn-slide`: the chip travels from the right end to the left. `CallLink` ("Book a call", WhatsApp): paper pill whose ground circle widens across it with running chevrons.
 
 ### Navigation
 
-Paper nav card: placeholder mark + wordmark (`Logo.tsx`), roll links with a coral marker and superscript counts, `[ Book a shoot █ ]` bracket CTA.
+Paper nav card: the logo (`Logo.tsx`: coral-ink S symbol + ink wordmark, generated from `brand/logo/final/build.py`), roll links with a coral marker and superscript counts, `[ Book a shoot █ ]` bracket CTA. Past 120px of scroll the card folds into a pill (logo + menu button, after sunday.ai); the button opens it into a menu card (big display links, a window onto /work, the descriptor) over a dimmed page. Escape, a link or scrolling away closes it.
 
 ### Reel card
 

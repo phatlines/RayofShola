@@ -50,7 +50,7 @@ Evidence: `three/ClothScene.tsx` (lazy chunk, 236 KB gz), initial JS ≈158 KB g
 
 ## Phase 6: Other routes and SEO ✅
 
-Evidence: prerendered `dist/{index,work,privacy,404}.html`; per-page title/description/OG via `components/Seo.tsx`; JSON-LD from `lib/seo.ts` (prices read from `pricing.ts`); OG image `public/og/og.png` (source `.impeccable/og/og.html`); `scripts/postbuild.mjs` writes sitemap + robots once `VITE_SITE_URL` is set (tested with a dummy domain).
+Evidence: prerendered `dist/{index,work,privacy,404}.html`; per-page title/description/OG via `components/Seo.tsx`; JSON-LD from `lib/seo.ts` (prices read from `pricing.ts`); OG image `public/og/og.png` (source `.impeccable/og/og.html`, After Dark with the new logo); `scripts/postbuild.mjs` writes sitemap + robots once `VITE_SITE_URL` is set (tested with a dummy domain).
 
 - [x] /work with filters, /privacy, 404
 - [x] Meta tags, OG image, LocalBusiness + Offer JSON-LD, sitemap.xml, robots.txt
@@ -76,7 +76,8 @@ The owner rejected the aso-ebi look as "tacky". New direction from a frame-by-fr
 - [x] Removed: colourways and dye sweep, lace, swatch tags, gele folds, cloth WebGL scene, Unbounded/Hanken/script fonts
 - [x] Build, typecheck, lint pass; checked at 375, 768, 1280, 1920; no sideways scroll
 - [ ] Reduced-motion path: code-gated (no intro, Lenis, pins or scrubs; band becomes a scroller), not yet browser-emulated
-- [ ] Lighthouse re-run after the rework
+- [x] Lighthouse re-run after the rework (mobile, prod build): home 95/96/100/100 (LCP 2.9 s, CLS 0.001, TBT 10 ms), /work 100/100/100/100. A11y 96 = the statement's unlit words (opacity .12, full text in sr-only).
+- [x] Nav folds to a pill on scroll and opens as a menu; package CTA chip slides right → left; footer: "Book a call" slide button, block reveal on "Let's create", named social links, no phone
 - [ ] A WebGL moment for the new world (the stack asks for three.js; the cloth scene no longer fits). Best once real reels exist, e.g. a curved reel band
 
 ### Scorecard (Phase 7, before the rework)
@@ -110,6 +111,6 @@ Below 9: **Trust (6)**, fixed by the owner's reels and testimonials (wiring is r
 
 - [ ] Reels/footage → `media/source/`
 - [ ] Testimonials, with permission
-- [ ] New logo (placeholder until then)
+- [x] New logo: S symbol + glint-o wordmark, in `Logo.tsx` and `public/favicon.svg` (kit in `brand/logo/final/`)
 - [ ] FAQ ⚠️ answers: deposit, cancellation, lead time
 - [ ] Domain and hosting; form endpoint (optional)
