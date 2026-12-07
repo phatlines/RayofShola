@@ -15,7 +15,7 @@ export default function Packages({ onChoose }: Props) {
           Simple. Transparent. <span className="text-accent">Tailored for you.</span>
         </h2>
 
-        <ul className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-16 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {packages.map((p) => {
             const pop = p.mostPopular
             return (
@@ -60,7 +60,8 @@ export default function Packages({ onChoose }: Props) {
                   <ButtonLink
                     href="#book"
                     onClick={() => onChoose(p.id)}
-                    label={`Choose ${p.name.replace(/^The /, '')}`}
+                    label={`Choose ${p.name.replace(/^The /, '').split(' ')[0]}`}
+                    aria-label={`Choose ${p.name}`}
                     variant={pop ? 'ink' : 'ghost'}
                     className="w-full"
                   />
