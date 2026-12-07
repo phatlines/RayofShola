@@ -10,7 +10,15 @@ type Common = {
 }
 
 const Arrow = ({ dir }: { dir: 'right' | 'down' }) => (
-  <svg width={14} height={14} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.7} aria-hidden>
+  <svg
+    width={14}
+    height={14}
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.7}
+    aria-hidden
+  >
     <path d={dir === 'down' ? 'M8 3v10M4 9l4 4 4-4' : 'M3 8h10M9 4l4 4-4 4'} />
   </svg>
 )
@@ -78,5 +86,29 @@ export function Button({
     >
       <Inner label={label} dir={dir} icon={icon} />
     </button>
+  )
+}
+
+/** "Book a call" (after the avin build): a dark circle at the start widens across the pill, chevrons running inside. */
+export function CallLink({
+  label,
+  className = '',
+  ...a
+}: { label: string; className?: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return (
+    <a {...a} className={`call ${className}`}>
+      <span className="call-fill" aria-hidden>
+        <svg viewBox="0 0 84 12">
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <path
+              key={i}
+              d={`M${i * 12 + 3} 2l4 4-4 4`}
+              style={{ '--i': i } as React.CSSProperties}
+            />
+          ))}
+        </svg>
+      </span>
+      <span>{label}</span>
+    </a>
   )
 }

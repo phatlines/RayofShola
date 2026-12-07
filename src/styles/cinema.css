@@ -367,6 +367,26 @@ html.intro-on {
   mix-blend-mode: darken;
 }
 
+/* Block reveal (after the muyiwa portfolio): paper with a coral tail, outside the blend so it stays visible. */
+.knock .rl-bar {
+  position: absolute;
+  left: -0.5%;
+  right: -0.5%;
+  z-index: 2;
+  height: 50%;
+  display: flex;
+  pointer-events: none;
+}
+.rl-bar i {
+  flex: 1;
+  background: var(--paper);
+  transform: scaleX(0);
+}
+.rl-bar i:last-child {
+  flex: 0 0 22%;
+  background: var(--accent);
+}
+
 @media (max-width: 820px) {
   .hero .arch {
     top: 150px;

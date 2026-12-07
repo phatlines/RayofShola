@@ -281,6 +281,29 @@
   --to-x: 0;
   --to-y: 300%;
 }
+/* Package CTAs: the chip travels from the right end to the left, the label steps aside for it. */
+.btn-slide {
+  min-height: 54px;
+  justify-content: flex-start;
+}
+.btn-slide .chip {
+  position: absolute;
+  top: 6px;
+  left: calc(100% - 46px);
+  transition:
+    left 0.8s var(--ease-io),
+    background 0.4s,
+    color 0.4s;
+}
+.btn-slide > .roll {
+  transition: transform 0.8s var(--ease-io);
+}
+.btn-slide:is(:hover, :focus-visible) .chip {
+  left: 6px;
+}
+.btn-slide:is(:hover, :focus-visible) > .roll {
+  transform: translateX(38px);
+}
 .btn-pri {
   background: var(--accent);
   color: var(--ground);
@@ -343,6 +366,64 @@
   cursor: progress;
 }
 
+/* Slide-to-book pill: the circle widens to fill it and the chevrons run. */
+.call {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  min-height: 54px;
+  padding: 0 24px 0 62px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ground);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.call-fill {
+  position: absolute;
+  inset: 6px auto 6px 6px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ground);
+  color: var(--paper);
+  transition: width 0.7s var(--ease-out);
+}
+.call-fill svg {
+  flex: none;
+  width: 70px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.call:is(:hover, :focus-visible) .call-fill {
+  width: calc(100% - 12px);
+}
+.call:is(:hover, :focus-visible) .call-fill path {
+  animation: chev 1s linear infinite;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+@keyframes chev {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 /* [ Book a shoot █ ] bracket CTA with a cursor block */
 .bracket {
   isolation: isolate;
@@ -393,6 +474,169 @@
   }
 }
 
+/* Nav card: full at the top, a pill past it (after sunday.ai), a menu when the pill opens. */
+.navc {
+  pointer-events: auto;
+  display: grid;
+  width: min(26rem, 100%);
+  padding: 12px 14px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ground);
+  box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.6);
+  transition:
+    width 0.7s var(--ease-io),
+    padding 0.7s var(--ease-io),
+    border-radius 0.7s var(--ease-io);
+}
+.navc.is-min {
+  width: min(16.5rem, 100%);
+  padding: 7px 7px 7px 14px;
+  border-radius: 12px;
+}
+.navc.is-open {
+  width: min(44rem, 100%);
+  padding: 7px 7px 16px 14px;
+}
+.navc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navc-logo > span {
+  transition: gap 0.7s var(--ease-io);
+}
+.navc-logo .label {
+  max-height: 1.25em;
+  overflow: hidden;
+  transition:
+    max-height 0.7s var(--ease-io),
+    opacity 0.4s;
+}
+.navc.is-min .navc-logo > span {
+  gap: 0;
+}
+.navc.is-min .navc-logo .label {
+  max-height: 0;
+  opacity: 0;
+}
+.navc-burger {
+  position: relative;
+  width: 0;
+  height: 40px;
+  border-radius: 8px;
+  background: rgb(10 9 8 / 0.07);
+  overflow: hidden;
+  opacity: 0;
+  cursor: pointer;
+  transition:
+    width 0.7s var(--ease-io),
+    opacity 0.4s,
+    background 0.3s;
+}
+.navc.is-min .navc-burger {
+  width: 40px;
+  opacity: 1;
+}
+.navc-burger:hover {
+  background: rgb(10 9 8 / 0.14);
+}
+.navc-burger i {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: currentColor;
+  transform: translateY(-3.5px);
+  transition: transform 0.5s var(--ease-io);
+}
+.navc-burger i + i {
+  transform: translateY(3.5px);
+}
+.navc.is-open .navc-burger i {
+  transform: rotate(45deg);
+}
+.navc.is-open .navc-burger i + i {
+  transform: rotate(-45deg);
+}
+.navc-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.7s var(--ease-io),
+    opacity 0.4s;
+}
+.navc-fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.navc-fold[data-show='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.7s var(--ease-io),
+    opacity 0.5s 0.15s;
+}
+.navc-menu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  gap: 20px 24px;
+  padding: 24px 7px 0 0;
+}
+.navc-big {
+  font-family: var(--font-display);
+  font-variation-settings:
+    'wdth' 80,
+    'opsz' 96;
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.navc-menu li {
+  transform: translateY(60%);
+  opacity: 0;
+  transition:
+    transform 0.6s var(--ease-out),
+    opacity 0.4s;
+}
+.navc-fold[data-show='true'] .navc-menu li {
+  transform: none;
+  opacity: 1;
+  transition-delay: calc(0.25s + var(--i) * 60ms);
+}
+.navc-win {
+  display: block;
+  min-height: 13rem;
+  border-radius: 4px;
+  overflow: hidden;
+}
+@media (max-width: 640px) {
+  .navc-menu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .navc-win {
+    display: none;
+  }
+}
+.nav-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: rgb(10 9 8 / 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+.nav-dim.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 /* Intro: SSR renders it; an inline script in index.html turns it on once per visit. CSS fades it out
    on its own if the app never takes over, so a failed bundle can never leave the page covered. */
 .intro {
@@ -418,7 +662,16 @@ html.intro-on .intro {
   }
   .roll .ch,
   .btn::before,
-  .btn .chip svg {
-    transition: none;
+  .btn .chip svg,
+  .btn-slide .chip,
+  .btn-slide > .roll,
+  .call-fill,
+  .navc,
+  .navc *,
+  .nav-dim {
+    transition: none !important;
+  }
+  .call-fill path {
+    animation: none !important;
   }
 }

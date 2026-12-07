@@ -60,7 +60,7 @@ export default function Packages({ onChoose }: Props) {
                     onClick={() => onChoose(p.id)}
                     label={`Choose ${p.name.replace(/^The /, '')}`}
                     variant={pop ? 'ink' : 'ghost'}
-                    className="w-full"
+                    className="btn-slide w-full"
                   />
                 </div>
               </li>

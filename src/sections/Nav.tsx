@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Logo from '../components/Logo'
 import Roll from '../components/Roll'
+import Frame from '../components/Frame'
 import { TriIcon } from '../components/Icons'
 import { packages } from '../content/pricing'
 import { site } from '../content/site'
@@ -36,49 +37,151 @@ function Clock() {
   )
 }
 
-/** The nav card (references: the compact card top-left) plus the clock top-right. */
+/**
+ * The nav card top-left, the clock top-right. Past the first screen the card folds into a pill
+ * (after sunday.ai): logo and a menu button. The button opens it back out into a full menu.
+ */
 export default function Nav() {
+  const [min, setMin] = useState(false)
+  const [open, setOpen] = useState(false)
+  const burger = useRef<HTMLButtonElement>(null)
+  const menu = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let openedAt = 0
+    const onScroll = () => {
+      const y = window.scrollY
+      setMin(y > 120)
+      // Scrolling away (or back to the top, where the full card shows) closes the menu.
+      setOpen((o) => {
+        if (!o) openedAt = y
+        return o && y > 120 && Math.abs(y - openedAt) < 80
+      })
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    menu.current?.querySelector('a')?.focus({ preventScroll: true })
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      burger.current?.focus()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const close = (e: React.MouseEvent) => {
+    if ((e.target as Element).closest('a')) setOpen(false)
+  }
+
   return (
-    <header
-      data-nav
-      className="pointer-events-none fixed inset-x-4 top-4 z-50 flex items-start justify-between md:inset-x-5 md:top-5"
-    >
-      <div className="pointer-events-auto grid w-[min(26rem,100%)] gap-3.5 rounded-[4px] bg-paper px-3.5 py-3 text-ink shadow-[0_12px_30px_-14px_rgb(0_0_0/0.6)]">
-        <a href="/" aria-label={`${site.name} home`} className="justify-self-start">
-          <Logo sub="Event content creator" />
-        </a>
-        <div className="flex items-center justify-between gap-4">
-          <nav aria-label="Main">
-            <ul className="flex gap-4">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="lnk label inline-flex items-center py-1">
-                    <span className="tri">
-                      <TriIcon className="mr-[5px]" />
+    <>
+      <div
+        aria-hidden
+        className={`nav-dim ${open ? 'is-on' : ''}`}
+        onClick={() => setOpen(false)}
+      />
+      <header
+        data-nav
+        className="pointer-events-none fixed inset-x-4 top-4 z-50 flex items-start justify-between md:inset-x-5 md:top-5"
+      >
+        <div className={`navc ${min ? 'is-min' : ''} ${open ? 'is-open' : ''}`}>
+          <div className="navc-top">
+            <a href="/" aria-label={`${site.name} home`} className="navc-logo">
+              <Logo sub="Event content creator" />
+            </a>
+            <button
+              ref={burger}
+              type="button"
+              className="navc-burger"
+              aria-expanded={open}
+              aria-controls="nav-menu"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              tabIndex={min ? 0 : -1}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <i />
+              <i />
+            </button>
+          </div>
+
+          {/* The full card's row: shown at the top of the page, folded away past it. */}
+          <div className="navc-fold" data-show={!min} inert={min}>
+            <div>
+              <div className="flex items-center justify-between gap-4 pt-3.5">
+                <nav aria-label="Main">
+                  <ul className="flex gap-4">
+                    {links.map((l) => (
+                      <li key={l.href}>
+                        <a href={l.href} className="lnk label inline-flex items-center py-1">
+                          <span className="tri">
+                            <TriIcon className="mr-[5px]" />
+                          </span>
+                          <Roll text={l.label} />
+                          {l.count && (
+                            <sup className="ml-0.5 text-[8px] text-accent-ink">
+                              {String(l.count).padStart(2, '0')}
+                            </sup>
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+                <a href="/#book" className="bracket label">
+                  <span className="b">[</span>
+                  <span className="txt">Book a shoot</span>
+                  <span aria-hidden className="cur" />
+                  <span className="b">]</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* The opened pill: big links, a window onto the work, the studio's details. */}
+          <div className="navc-fold" data-show={open} inert={!open}>
+            <div>
+              <div id="nav-menu" ref={menu} className="navc-menu" onClick={close}>
+                <nav aria-label="Menu">
+                  <ul className="grid gap-1">
+                    {[...links, { href: '/#book', label: 'Book a shoot' }].map((l, i) => (
+                      <li key={l.href} style={{ '--i': i } as React.CSSProperties}>
+                        <a href={l.href} className="lnk navc-big inline-flex items-center">
+                          <span className="tri">
+                            <TriIcon className="mr-2" />
+                          </span>
+                          <Roll text={l.label} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+                <a href="/work" className="navc-win" aria-label="See the work">
+                  <Frame tone="t5" className="h-full">
+                    <span className="cap label">
+                      <span>The work</span>
+                      <span>See all →</span>
                     </span>
-                    <Roll text={l.label} />
-                    {l.count && (
-                      <sup className="ml-0.5 text-[8px] text-accent-ink">
-                        {String(l.count).padStart(2, '0')}
-                      </sup>
-                    )}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <a href="/#book" className="bracket label">
-            <span className="b">[</span>
-            <span className="txt">Book a shoot</span>
-            <span aria-hidden className="cur" />
-            <span className="b">]</span>
-          </a>
+                  </Frame>
+                </a>
+                <div className="label col-span-full flex flex-wrap justify-between gap-x-6 gap-y-1 opacity-70">
+                  <span>{site.descriptor}</span>
+                  <span>Weddings · Birthdays · Brands</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="label pointer-events-auto hidden gap-1.5 text-right md:grid">
-        <Clock />
-        <span className="text-mute">Weddings · Birthdays · Brands</span>
-      </div>
-    </header>
+        <div className="label pointer-events-auto hidden gap-1.5 text-right md:grid">
+          <Clock />
+          <span className="text-mute">Weddings · Birthdays · Brands</span>
+        </div>
+      </header>
+    </>
   )
 }
