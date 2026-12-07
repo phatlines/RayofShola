@@ -90,6 +90,7 @@ The owner rejected the aso-ebi look as "tacky". New direction from a frame-by-fr
 - [x] UI: hover styles only on hover-capable pointers (`.can-hover`), press scale 0.96, pause/play icons cross-fade
 - [ ] Not verified: a real screen reader, a real phone, 200% zoom; light-mode contrast scan not re-run after Phase 9
 - [x] Why · "Best of both": the film (16:9) and the feed (9:16) side by side at one height, captions under each, heading + FAQ line beside them (mock `.impeccable/mocks/why-both.html`, idea B)
+- [x] Hero side copy stays right of the arch at 821–1199px (it sat on the footage on small laptops); buttons stack when short of room
 
 ### Scorecard (Phase 7, before the rework)
 
