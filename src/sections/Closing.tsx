@@ -48,15 +48,15 @@ export default function Closing() {
       ref={root}
       className="relative isolate grid min-h-svh grid-cols-[minmax(0,1fr)] content-center gap-10 overflow-hidden px-6 pt-36 pb-8"
     >
-      {/* The logo's glint o as a lens behind the footer, watching the pointer. */}
-      <Glint eye className="lens" />
+      {/* The logo's glint o as a lens behind the footer. */}
+      <Glint className="lens" />
       <div className="lets">
         <p className="lets-txt">
           <span aria-hidden>
             <span className="ln block">Let's</span>
             <span className="ln block">
               create
-              <Glint eye className="stop" />
+              <Glint className="stop" />
             </span>
           </span>
           <span className="sr-only">Let's create</span>

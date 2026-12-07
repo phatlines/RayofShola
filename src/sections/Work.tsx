@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { Stops } from '../components/Glint'
 import { gsap, useGSAP } from '../motion/gsap'
 import ReelCard from '../components/ReelCard'
 import Frame, { tones } from '../components/Frame'
@@ -49,7 +48,7 @@ export default function Work() {
           id="work-title"
           className="max-w-[14ch] font-display text-[clamp(2rem,4vw,3.8rem)] leading-[0.95] font-bold tracking-[-0.02em]"
         >
-          <Stops text="Recent reels." />
+          Recent reels.
         </h2>
         <a href="/work" className="lnk label inline-flex items-center text-paper">
           <span className="tri">
