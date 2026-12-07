@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Stops } from '../components/Glint'
 import { gsap, useGSAP } from '../motion/gsap'
 import { getLenis } from '../motion/lenis'
 import { ButtonLink } from '../components/Button'
@@ -193,7 +194,9 @@ export default function Hero() {
         <h1 id="hero-title" aria-label={site.tagline}>
           {site.tagline.split(' ').map((w, i, all) => (
             <span key={w} className="ln" aria-hidden>
-              <span className={i === all.length - 1 ? 'text-accent' : undefined}>{w}</span>
+              <span className={i === all.length - 1 ? 'text-accent' : undefined}>
+                <Stops text={w} />
+              </span>
             </span>
           ))}
         </h1>

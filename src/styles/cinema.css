@@ -57,7 +57,12 @@ html.intro-on {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(var(--ground), transparent 18%, transparent 70%, color-mix(in srgb, var(--ground) 65%, transparent));
+  background: linear-gradient(
+    var(--ground),
+    transparent 18%,
+    transparent 70%,
+    color-mix(in srgb, var(--ground) 65%, transparent)
+  );
 }
 .hero .strip {
   display: grid;
@@ -355,6 +360,23 @@ html.intro-on {
   letter-spacing: -0.03em;
   text-transform: uppercase;
   color: var(--lets);
+}
+
+.lets .glint.stop {
+  width: 0.3em;
+  height: 0.3em;
+  color: var(--accent);
+}
+/* The glint o, huge and cropped, behind the footer (in the raise tone: there, not loud). */
+.glint.lens {
+  position: absolute;
+  z-index: -1;
+  right: -14vw;
+  bottom: -24vw;
+  width: max(520px, 62vw);
+  height: auto;
+  color: var(--raise);
+  pointer-events: none;
 }
 
 /* Block reveal (after the muyiwa portfolio): a paper block with a coral tail uncovers each line. */

@@ -1,4 +1,5 @@
 import { site } from '../content/site'
+import { Stops } from '../components/Glint'
 
 export default function Why() {
   const [ask, answer] = site.comparison.punchline.split('? ')
@@ -41,7 +42,10 @@ export default function Why() {
           </p>
         </div>
         <p className="mt-12 font-display text-[clamp(2rem,4.4vw,4.4rem)] leading-[0.95] font-extrabold tracking-[-0.03em] uppercase">
-          {ask}? <span className="text-accent">{answer}</span>
+          {ask}?{' '}
+          <span className="text-accent">
+            <Stops text={answer ?? ''} />
+          </span>
         </p>
       </div>
     </section>

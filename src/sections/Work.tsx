@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Stops } from '../components/Glint'
 import { gsap, useGSAP } from '../motion/gsap'
 import ReelCard from '../components/ReelCard'
 import Frame, { tones } from '../components/Frame'
@@ -29,7 +30,11 @@ export default function Work() {
             },
           })
           .to('.reel', { yPercent: 0, stagger: 0.08, duration: 0.5, ease: 'power3.out' })
-          .to(el, { x: () => -Math.max(0, el.scrollWidth - innerWidth), ease: 'none', duration: 2 }, '>-.1')
+          .to(
+            el,
+            { x: () => -Math.max(0, el.scrollWidth - innerWidth), ease: 'none', duration: 2 },
+            '>-.1',
+          )
           .to('.bg', { xPercent: -4, scale: 1.08, ease: 'none', duration: 2.4 }, 0)
       })
     },
@@ -44,7 +49,7 @@ export default function Work() {
           id="work-title"
           className="max-w-[14ch] font-display text-[clamp(2rem,4vw,3.8rem)] leading-[0.95] font-bold tracking-[-0.02em]"
         >
-          Recent reels.
+          <Stops text="Recent reels." />
         </h2>
         <a href="/work" className="lnk label inline-flex items-center text-paper">
           <span className="tri">

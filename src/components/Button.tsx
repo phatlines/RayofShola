@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, PointerEvent, ReactNode } from 'react'
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
 import Roll from './Roll'
 
 type Common = {
@@ -23,30 +23,22 @@ const Arrow = ({ dir }: { dir: 'right' | 'down' }) => (
   </svg>
 )
 
-// The fill spreads from wherever the pointer came in.
-const track = (e: PointerEvent<HTMLElement>) => {
-  const r = e.currentTarget.getBoundingClientRect()
-  e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`)
-  e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`)
-}
-
+/**
+ * The site's button (after the package CTAs): a pill and a stand-alone circle 8px beside it.
+ * On hover the right circle folds away and a twin comes in from the left; the label rolls.
+ */
 function Inner({ label, dir = 'right', icon }: Common) {
+  const mark = icon ?? <Arrow dir={dir} />
   return (
     <>
-      <Roll text={label} />
-      <span className="chip">
-        {/* drawn twice: one slides out as its twin slides in */}
-        {icon ? (
-          <>
-            {icon}
-            {icon}
-          </>
-        ) : (
-          <>
-            <Arrow dir={dir} />
-            <Arrow dir={dir} />
-          </>
-        )}
+      <span className="split-dot split-l" aria-hidden>
+        {mark}
+      </span>
+      <span className="split-pill">
+        <Roll text={label} />
+      </span>
+      <span className="split-dot split-r" aria-hidden>
+        {mark}
       </span>
     </>
   )
@@ -61,7 +53,7 @@ export function ButtonLink({
   ...a
 }: Common & AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
-    <a {...a} data-dir={dir} onPointerEnter={track} className={`btn btn-${variant} ${className}`}>
+    <a {...a} className={`split split-${variant} ${className}`}>
       <Inner label={label} dir={dir} icon={icon} />
     </a>
   )
@@ -77,13 +69,7 @@ export function Button({
   ...b
 }: Common & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button
-      {...b}
-      type={type}
-      data-dir={dir}
-      onPointerEnter={track}
-      className={`btn btn-${variant} ${className}`}
-    >
+    <button {...b} type={type} className={`split split-${variant} ${className}`}>
       <Inner label={label} dir={dir} icon={icon} />
     </button>
   )
@@ -109,35 +95,6 @@ export function CallLink({
         </svg>
       </span>
       <span>{label}</span>
-    </a>
-  )
-}
-
-/**
- * Package CTA: pill and a stand-alone circle beside it. On hover the right circle folds away and a
- * twin comes in from the left, so nothing travels the full width (lighter on small screens).
- */
-export function SplitLink({
-  label,
-  variant = 'ghost',
-  className = '',
-  ...a
-}: {
-  label: string
-  variant?: 'ghost' | 'ink'
-  className?: string
-} & AnchorHTMLAttributes<HTMLAnchorElement>) {
-  return (
-    <a {...a} className={`split split-${variant} ${className}`}>
-      <span className="split-dot split-l" aria-hidden>
-        <Arrow dir="right" />
-      </span>
-      <span className="split-pill">
-        <Roll text={label} />
-      </span>
-      <span className="split-dot split-r" aria-hidden>
-        <Arrow dir="right" />
-      </span>
     </a>
   )
 }

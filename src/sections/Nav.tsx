@@ -181,11 +181,15 @@ export default function Nav() {
             </div>
           </div>
         </div>
-        <div className={`label pointer-events-auto absolute top-1 left-0 hidden gap-1.5 transition-opacity duration-300 lg:grid ${open ? 'opacity-0' : ''}`}>
+        <div
+          className={`label pointer-events-auto absolute top-1 left-0 hidden gap-1.5 transition-opacity duration-300 lg:grid ${open ? 'opacity-0' : ''}`}
+        >
           <span>{site.descriptor.split(' · ')[0]}</span>
           <span className="text-mute">Weddings · Birthdays · Brands</span>
         </div>
-        <div className={`label pointer-events-auto absolute top-1 right-0 hidden gap-1.5 text-right transition-opacity duration-300 lg:grid ${open ? 'opacity-0' : ''}`}>
+        <div
+          className={`label pointer-events-auto absolute top-1 right-0 hidden gap-1.5 text-right transition-opacity duration-300 lg:grid ${open ? 'opacity-0' : ''}`}
+        >
           <Clock />
           <span className="text-mute">Local time</span>
         </div>

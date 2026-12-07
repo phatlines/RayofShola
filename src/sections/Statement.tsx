@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Stops } from '../components/Glint'
 import { gsap, useGSAP } from '../motion/gsap'
 import Frame from '../components/Frame'
 import { reels } from '../content/reels'
@@ -19,7 +20,12 @@ export default function Statement() {
             opacity: 1,
             stagger: 0.1,
             ease: 'none',
-            scrollTrigger: { trigger: root.current, start: 'top 60%', end: 'bottom 70%', scrub: true },
+            scrollTrigger: {
+              trigger: root.current,
+              start: 'top 60%',
+              end: 'bottom 70%',
+              scrub: true,
+            },
           },
         )
         gsap.fromTo(
@@ -28,7 +34,12 @@ export default function Statement() {
           {
             scale: 1,
             ease: 'none',
-            scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
+            scrollTrigger: {
+              trigger: root.current,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
           },
         )
       })
@@ -44,7 +55,9 @@ export default function Statement() {
       <p>
         {words.map((w, i) => (
           <span key={i} aria-hidden>
-            <span className="w inline-block">{w}</span>{' '}
+            <span className="w inline-block">
+              <Stops text={w} />
+            </span>{' '}
           </span>
         ))}
         <span className="sr-only">{site.statement}</span>

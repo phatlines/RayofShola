@@ -6,7 +6,12 @@ import { site } from '../content/site'
 export default function NotFound() {
   return (
     <>
-      <Seo title={`Page not found | ${site.name}`} description={site.seo.description} path="/404" noindex />
+      <Seo
+        title={`Page not found | ${site.name}`}
+        description={site.seo.description}
+        path="/404"
+        noindex
+      />
       <Shell>
         <section className="mx-auto grid min-h-[80svh] max-w-[90rem] content-center gap-8 px-6 pt-44 pb-24">
           <h1 className="font-display text-[clamp(3rem,9vw,9rem)] leading-[0.86] font-extrabold tracking-[-0.03em] uppercase">

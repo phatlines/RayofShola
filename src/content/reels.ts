@@ -23,4 +23,6 @@ export const placeholders: { title: string; category: Reel['category'] }[] = [
 
 /** Real reels when there are any, otherwise the placeholders. */
 export const reelSlots = (): { reel?: Reel; title: string; category: Reel['category'] }[] =>
-  reels.length ? reels.map((r) => ({ reel: r, title: r.title, category: r.category })) : placeholders
+  reels.length
+    ? reels.map((r) => ({ reel: r, title: r.title, category: r.category }))
+    : placeholders

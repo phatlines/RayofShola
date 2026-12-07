@@ -38,7 +38,11 @@ export default function WorkPage() {
               >
                 The <span className="text-accent">work</span>
               </h1>
-              <div role="group" aria-label="Filter reels" className="flex flex-wrap gap-x-5 gap-y-2">
+              <div
+                role="group"
+                aria-label="Filter reels"
+                className="flex flex-wrap gap-x-5 gap-y-2"
+              >
                 {filters.map((f) => (
                   <button
                     key={f.id}

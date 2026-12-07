@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
 import Nav from '../sections/Nav'
 import Closing from '../sections/Closing'
+import { useEyes } from '../motion/eyes'
 
 /** Skip link, nav, main, footer and film grain: the frame every page shares. */
 export default function Shell({ children }: { children: ReactNode }) {
+  useEyes()
   return (
     <>
       <a

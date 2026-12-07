@@ -2,7 +2,13 @@ import { Head } from 'vite-react-ssg'
 import { site } from '../content/site'
 import { absolute, siteUrl } from '../lib/seo'
 
-type Props = { title: string; description: string; path: string; noindex?: boolean; jsonLd?: object }
+type Props = {
+  title: string
+  description: string
+  path: string
+  noindex?: boolean
+  jsonLd?: object
+}
 
 export default function Seo({ title, description, path, noindex, jsonLd }: Props) {
   return (

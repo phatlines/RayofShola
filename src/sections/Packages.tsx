@@ -1,6 +1,7 @@
 import { addOns, packages, type Package } from '../content/pricing'
+import { Stops } from '../components/Glint'
 import { site } from '../content/site'
-import { SplitLink } from '../components/Button'
+import { ButtonLink } from '../components/Button'
 
 type Props = { onChoose: (id: Package['id']) => void }
 
@@ -12,7 +13,10 @@ export default function Packages({ onChoose }: Props) {
           id="packages-title"
           className="max-w-[18ch] font-display text-[clamp(2.4rem,5.4vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.03em] uppercase"
         >
-          Simple. Transparent. <span className="text-accent">Tailored for you.</span>
+          <Stops text="Simple. Transparent. " />
+          <span className="text-accent">
+            <Stops text="Tailored for you." />
+          </span>
         </h2>
 
         <ul className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -57,7 +61,7 @@ export default function Packages({ onChoose }: Props) {
                   ))}
                 </dl>
                 <div className="mt-auto pt-7">
-                  <SplitLink
+                  <ButtonLink
                     href="#book"
                     onClick={() => onChoose(p.id)}
                     label={`Choose ${p.name.replace(/^The /, '')}`}

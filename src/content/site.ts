@@ -19,12 +19,27 @@ export const site = {
   hero: {
     headline: "Don't just host the moment. Create content from it.",
     sub: 'Because your event deserves content you can actually enjoy, post and share while the memories are still fresh.',
-    short: 'Reels, TikToks and Stories from your wedding, birthday or brand event, delivered in days.',
+    short:
+      'Reels, TikToks and Stories from your wedding, birthday or brand event, delivered in days.',
     primaryCta: 'Book a shoot',
     secondaryCta: 'See the work',
     // The two lists either side of the hero arch: what you book it for, and what you get.
-    occasions: ['Weddings', 'Birthdays', 'Events', 'Brands & businesses', 'Personal occasions', 'Social media'],
-    deliverables: ['Reels', 'TikToks', 'Stories', 'Behind the scenes', '4K mobile footage', 'Delivered in 2–7 days'],
+    occasions: [
+      'Weddings',
+      'Birthdays',
+      'Events',
+      'Brands & businesses',
+      'Personal occasions',
+      'Social media',
+    ],
+    deliverables: [
+      'Reels',
+      'TikToks',
+      'Stories',
+      'Behind the scenes',
+      '4K mobile footage',
+      'Delivered in 2–7 days',
+    ],
   },
 
   statement: 'Content you can actually enjoy, post and share while the memories are still fresh.',
@@ -80,10 +95,25 @@ export const site = {
   ],
 
   process: [
-    { step: 'Book', line: 'You book.', when: 'Before', body: 'Message with your date and package.' },
-    { step: 'Shoot', line: 'I shoot.', when: 'On the day', body: 'Discreet, on-the-move filming on the day.' },
+    {
+      step: 'Book',
+      line: 'You book.',
+      when: 'Before',
+      body: 'Message with your date and package.',
+    },
+    {
+      step: 'Shoot',
+      line: 'I shoot.',
+      when: 'On the day',
+      body: 'Discreet, on-the-move filming on the day.',
+    },
     { step: 'Edit', line: 'I edit.', when: 'After', body: 'Trend-ready vertical edits.' },
-    { step: 'Deliver', line: 'You post.', when: '2–7 days', body: 'Within 2–7 days, depending on your package.' },
+    {
+      step: 'Deliver',
+      line: 'You post.',
+      when: '2–7 days',
+      body: 'Within 2–7 days, depending on your package.',
+    },
   ],
 
   seo: {

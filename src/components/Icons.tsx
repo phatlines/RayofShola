@@ -17,8 +17,9 @@ const base = (p: P) => ({
 
 export const WhatsAppIcon = (p: P) => (
   <svg {...base(p)}>
-    <path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.6z" />
-    <path d="M9.2 8.6c.2 2.7 2.6 5.1 5.3 5.4l1.1-1.2 1.6.8c-.2 1.1-1 1.7-2 1.7-3.7 0-7.6-3.9-7.6-7.6 0-1 .6-1.8 1.7-2l.8 1.6z" />
+    {/* bubble with its tail, then the handset (after Tabler's brand-whatsapp, MIT) */}
+    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
   </svg>
 )
 

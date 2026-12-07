@@ -29,8 +29,8 @@ export default function Privacy() {
               <h2>What you share</h2>
               <p className="mt-3">
                 Your name, event date, event type, an optional message
-                {endpoint ? ', and the email or phone number you want me to reply to' : ''}, plus the
-                package and extras you picked.
+                {endpoint ? ', and the email or phone number you want me to reply to' : ''}, plus
+                the package and extras you picked.
               </p>
             </section>
             <section>
@@ -44,9 +44,7 @@ export default function Privacy() {
             </section>
             <section>
               <h2>What I use it for</h2>
-              <p className="mt-3">
-                To reply, check my availability, quote and plan your shoot.
-              </p>
+              <p className="mt-3">To reply, check my availability, quote and plan your shoot.</p>
             </section>
             <section>
               <h2>Cookies and tracking</h2>

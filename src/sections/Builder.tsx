@@ -159,11 +159,7 @@ export default function Builder({ selection, onSelection }: Props) {
     'mt-1.5 w-full rounded-[3px] border border-(--field-ink)/25 bg-white px-3.5 py-3 text-(--field-ink) outline-none focus:border-(--field-ink) focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent-ink aria-invalid:border-error'
 
   return (
-    <section
-      id="book"
-      aria-labelledby="book-title"
-      className="scroll-mt-8 px-6 py-24 md:py-36"
-    >
+    <section id="book" aria-labelledby="book-title" className="scroll-mt-8 px-6 py-24 md:py-36">
       <div className="mx-auto grid max-w-[90rem] gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-6">
           <h2
@@ -207,7 +203,9 @@ export default function Builder({ selection, onSelection }: Props) {
                       {p.coverage} · {p.videos} · {p.delivery}
                     </span>
                   </span>
-                  <span className="font-display text-3xl font-extrabold tracking-[-0.02em]">£{p.price}</span>
+                  <span className="font-display text-3xl font-extrabold tracking-[-0.02em]">
+                    £{p.price}
+                  </span>
                 </label>
               ))}
             </div>
