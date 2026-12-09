@@ -141,7 +141,14 @@ export default function Hero() {
           .to('.side.r', { xPercent: 140, autoAlpha: 0 }, 0)
           // Text leaves before the footage reaches it, so it never sits on the frame (light mode included).
           .to('h1', { yPercent: -18, autoAlpha: 0, duration: 0.1, ease: 'none' }, 0)
-          .to('.side-copy', { y: 60, autoAlpha: 0, duration: 0.1, ease: 'none' }, 0)
+          // fromTo: the copy is still hidden by the intro when this is built, so a plain .to() would
+          // record "hidden" as its start and scrolling back up would never show it again.
+          .fromTo(
+            '.side-copy',
+            { y: 0, autoAlpha: 1 },
+            { y: 60, autoAlpha: 0, duration: 0.1, ease: 'none', immediateRender: false },
+            0,
+          )
           .to(run, { timeScale: 0.15 }, 0)
 
         return () => {
