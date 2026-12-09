@@ -1,3 +1,56 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "brand/logo/final/presentation.html"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "brand/logo/research/type-study.html"
+        ],
+        "createdAt": "2026-12-06T20:58:29.903Z",
+        "reason": "Claude: type-study sheet deliberately sets the brand name in 24 system faces to compare them; it's research, not site UI"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "grotesk\",system-ui,sans-serif",
+        "files": [
+          "brand/logo/round-2/board.html"
+        ],
+        "createdAt": "2026-12-07T04:03:41.989Z",
+        "reason": "Claude: value is Hanken Grotesk, the site's own body face (public/fonts); detector mis-split the quoted family"
+      },
+      {
+        "rule": "repeated-container-text",
+        "value": "*",
+        "files": [
+          "brand/logo/round-2/board.html"
+        ],
+        "createdAt": "2026-12-07T04:03:42.001Z",
+        "reason": "Claude: identity board deliberately repeats the wordmark/monogram (and their SVG titles) to show them in several slots"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "brand/logo/round-2/board.html"
+        ],
+        "createdAt": "2026-12-07T04:03:42.012Z",
+        "reason": "Claude: #FFF4E6 is the approved paper token from src/styles/tokens.css (aso-ebi direction), not a reflex default"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "Hanken Grotesk",
+        "files": [
+          "brand/logo/round-2/board.html"
+        ],
+        "createdAt": "2026-12-07T06:00:00.000Z",
+        "reason": "Claude: archived, rejected logo round; Hanken Grotesk was the site font when it was made. Not site UI."
+      }
+    ]
+  }
 }

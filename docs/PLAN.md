@@ -2,6 +2,8 @@
 
 Tick each box when done and cite evidence (a command output or screenshot path). Commit locally at the end of each phase.
 
+> Phases 2–7 record the retired aso-ebi look for history. The current design is Phase 8 (After Dark). `DESIGN.md` is the source of truth.
+
 ## Phase 1: Docs ✅
 
 - [x] PRODUCT.md (impeccable init)
@@ -114,7 +116,7 @@ The owner rejected the aso-ebi look as "tacky". New direction from a frame-by-fr
 | 10 | Trust signals | 6 | Real contacts + honest pricing only; reels and testimonials not supplied |
 | | **Average** | **9.1** | |
 
-Below 9: **Trust (6)**, fixed by the owner's reels and testimonials (wiring is ready: `reels.ts`, `testimonials.ts`, Proof section). **Motion (8)**, next step: a motion review capture of cloth + dye.
+Below 9: **Trust (6)**, fixed by the owner's reels and testimonials (wiring is ready: `reels.ts`, `testimonials.ts`, Proof section). **Motion (8)** was scored on the cloth + dye, now retired. Next step: re-score the After Dark motion in a capture.
 
 ### Owner TODO list
 

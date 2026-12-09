@@ -38,7 +38,7 @@ src/
   three/                  # (empty since Phase 8; the next WebGL moment lives here)
   motion/                 # lenis.ts, gsap.ts (register plugins once), eyes.ts (logo eyes), pause.ts (pause motion), scrollMemory.ts (back/forward/reload return to the same scroll position)
   content/                # site.ts, pricing.ts, reels.ts, testimonials.ts, faq.ts  ← all copy/data
-  lib/                    # booking.ts (WhatsApp/mailto builders), seo.ts (JSON-LD), env.ts
+  lib/                    # booking.ts (WhatsApp/mailto builders), seo.ts (JSON-LD)
   styles/                 # tokens.css, fonts.css, global.css, cinema.css (home scenes)
 public/
   media/reels/            # encoded output only: <slug>.mp4, <slug>.webm, <slug>.jpg
