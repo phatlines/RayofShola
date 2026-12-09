@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type ButtonHTMLAttributes, type FormEvent } from 'react'
 import { packages } from '../content/pricing'
 import { site } from '../content/site'
 import {
@@ -10,7 +10,7 @@ import {
   type EnquiryDetails,
   type Selection,
 } from '../lib/booking'
-import { MailIcon, MinusIcon, PlusIcon, WhatsAppIcon } from '../components/Icons'
+import { MinusIcon, PlusIcon } from '../components/Icons'
 import { Button } from '../components/Button'
 import Dots from '../components/Dots'
 
@@ -43,6 +43,44 @@ function Count({ value }: { value: number }) {
         </span>
       )}
     </span>
+  )
+}
+
+/**
+ * Send pills: one pill each, the channel shows itself on hover. WhatsApp: a chat bubble pops in,
+ * types, then reads ✓✓. Email: an envelope pops in, a letter drops in, the flap folds shut.
+ */
+function SendPill({
+  kind,
+  label,
+  type = 'button',
+  ...b
+}: { kind: 'wa' | 'mail'; label: string } & ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button
+      {...b}
+      type={type}
+      className={`send send-${kind} ${kind === 'wa' ? 'split-ink' : 'split-outline'}`}
+    >
+      <span className="send-badge" aria-hidden>
+        {kind === 'wa' ? (
+          <>
+            <i />
+            <i />
+            <i />
+            <svg viewBox="0 0 16 10" className="send-ticks">
+              <path d="M1 5.5l2.5 2.5L8 3M6 7.5l.5.5L11 3" />
+            </svg>
+          </>
+        ) : (
+          <svg viewBox="0 0 30 22" className="send-env">
+            <rect className="send-letter" x="7" y="4" width="16" height="12" rx="1" />
+            <path className="send-flap" d="M3 3.5 15 12 27 3.5" />
+          </svg>
+        )}
+      </span>
+      <span className="send-lbl">{label}</span>
+    </button>
   )
 }
 
@@ -368,19 +406,9 @@ export default function Builder({ selection, onSelection }: Props) {
                 label={status === 'sending' ? 'Sending…' : 'Send enquiry'}
               />
             ) : (
-              <Button
-                type="submit"
-                variant="ink"
-                label="Send on WhatsApp"
-                icon={<WhatsAppIcon width={18} height={18} />}
-              />
+              <SendPill type="submit" kind="wa" label="Send on WhatsApp" />
             )}
-            <Button
-              onClick={send('email')}
-              variant="outline"
-              label="Send by email"
-              icon={<MailIcon width={18} height={18} />}
-            />
+            <SendPill onClick={send('email')} kind="mail" label="Send by email" />
           </div>
           <p role="status" className="mt-4 text-sm font-semibold">
             {status === 'sent' && 'Sent. Thank you, I’ll be in touch soon.'}

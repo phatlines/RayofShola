@@ -94,6 +94,8 @@ The owner rejected the aso-ebi look as "tacky". New direction from a frame-by-fr
 - [x] Back, forward and reload return to where the visitor was, not the hero (`motion/scrollMemory.ts`, position kept per history entry)
 - [x] Footer "Book a call" is now swipe to book (iPhone slide to answer); tap nudges, Enter still works
 - [x] Builder add-ons: stepper numbers roll with + / −, checkboxes draw their tick
+- [x] Hero side copy comes back when scrolling up (scroll tween now starts from visible)
+- [x] Builder: "Send on WhatsApp" / "Send by email" are single pills; channel badge animates in on hover (bubble types → ✓✓; letter → sealed envelope)
 - [x] Hero, package and "Book a shoot" buttons: circle inside the pill at rest, separates into the split button on hover (`split-in`); sticky bar shadow follows the pill, no rectangle
 
 ### Scorecard (Phase 7, before the rework)

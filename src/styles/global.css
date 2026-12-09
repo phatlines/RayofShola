@@ -986,3 +986,186 @@ html.intro-on .intro {
     transition: none;
   }
 }
+
+/* Send pills (Builder): one pill each; on hover the channel pops in at the left and the label makes room.
+   WhatsApp: bubble types, then ✓✓. Email: a letter drops into the envelope, the flap folds shut. */
+.send {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 40px;
+  border: 1px solid var(--split-line);
+  border-radius: 999px;
+  background: var(--split-bg);
+  color: var(--split-fg);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.send-lbl {
+  transition: translate 0.45s cubic-bezier(0.2, 0, 0, 1);
+}
+.send-badge {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 30px;
+  height: 22px;
+  margin-top: -11px;
+  background: var(--accent);
+  color: var(--on-accent);
+  scale: 0;
+  transition: scale 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+.send-wa .send-badge {
+  border-radius: 11px 11px 11px 3px; /* a chat bubble, tail bottom-left */
+  transform-origin: 0 100%;
+}
+.send-mail .send-badge {
+  border-radius: 3px;
+}
+.send-badge i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.send-ticks {
+  position: absolute;
+  width: 16px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.send-env {
+  width: 30px;
+  height: 22px;
+  overflow: visible;
+}
+.send-letter {
+  fill: var(--paper);
+  stroke: var(--on-accent);
+  stroke-width: 1;
+  translate: 0 -16px;
+  opacity: 0;
+}
+.send-flap {
+  fill: var(--accent);
+  stroke: var(--on-accent);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  scale: 1 -1; /* open: pointing up */
+}
+.send:is(.can-hover :hover, :focus-visible) .send-badge {
+  scale: 1;
+}
+.send:is(.can-hover :hover, :focus-visible) .send-lbl {
+  translate: 16px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .send:active {
+    scale: 0.96;
+  }
+  .send {
+    transition: scale 0.15s ease-out;
+  }
+  .send-wa:is(.can-hover :hover, :focus-visible) .send-badge i {
+    animation:
+      send-type 0.45s ease-in-out 0.3s 2,
+      send-out 0.15s ease-out 1.2s forwards;
+  }
+  .send-wa:is(.can-hover :hover, :focus-visible) .send-badge i:nth-child(2) {
+    animation-delay: 0.4s, 1.2s;
+  }
+  .send-wa:is(.can-hover :hover, :focus-visible) .send-badge i:nth-child(3) {
+    animation-delay: 0.5s, 1.2s;
+  }
+  .send-wa:is(.can-hover :hover, :focus-visible) .send-ticks {
+    animation: send-in 0.25s cubic-bezier(0.2, 0, 0, 1) 1.3s forwards;
+  }
+  .send-mail:is(.can-hover :hover, :focus-visible) .send-letter {
+    animation: send-drop 0.45s cubic-bezier(0.2, 0, 0, 1) 0.3s forwards;
+  }
+  .send-mail:is(.can-hover :hover, :focus-visible) .send-flap {
+    animation: send-seal 0.35s cubic-bezier(0.2, 0, 0, 1) 0.8s forwards;
+  }
+}
+@keyframes send-type {
+  50% {
+    translate: 0 -3px;
+  }
+}
+@keyframes send-out {
+  to {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes send-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes send-drop {
+  from {
+    opacity: 1;
+    translate: 0 -16px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes send-seal {
+  to {
+    scale: 1 1;
+  }
+}
+/* Reduced or paused motion: the end state fades in, nothing travels or types. */
+@media (prefers-reduced-motion: reduce) {
+  .send-badge,
+  .send-lbl {
+    transition: opacity 0.2s;
+  }
+  .send-badge {
+    scale: 1;
+    opacity: 0;
+  }
+  .send:is(.can-hover :hover, :focus-visible) .send-badge {
+    opacity: 1;
+  }
+  .send-badge i {
+    display: none;
+  }
+  .send-ticks,
+  .send-letter {
+    opacity: 1;
+    translate: none;
+  }
+  .send-flap {
+    scale: 1 1;
+  }
+}
+.send:focus-visible {
+  outline: 2px solid var(--ring, var(--accent));
+  outline-offset: 3px;
+}
